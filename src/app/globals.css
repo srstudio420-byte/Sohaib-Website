@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   DESIGN SYSTEM — strictly monochrome.
+   The default Tailwind palette is removed so no accent colour can slip in.
+   --------------------------------------------------------------------------- */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-mist: #a0a0a0; /* secondary text */
+  --color-ash: #777777; /* tertiary text, meta */
+  --color-graphite: #333333; /* borders, dividers */
+  --color-coal: #1a1a1a; /* subtle surfaces */
+
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+}
+
+@layer base {
+  html {
+    background: #000;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  html[data-scroll-behavior="smooth"] { scroll-behavior: smooth; }
+  body {
+    @apply bg-black font-sans text-white;
+    overflow-x: clip;
+  }
+  ::selection { background: #fff; color: #000; }
+  :focus-visible { outline: 1px solid #fff; outline-offset: 3px; }
+  img, video { max-width: 100%; }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-14;
+  }
+  .eyebrow {
+    @apply font-display text-[11px] uppercase tracking-[0.28em] text-mist;
+  }
+  .display {
+    @apply font-display font-medium tracking-[-0.04em] leading-[0.9];
+  }
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px #777;
+  }
+  .hairline { @apply border-graphite; }
+
+  /* Subtle film-grain texture used by placeholders */
+  .grain {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>");
+  }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

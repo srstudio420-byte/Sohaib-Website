@@ -1,0 +1,20 @@
+/**
+ * SOCIAL LINKS
+ * ----------------------------------------------------------------------------
+ * Replace each `href` with your own profile URL and `handle` with your username.
+ * The placeholders below point to each platform's homepage so no link is broken.
+ * Remove an entry to hide it everywhere, or add a new one with the same shape.
+ */
+
+export interface SocialLink {
+  id: string;
+  label: string;
+  handle: string;
+  href: string;
+}
+
+export const socialLinks: SocialLink[] = [
+  { id: "instagram", label: "Instagram", handle: "@yourhandle", href: "https://www.instagram.com/" },
+  { id: "behance", label: "Behance", handle: "behance.net/yourname", href: "https://www.behance.net/" },
+  { id: "linkedin", label: "LinkedIn", handle: "in/yourname", href: "https://www.linkedin.com/" },
+];
