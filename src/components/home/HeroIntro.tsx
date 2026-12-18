@@ -131,12 +131,14 @@ export default function HeroIntro() {
       >
         <span className="sr-only">{personal.name}, </span>
         {name.split("").map((ch, i) => (
-          <span key={i} className="inline-block overflow-hidden pb-[0.06em] align-bottom" aria-hidden>
+          // Clip only the bottom edge, so round letters like "o" keep their sides.
+          <span key={i} className="inline-block pb-[0.06em] align-bottom [clip-path:inset(-40%_-30%_0_-30%)]" aria-hidden>
             <motion.span
-              className="inline-block"
-              initial={reduce ? false : { y: "110%" }}
-              animate={{ y: "0%" }}
-              transition={{ duration: 1.2, delay: 0.25 + i * 0.05, ease }}
+              className="inline-block origin-bottom cursor-default"
+              initial={reduce ? false : { y: "115%", rotate: i % 2 ? 9 : -9, filter: "blur(10px)" }}
+              animate={{ y: "0%", rotate: 0, filter: "blur(0px)" }}
+              transition={{ duration: 1.3, delay: 0.25 + i * 0.07, ease }}
+              whileHover={reduce ? undefined : { y: "-6%", scaleY: 1.08, color: "#0f3d3a", transition: { type: "spring", stiffness: 400, damping: 12 } }}
             >
               {ch === " " ? "\u00A0" : ch}
             </motion.span>
