@@ -81,7 +81,7 @@ export default function Media({
       style={style}
     >
       <div className="grain pointer-events-none absolute inset-0 opacity-[0.08]" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_20%_0%,#333_0%,transparent_55%)] opacity-70" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_20%_0%,#1d5752_0%,transparent_55%)] opacity-70" />
       <div className="pointer-events-none absolute inset-0 translate-x-[-120%] bg-[linear-gradient(100deg,transparent_30%,rgba(255,255,255,0.05)_50%,transparent_70%)] transition-transform duration-[1400ms] ease-expo group-hover/ph:translate-x-[120%]" />
       {/* corner ticks */}
       {["left-3 top-3 border-l border-t", "right-3 top-3 border-r border-t", "left-3 bottom-3 border-l border-b", "right-3 bottom-3 border-r border-b"].map((c) => (

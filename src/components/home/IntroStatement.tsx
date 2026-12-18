@@ -36,7 +36,7 @@ export default function IntroStatement() {
       <Link
         data-more
         href="/about"
-        className="group mt-7 inline-flex h-[52px] items-center gap-2 rounded-full bg-[#412704] px-6 text-[17px] text-white transition-colors hover:bg-orange"
+        className="group mt-7 inline-flex h-[52px] items-center gap-2 rounded-full bg-bordo px-6 text-[17px] text-white transition-colors hover:bg-black"
       >
         More About Me
         <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:rotate-45" />

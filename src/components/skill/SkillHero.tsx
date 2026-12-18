@@ -235,7 +235,7 @@ function Compare({ skill }: { skill: Skill }) {
       <div className="absolute inset-0">
         <Media src={skill.media.gallery[0]} alt="Before editing" label="Before" hint={hintFor(skill, "gallery/01.jpg")} className="h-full w-full" />
       </div>
-      <div className="absolute inset-0 bg-[#262626]" style={{ clipPath: `inset(0 0 0 ${pos}%)` }}>
+      <div className="absolute inset-0 bg-[#174a46]" style={{ clipPath: `inset(0 0 0 ${pos}%)` }}>
         <Media src={skill.media.hero} alt="After editing" label="After" hint={hintFor(skill, "hero.jpg")} className="h-full w-full opacity-80" priority />
       </div>
       <div className="absolute inset-y-0 w-px bg-white" style={{ left: `${pos}%` }}>
@@ -280,7 +280,7 @@ function Frames({ skill }: { skill: Skill }) {
         </div>
         <div className="relative flex h-10 gap-[3px] overflow-hidden">
           {clips.map((w, i) => (
-            <span key={i} className={`h-full rounded-[3px] ${i % 2 ? "bg-graphite" : "bg-[#262626]"}`} style={{ flex: w }} />
+            <span key={i} className={`h-full rounded-[3px] ${i % 2 ? "bg-graphite" : "bg-[#174a46]"}`} style={{ flex: w }} />
           ))}
           <motion.span
             className="absolute inset-y-0 w-px bg-white"

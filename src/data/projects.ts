@@ -27,6 +27,7 @@ export const projectCategories = {
   "content-creation": "Content Creation",
   "motion-graphics": "Motion Graphics",
   "ai-content": "AI Visual Content",
+  "talking-head": "Talking Head",
   ecommerce: "E-commerce",
 } as const;
 
@@ -41,6 +42,7 @@ export const projectFilters: { id: ProjectCategory | "all"; label: string }[] = 
   { id: "content-creation", label: "Content Creation" },
   { id: "motion-graphics", label: "Motion Graphics" },
   { id: "ai-content", label: "AI Content" },
+  { id: "talking-head", label: "Talking Head" },
   { id: "ecommerce", label: "E-commerce" },
 ];
 
@@ -196,29 +198,25 @@ export const featuredProjects = () => projects.filter((p) => p.featured);
 export const categoryLabel = (id: ProjectCategory) => projectCategories[id];
 
 /**
- * HOMEPAGE "Beyond the Visuals" tabs.
- * layout: "grid" (2×2 cards), "pair" (2 cards), "row" (4 small cards),
- *         "glow" (cut-out product images with a coloured glow behind them).
- * Card layouts show projects from `categories`; "glow" shows `images`.
+ * HOMEPAGE "Beyond the Visuals" tabs: one button per skill.
+ * Clicking a button shows the projects whose `categories` match that tab.
+ *   layout: "grid" (2x2 cards), "pair" (2 big cards), "row" (4 small cards)
+ *   ratio:  card shape, e.g. "16/9" (landscape), "4/5" (portrait), "9/16" (reels)
+ * Until real projects exist, the tab shows labelled empty slots (never other work).
  */
-export const homeProjectTabs: {
+export interface HomeProjectTab {
   label: string;
-  layout: "grid" | "pair" | "row" | "glow";
-  categories?: ProjectCategory[];
-  images?: { src: string; glow: string; alt: string }[];
-  button?: { label: string; href: string };
-}[] = [
-  { label: "Photography & Videography", layout: "grid", categories: ["photography", "videography", "motion-graphics"] },
-  { label: "Design & Branding", layout: "pair", categories: ["graphic-design", "brand-identity"] },
-  { label: "Content, AI & E-commerce", layout: "row", categories: ["content-creation", "ai-content", "ecommerce"] },
-  {
-    label: "Product Photography",
-    layout: "glow",
-    // Transparent PNGs of products you shot, e.g. "/images/photography/product-1.png"
-    images: [
-      { src: "", glow: "#2fd5ff", alt: "Product shot 1" },
-      { src: "", glow: "#3cff4a", alt: "Product shot 2" },
-    ],
-    button: { label: "View Product Work", href: "/skills/photography" },
-  },
+  layout: "grid" | "pair" | "row";
+  ratio: string;
+  categories: ProjectCategory[];
+  button: { label: string; href: string };
+}
+
+export const homeProjectTabs: HomeProjectTab[] = [
+  { label: "Designing", layout: "grid", ratio: "16/9", categories: ["graphic-design", "brand-identity"], button: { label: "View Design Work", href: "/skills/graphic-designing" } },
+  { label: "Videography", layout: "pair", ratio: "16/9", categories: ["videography"], button: { label: "View Videography", href: "/skills/videography" } },
+  { label: "Photography", layout: "row", ratio: "4/5", categories: ["photography"], button: { label: "View Photography", href: "/skills/photography" } },
+  { label: "Motion Graphics", layout: "grid", ratio: "16/9", categories: ["motion-graphics"], button: { label: "View Motion Work", href: "/skills/motion-graphics" } },
+  { label: "Talking Head", layout: "row", ratio: "9/16", categories: ["talking-head"], button: { label: "View Talking Head", href: "/skills/content-creation" } },
+  { label: "AI Videos", layout: "pair", ratio: "16/9", categories: ["ai-content"], button: { label: "View AI Videos", href: "/skills/ai-content-creation" } },
 ];

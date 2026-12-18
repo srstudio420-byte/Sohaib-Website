@@ -15,7 +15,7 @@ const base =
   "group/btn relative inline-flex whitespace-nowrap items-center justify-center gap-3 overflow-hidden rounded-full font-sans text-[15px] font-medium transition-colors duration-500 ease-expo";
 
 const variants = {
-  solid: "h-12 bg-orange px-7 text-white hover:bg-white hover:text-black",
+  solid: "h-12 bg-bordo px-7 text-white hover:bg-white hover:text-black",
   ghost: "h-12 border border-graphite px-7 text-white hover:border-white",
   text: "h-auto px-0 text-white",
 };

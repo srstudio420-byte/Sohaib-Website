@@ -1,12 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { gsap } from "@/lib/gsap";
-import { homeProjectTabs, projects, type Project } from "@/data/projects";
+import { homeProjectTabs, projects, type HomeProjectTab, type Project } from "@/data/projects";
 import Media from "../ui/Media";
 import { cn } from "@/lib/utils";
 
@@ -23,27 +22,44 @@ function Card({ p, ratio, small }: { p: Project; ratio: string; small?: boolean 
           sizes={small ? "260px" : "(max-width: 768px) 100vw, 520px"}
         />
       </div>
-      <span className="absolute bottom-3 right-3 grid h-10 w-10 translate-y-3 place-items-center rounded-full bg-orange text-white opacity-0 transition-all duration-500 ease-expo group-hover:translate-y-0 group-hover:opacity-100">
+      <span className="absolute bottom-3 right-3 grid h-10 w-10 translate-y-3 place-items-center rounded-full bg-bordo text-white opacity-0 transition-all duration-500 ease-expo group-hover:translate-y-0 group-hover:opacity-100">
         <ArrowUpRight className="h-5 w-5" />
       </span>
     </Link>
   );
 }
 
+/** Empty slot shown while a skill has no real project yet (never someone else's work). */
+function Slot({ tab, n, small }: { tab: HomeProjectTab; n: number; small?: boolean }) {
+  return (
+    <Media
+      alt={`${tab.label} project slot ${n}`}
+      ratio={tab.ratio}
+      label={`${tab.label} project`}
+      hint={small ? undefined : `projects.ts → categories: "${tab.categories[0]}"`}
+      className="rounded-[10px]"
+    />
+  );
+}
+
+/**
+ * BEYOND THE VISUALS — one button per skill. Clicking a button swaps in that
+ * skill's projects (from src/data/projects.ts → homeProjectTabs).
+ */
 export default function BeyondVisuals() {
   const root = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   const tab = homeProjectTabs[active];
-  const list = projects.filter((p) => p.categories.some((c) => tab.categories?.includes(c)));
-  const take = { grid: 4, pair: 2, row: 4, glow: 0 }[tab.layout];
-  const shown = (list.length ? list : projects).slice(0, take);
-  while (tab.layout !== "glow" && shown.length < take) shown.push(projects[shown.length % projects.length]);
+  const take = { grid: 4, pair: 2, row: 4 }[tab.layout];
+  const shown = projects.filter((p) => p.categories.some((c) => tab.categories.includes(c))).slice(0, take);
+  const empty = Math.max(0, take - shown.length);
+  const small = tab.layout === "row";
 
   useEffect(() => {
     const el = root.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
-      // Heading slides in from the right and settles, like the reference.
+      // Heading slides in from the right and settles.
       gsap.fromTo(
         "[data-big]",
         { xPercent: 55 },
@@ -59,13 +75,18 @@ export default function BeyondVisuals() {
       <h2
         id="beyond-title"
         data-big
-        className="whitespace-nowrap pl-[0.5vw] text-[clamp(3.4rem,10.4vw,13rem)] max-md:whitespace-normal max-md:text-[15vw] max-md:leading-[0.95] font-light leading-[1.05] tracking-[-0.055em] text-[#efefef] max-md:pl-4"
+        className="whitespace-nowrap pl-[0.5vw] text-[clamp(3.4rem,10.4vw,13rem)] font-light leading-[1.05] tracking-[-0.055em] text-cream max-md:whitespace-normal max-md:pl-4 max-md:text-[15vw] max-md:leading-[0.95]"
       >
         Beyond the Visuals
       </h2>
 
       <div className="mx-auto mt-8 max-w-[1100px] px-5 md:mt-12">
-        <div data-tabs role="tablist" aria-label="Project categories" className="no-scrollbar -mx-5 flex gap-2.5 overflow-x-auto px-5 md:mx-0 md:justify-center md:px-0">
+        <div
+          data-tabs
+          role="tablist"
+          aria-label="Skills"
+          className="no-scrollbar -mx-5 flex gap-2.5 overflow-x-auto px-5 lg:mx-0 lg:justify-center lg:px-0"
+        >
           {homeProjectTabs.map((t, i) => {
             const on = i === active;
             return (
@@ -78,8 +99,8 @@ export default function BeyondVisuals() {
                 className={cn(
                   "shrink-0 rounded-full border-[1.5px] px-4 py-2.5 text-[15px] transition-all duration-300 md:px-5",
                   on
-                    ? "border-orange text-white shadow-[0_0_14px_rgba(255,127,0,0.6)]"
-                    : "border-[#2b2b2b] text-[#6f6f6f] hover:border-white/80 hover:text-white",
+                    ? "border-cream bg-cream text-bordo shadow-[0_8px_24px_rgba(0,0,0,0.25)]"
+                    : "border-graphite text-mist hover:border-cream/80 hover:text-cream",
                 )}
               >
                 {t.label}
@@ -91,66 +112,29 @@ export default function BeyondVisuals() {
         <AnimatePresence mode="wait">
           <motion.div
             key={active}
+            role="tabpanel"
+            aria-label={tab.label}
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-10 md:mt-12"
+            className={cn("mt-10 grid gap-4 md:mt-12", small ? "grid-cols-2 md:grid-cols-4" : "md:grid-cols-2")}
           >
-            {tab.layout === "grid" && (
-              <div className="grid gap-4 md:grid-cols-2">
-                {shown.map((p, i) => (
-                  <Card key={p.slug + i} p={p} ratio="16/9" />
-                ))}
-              </div>
-            )}
-            {tab.layout === "pair" && (
-              <div className="grid gap-4 md:grid-cols-2">
-                {shown.map((p, i) => (
-                  <Card key={p.slug + i} p={p} ratio="16/9" />
-                ))}
-              </div>
-            )}
-            {tab.layout === "row" && (
-              <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-                {shown.map((p, i) => (
-                  <Card key={p.slug + i} p={p} ratio="4/5" small />
-                ))}
-              </div>
-            )}
-            {tab.layout === "glow" && (
-              <div className="grid grid-cols-2 gap-6 md:gap-16">
-                {tab.images?.map((img, i) => (
-                  <div key={i} className="relative grid place-items-center py-6">
-                    <div
-                      className="absolute inset-[18%] rounded-full blur-[60px]"
-                      style={{ background: img.glow, opacity: 0.55 }}
-                      aria-hidden
-                    />
-                    <motion.div
-                      className="relative aspect-[3/4] w-[78%]"
-                      animate={{ y: [0, -12, 0], rotate: i ? [8, 5, 8] : [0, -2, 0] }}
-                      transition={{ duration: 6 + i, repeat: Infinity, ease: "easeInOut" }}
-                    >
-                      {img.src ? (
-                        <Image src={img.src} alt={img.alt} fill sizes="400px" className="object-contain" />
-                      ) : (
-                        <Media alt={img.alt} label="Product cut-out (PNG)" hint="homeProjectTabs in projects.ts" className="h-full w-full rounded-[22px] !bg-[#141414]" />
-                      )}
-                    </motion.div>
-                  </div>
-                ))}
-              </div>
-            )}
+            {shown.map((p) => (
+              <Card key={p.slug} p={p} ratio={tab.ratio} small={small} />
+            ))}
+            {Array.from({ length: empty }).map((_, i) => (
+              <Slot key={`slot-${i}`} tab={tab} n={shown.length + i + 1} small={small} />
+            ))}
           </motion.div>
         </AnimatePresence>
 
         <div className="mt-12 flex justify-center">
           <Link
-            href={tab.button?.href ?? "/projects"}
-            className="group inline-flex h-12 items-center gap-3 rounded-full bg-orange px-6 text-[19px] text-white transition-colors hover:bg-white hover:text-black"
+            href={tab.button.href}
+            className="group inline-flex h-12 items-center gap-3 rounded-full bg-bordo px-6 text-[19px] text-white transition-colors hover:bg-cream hover:text-bordo"
           >
-            {tab.button?.label ?? "View All Projects"}
+            {tab.button.label}
             <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:rotate-45" />
           </Link>
         </div>

@@ -8,7 +8,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { navigation } from "@/data/personal";
 import { cn } from "@/lib/utils";
 
-/** Centred black pill navigation with the orange "Let's Connect" button. */
+/** Centred green pill navigation with the bordo "Let's Connect" button. */
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -54,7 +54,7 @@ export default function Navbar() {
                   {item.label}
                   <span
                     className={cn(
-                      "absolute inset-x-4 -bottom-0.5 h-[2px] origin-left rounded-full bg-orange transition-transform duration-500 ease-expo lg:inset-x-6",
+                      "absolute inset-x-4 -bottom-0.5 h-[2px] origin-left rounded-full bg-bordo transition-transform duration-500 ease-expo lg:inset-x-6",
                       active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
                     )}
                   />
@@ -77,7 +77,7 @@ export default function Navbar() {
 
         <Link
           href="/contact"
-          className="group inline-flex h-[50px] items-center gap-2.5 rounded-full bg-orange px-6 text-[16px] text-white transition-colors duration-300 hover:bg-white hover:text-black max-sm:h-11 max-sm:px-5 max-sm:text-[15px]"
+          className="group inline-flex h-[50px] items-center gap-2.5 rounded-full bg-bordo px-6 text-[16px] text-white transition-colors duration-300 hover:bg-white hover:text-black max-sm:h-11 max-sm:px-5 max-sm:text-[15px]"
         >
           Let&apos;s Connect
           <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:rotate-45" />

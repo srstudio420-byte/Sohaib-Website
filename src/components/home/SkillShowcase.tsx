@@ -92,7 +92,7 @@ function FlipCard({
                 <div
                   className="absolute inset-0"
                   style={{
-                    background: `linear-gradient(${140 + index * 17}deg, #2a2a2a 0%, #141414 55%, #0a0a0a 100%)`,
+                    background: `linear-gradient(${140 + index * 17}deg, #1a4f4a 0%, #0f3d3a 55%, #0a2826 100%)`,
                   }}
                 />
                 <span className="absolute left-1 top-1 font-display text-[7px] tracking-widest text-mist">{pad(index + 1)}</span>
@@ -229,7 +229,7 @@ export default function SkillShowcase({ skill }: { skill: Skill }) {
       style={{ perspective: 1000 }}
     >
       <div className="grain pointer-events-none absolute inset-0 opacity-[0.05]" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_100%,#1f1f1f_0%,transparent_70%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_100%,#174a46_0%,transparent_70%)]" />
 
       {/* Intro text (circle phase) */}
       <div className="pointer-events-none absolute inset-0 z-0 flex flex-col items-center justify-center px-6 text-center">
