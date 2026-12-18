@@ -34,7 +34,7 @@ export const personal = {
    * e.g. "/images/profile/cutout.png". Empty = placeholder silhouette.
    */
   cutout: "/images/profile/cutout-paper.webp",
-  /** Optional decorative images floating around the cut-out (transparent PNGs). Empty = the camera lens (/images/profile/lens.webp). Slots 1–2 sit behind the photo, slot 3 in front. */
+  /** Optional decorative images floating around the cut-out (transparent PNGs). Empty = the camera lens (/images/profile/lens.webp). Slot 1 (biggest) sits in front of the photo, slots 2–3 (smaller) behind it. */
   heroDecor: ["", "", ""],
   hero: {
     greeting: "Hello I'm",
