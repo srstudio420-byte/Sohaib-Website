@@ -275,7 +275,7 @@ export default function AboutStory() {
               hint="personal.aboutPortrait"
               ratio="3/4"
               priority
-              className="rounded-[22px] shadow-[0_40px_80px_rgba(15,61,58,0.35)]"
+              className="rounded-[22px] shadow-[0_40px_80px_rgba(15,61,58,0.35)] ![background:radial-gradient(120%_90%_at_50%_15%,#a52a37,#6c151e_55%,#3d0a10)]"
               sizes="(max-width: 1024px) 70vw, 420px"
             />
             <span

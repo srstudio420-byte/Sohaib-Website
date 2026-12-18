@@ -17,43 +17,8 @@ import { personal } from "@/data/personal";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
-/** Geometric "sun" used as the default floating decoration. */
-function Sun({ className }: { className?: string }) {
-  const petals = 18;
-  return (
-    <svg viewBox="0 0 200 200" className={className} aria-hidden>
-      <defs>
-        <radialGradient id="sun-core" cx="45%" cy="40%" r="60%">
-          <stop offset="0%" stopColor="#1d5c57" />
-          <stop offset="100%" stopColor="#0a2826" />
-        </radialGradient>
-        <linearGradient id="sun-petal" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#a52a37" />
-          <stop offset="100%" stopColor="#6c151e" />
-        </linearGradient>
-      </defs>
-      {Array.from({ length: petals }).map((_, i) => (
-        <ellipse
-          key={i}
-          cx="100"
-          cy="38"
-          rx="15"
-          ry="40"
-          fill="url(#sun-petal)"
-          stroke="#5a1018"
-          strokeWidth="1"
-          transform={`rotate(${(360 / petals) * i + (i % 2 ? 6 : 0)} 100 100)`}
-        />
-      ))}
-      <circle cx="100" cy="100" r="42" fill="url(#sun-core)" />
-      {Array.from({ length: 40 }).map((_, i) => {
-        const a = i * 2.399963;
-        const r = 4.8 * Math.sqrt(i);
-        return <circle key={i} cx={Math.round((100 + Math.cos(a) * r) * 100) / 100} cy={Math.round((100 + Math.sin(a) * r) * 100) / 100} r="1.6" fill="#f5dabf" opacity="0.8" />;
-      })}
-    </svg>
-  );
-}
+/** Default floating decoration: the SS butterfly logo in bordo. */
+const DEFAULT_DECOR = "/icons/ss-logo-bordo.svg";
 
 /** Placeholder silhouette shown until you add a transparent cut-out photo. */
 function CutoutPlaceholder() {
@@ -102,12 +67,17 @@ function Decor({
         transition={{ type: "spring", stiffness: 90, damping: 14, delay: 1 + i * 0.12 }}
         className="h-full w-full"
       >
-        <div className="h-full w-full animate-spin-slow" style={{ animationDirection: i % 2 ? "reverse" : "normal" }}>
-          {src ? (
-            <Image src={src} alt="" fill sizes="20vw" className="object-contain" />
-          ) : (
-            <Sun className="h-full w-full drop-shadow-[0_12px_18px_rgba(120,60,0,0.25)]" />
-          )}
+        <div
+          className="relative h-full w-full animate-flutter"
+          style={{ animationDelay: `${i * -0.9}s`, rotate: `${[-14, 10, -6, 18][i % 4]}deg` }}
+        >
+          <Image
+            src={src || DEFAULT_DECOR}
+            alt=""
+            fill
+            sizes="20vw"
+            className="object-contain drop-shadow-[0_14px_18px_rgba(108,21,30,0.3)]"
+          />
         </div>
       </motion.div>
     </motion.div>

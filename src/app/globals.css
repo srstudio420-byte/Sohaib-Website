@@ -32,6 +32,13 @@
 
   --animate-marquee: marquee 40s linear infinite;
   --animate-spin-slow: spin 30s linear infinite;
+  --animate-flutter: flutter 3.2s ease-in-out infinite;
+  @keyframes flutter {
+    0%, 100% { transform: translateY(0) scaleX(1); }
+    25% { transform: translateY(-6%) scaleX(0.72); }
+    50% { transform: translateY(-2%) scaleX(1); }
+    75% { transform: translateY(-8%) scaleX(0.8); }
+  }
   @keyframes marquee {
     from { transform: translate3d(0, 0, 0); }
     to { transform: translate3d(-50%, 0, 0); }

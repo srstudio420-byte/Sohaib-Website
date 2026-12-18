@@ -18,7 +18,7 @@ export const personal = {
   /** Main hero / about photograph, e.g. "/images/profile/portrait.jpg" (4:5 works best). */
   portrait: "",
   /** Second photograph used on the About page (optional). */
-  aboutPortrait: "/images/profile/about.jpg",
+  aboutPortrait: "/images/profile/cutout.webp",
   /** Contact email (also used by the mailto fallback on the contact form). */
   email: "srstudio420@gmail.com",
   /** Phone / WhatsApp shown on the contact page. Leave "" to hide it. */
@@ -33,8 +33,8 @@ export const personal = {
    * Homepage cut-out photo: a PNG with a transparent background works best,
    * e.g. "/images/profile/cutout.png". Empty = placeholder silhouette.
    */
-  cutout: "",
-  /** Optional decorative images floating around the cut-out (transparent PNGs). Empty = bordo flower shapes. */
+  cutout: "/images/profile/cutout.webp",
+  /** Optional decorative images floating around the cut-out (transparent PNGs). Empty = the SS butterfly logo in bordo. */
   heroDecor: ["", "", "", ""],
   hero: {
     greeting: "Hello I'm",
