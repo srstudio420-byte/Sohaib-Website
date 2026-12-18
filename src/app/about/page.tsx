@@ -102,16 +102,13 @@ export default function AboutPage() {
           <ul className="border-t border-graphite">
             {skills.map((s, i) => (
               <li key={s.slug} className="border-b border-graphite">
-                <Link href={`/skills/${s.slug}`} className="group grid items-center gap-2 py-6 md:grid-cols-12 md:py-7">
+                <div className="grid items-center gap-2 py-6 md:grid-cols-12 md:py-7">
                   <span className="font-display text-[12px] tracking-widest text-ash md:col-span-1">{pad(i + 1)}</span>
-                  <span className="display text-[clamp(1.6rem,3.2vw,2.75rem)] transition-transform duration-700 ease-expo group-hover:translate-x-3 md:col-span-5">
+                  <span className="display text-[clamp(1.6rem,3.2vw,2.75rem)] md:col-span-5">
                     {s.title}
                   </span>
                   <span className="text-[14px] text-mist md:col-span-5 md:col-start-8">{s.tagline}</span>
-                  <span className="hidden text-right text-xl transition-transform duration-500 group-hover:translate-x-1 md:col-span-1 md:block" aria-hidden>
-                    →
-                  </span>
-                </Link>
+                </div>
               </li>
             ))}
           </ul>

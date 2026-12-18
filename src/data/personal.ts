@@ -42,7 +42,7 @@ export const personal = {
     statement: ["Creativity.", "Storytelling.", "Visual Impact."],
     description:
       "I create meaningful digital experiences through visual storytelling, creative direction, photography, videography, content production, and e-commerce.",
-    primaryCta: { label: "Explore My Work", href: "/projects" },
+    primaryCta: { label: "More About Me", href: "/about" },
     secondaryCta: { label: "Let's Connect", href: "/contact" },
   },
 
@@ -150,15 +150,12 @@ export const processSteps = [
 /** Main navigation (the black pill). "Let's Connect" is added automatically. */
 export const navigation = [
   { label: "Home", href: "/" },
-  { label: "Projects", href: "/projects" },
   { label: "About Me", href: "/about" },
 ] as const;
 
 /** Footer quick links. */
 export const quickLinks = [
   { label: "Home", href: "/" },
-  { label: "Projects", href: "/projects" },
-  { label: "Skills", href: "/skills" },
   { label: "About Me", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "Let's Connect", href: "/contact" },
 ] as const;

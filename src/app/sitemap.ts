@@ -6,7 +6,7 @@ import { projects } from "@/data/projects";
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = personal.siteUrl.replace(/\/$/, "");
   const now = new Date();
-  const pages = ["", "/about", "/skills", "/projects", "/contact"].map((p) => ({
+  const pages = ["", "/about", "/contact"].map((p) => ({
     url: `${base}${p}`,
     lastModified: now,
     changeFrequency: "monthly" as const,

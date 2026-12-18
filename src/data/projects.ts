@@ -209,14 +209,13 @@ export interface HomeProjectTab {
   layout: "grid" | "pair" | "row";
   ratio: string;
   categories: ProjectCategory[];
-  button: { label: string; href: string };
 }
 
 export const homeProjectTabs: HomeProjectTab[] = [
-  { label: "Designing", layout: "grid", ratio: "16/9", categories: ["graphic-design", "brand-identity"], button: { label: "View Design Work", href: "/skills/graphic-designing" } },
-  { label: "Videography", layout: "pair", ratio: "16/9", categories: ["videography"], button: { label: "View Videography", href: "/skills/videography" } },
-  { label: "Photography", layout: "row", ratio: "4/5", categories: ["photography"], button: { label: "View Photography", href: "/skills/photography" } },
-  { label: "Motion Graphics", layout: "grid", ratio: "16/9", categories: ["motion-graphics"], button: { label: "View Motion Work", href: "/skills/motion-graphics" } },
-  { label: "Talking Head", layout: "row", ratio: "9/16", categories: ["talking-head"], button: { label: "View Talking Head", href: "/skills/content-creation" } },
-  { label: "AI Videos", layout: "pair", ratio: "16/9", categories: ["ai-content"], button: { label: "View AI Videos", href: "/skills/ai-content-creation" } },
+  { label: "Designing", layout: "grid", ratio: "16/9", categories: ["graphic-design", "brand-identity"] },
+  { label: "Videography", layout: "pair", ratio: "16/9", categories: ["videography"] },
+  { label: "Photography", layout: "row", ratio: "4/5", categories: ["photography"] },
+  { label: "Motion Graphics", layout: "grid", ratio: "16/9", categories: ["motion-graphics"] },
+  { label: "Talking Head", layout: "row", ratio: "9/16", categories: ["talking-head"] },
+  { label: "AI Videos", layout: "pair", ratio: "16/9", categories: ["ai-content"] },
 ];

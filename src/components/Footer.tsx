@@ -4,9 +4,8 @@ import { socialLinks } from "@/data/social-links";
 
 const footerLinks = [
   { label: "Home", href: "/" },
-  { label: "Projects", href: "/projects" },
-  { label: "Skills", href: "/skills" },
   { label: "About Me", href: "/about" },
+  { label: "Let's Connect", href: "/contact" },
 ];
 
 /** White footer with oversized light-grey name, like the reference. */

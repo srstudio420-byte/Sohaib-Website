@@ -11,10 +11,11 @@ import { cn } from "@/lib/utils";
 
 function Card({ p, ratio, small }: { p: Project; ratio: string; small?: boolean }) {
   return (
-    <Link href={`/projects/${p.slug}`} className="group relative block overflow-hidden rounded-[10px]">
+    <div className="group relative overflow-hidden rounded-[10px]">
       <div className="transition-transform duration-700 ease-expo group-hover:scale-[1.04]">
         <Media
           src={p.cover}
+          video={p.video || undefined}
           alt={`${p.title} cover`}
           ratio={ratio}
           label={p.title}
@@ -22,10 +23,7 @@ function Card({ p, ratio, small }: { p: Project; ratio: string; small?: boolean 
           sizes={small ? "260px" : "(max-width: 768px) 100vw, 520px"}
         />
       </div>
-      <span className="absolute bottom-3 right-3 grid h-10 w-10 translate-y-3 place-items-center rounded-full bg-bordo text-white opacity-0 transition-all duration-500 ease-expo group-hover:translate-y-0 group-hover:opacity-100">
-        <ArrowUpRight className="h-5 w-5" />
-      </span>
-    </Link>
+    </div>
   );
 }
 
@@ -44,7 +42,8 @@ function Slot({ tab, n, small }: { tab: HomeProjectTab; n: number; small?: boole
 
 /**
  * BEYOND THE VISUALS — one button per skill. Clicking a button swaps in that
- * skill's projects (from src/data/projects.ts → homeProjectTabs).
+ * skill's work (from src/data/projects.ts → homeProjectTabs). Cards are not
+ * links: the site has only Home, About Me and Let's Connect.
  */
 export default function BeyondVisuals() {
   const root = useRef<HTMLElement>(null);
@@ -131,10 +130,10 @@ export default function BeyondVisuals() {
 
         <div className="mt-12 flex justify-center">
           <Link
-            href={tab.button.href}
+            href="/contact"
             className="group inline-flex h-12 items-center gap-3 rounded-full bg-bordo px-6 text-[19px] text-white transition-colors hover:bg-cream hover:text-bordo"
           >
-            {tab.button.label}
+            Let&apos;s Connect
             <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:rotate-45" />
           </Link>
         </div>

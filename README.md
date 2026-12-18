@@ -2,6 +2,8 @@
 
 A multi-page portfolio built with **Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · GSAP · Framer Motion · matter-js · Lucide**. The homepage layout follows prathamfolio.com — see `docs/BLUEPRINT.md`.
 
+**Pages (Dec 19): only Home `/`, About Me `/about` and Let's Connect `/contact`.** The Projects and Skills pages were removed; `projects.ts` still feeds the homepage "Beyond the Visuals" tabs and `skills.ts` the About page list and contact form options. Rows below about project or skill pages no longer apply.
+
 All content lives in **`src/data/`**. You never need to open a React component to change text, images or links.
 
 ---
