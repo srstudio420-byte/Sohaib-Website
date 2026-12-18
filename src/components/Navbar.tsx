@@ -1,11 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { navigation } from "@/data/personal";
+import { navigation, personal } from "@/data/personal";
 import { cn } from "@/lib/utils";
 
 /** Centred green pill navigation with the bordo "Let's Connect" button. */
@@ -37,6 +38,15 @@ export default function Navbar() {
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-[1.9rem] max-sm:pt-4"
     >
+      {/* Logo, top left */}
+      <Link
+        href="/"
+        aria-label={`${personal.name}, home`}
+        className="pointer-events-auto absolute left-[3vw] top-[1.9rem] grid h-[64px] w-[64px] place-items-center rounded-full bg-black ring-1 ring-white/15 shadow-[0_10px_40px_rgba(0,0,0,0.18)] transition-transform duration-500 ease-expo hover:rotate-[-12deg] hover:scale-105 max-sm:left-3 max-sm:top-4 max-sm:h-[56px] max-sm:w-[56px]"
+      >
+        <Image src={personal.logo || "/icons/ss-logo-cream.svg"} alt="" width={40} height={40} className="h-[60%] w-[60%] object-contain" priority />
+      </Link>
+
       <nav
         aria-label="Main"
         className="pointer-events-auto relative flex items-center gap-1 rounded-full bg-black p-[0.55rem] ring-1 ring-white/15 shadow-[0_10px_40px_rgba(0,0,0,0.18)] sm:gap-2 sm:pl-6"

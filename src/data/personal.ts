@@ -13,7 +13,7 @@ export const personal = {
   role: "Creative Director & Content Creator",
   /** Monogram shown when no logo image is set (2–3 characters work best). */
   monogram: "SS",
-  /** Logo image, e.g. "/images/logo.svg". Empty = monogram placeholder. */
+  /** Logo shown top left. Empty = the SS butterfly logo in cream (/icons/ss-logo-cream.svg). */
   logo: "",
   /** Main hero / about photograph, e.g. "/images/profile/portrait.jpg" (4:5 works best). */
   portrait: "",
@@ -33,9 +33,9 @@ export const personal = {
    * Homepage cut-out photo: a PNG with a transparent background works best,
    * e.g. "/images/profile/cutout.png". Empty = placeholder silhouette.
    */
-  cutout: "/images/profile/cutout.webp",
-  /** Optional decorative images floating around the cut-out (transparent PNGs). Empty = the SS butterfly logo in bordo. */
-  heroDecor: ["", "", "", ""],
+  cutout: "/images/profile/cutout-paper.webp",
+  /** Optional decorative images floating around the cut-out (transparent PNGs). Empty = the camera lens (/images/profile/lens.webp). Slots 1–2 sit behind the photo, slot 3 in front. */
+  heroDecor: ["", "", ""],
   hero: {
     greeting: "Hello I'm",
     tagline: ["Turning Ideas Into", "Visual Experiences."],

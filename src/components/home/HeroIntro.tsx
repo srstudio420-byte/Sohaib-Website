@@ -17,8 +17,8 @@ import { personal } from "@/data/personal";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
-/** Default floating decoration: the SS butterfly logo in bordo. */
-const DEFAULT_DECOR = "/icons/ss-logo-bordo.svg";
+/** Default floating decoration: a camera lens with the aperture showing. */
+const DEFAULT_DECOR = "/images/profile/lens.webp";
 
 /** Placeholder silhouette shown until you add a transparent cut-out photo. */
 function CutoutPlaceholder() {
@@ -68,15 +68,15 @@ function Decor({
         className="h-full w-full"
       >
         <div
-          className="relative h-full w-full animate-flutter"
-          style={{ animationDelay: `${i * -0.9}s`, rotate: `${[-14, 10, -6, 18][i % 4]}deg` }}
+          className="relative h-full w-full animate-spin-slow"
+          style={{ animationDirection: i % 2 ? "reverse" : "normal" }}
         >
           <Image
             src={src || DEFAULT_DECOR}
             alt=""
             fill
-            sizes="20vw"
-            className="object-contain drop-shadow-[0_14px_18px_rgba(108,21,30,0.3)]"
+            sizes="(max-width: 768px) 40vw, 22vw"
+            className="object-contain drop-shadow-[0_22px_26px_rgba(15,61,58,0.35)]"
           />
         </div>
       </motion.div>
@@ -84,11 +84,11 @@ function Decor({
   );
 }
 
+/** Three lenses: two behind the photo, one slightly in front (front: true). */
 const decorSlots = [
-  { cls: "left-[28%] top-[50%] h-[11vw] w-[11vw] max-md:left-[2%] max-md:top-[56%] max-md:h-[24vw] max-md:w-[24vw]", depth: 18 },
-  { cls: "left-[16%] bottom-[-6%] h-[18vw] w-[18vw] max-md:left-[-8%] max-md:bottom-[-4%] max-md:h-[36vw] max-md:w-[36vw]", depth: 30 },
-  { cls: "right-[24%] top-[56%] h-[12vw] w-[12vw] max-md:right-[0%] max-md:top-[60%] max-md:h-[26vw] max-md:w-[26vw]", depth: -22 },
-  { cls: "right-[26%] bottom-[-9%] h-[9vw] w-[9vw] max-md:right-[10%] max-md:bottom-[-5%] max-md:h-[20vw] max-md:w-[20vw]", depth: -34 },
+  { cls: "left-[25%] top-[38%] h-[15vw] w-[15vw] max-md:left-[-6%] max-md:top-[50%] max-md:h-[34vw] max-md:w-[34vw]", depth: 18, front: false },
+  { cls: "right-[19%] top-[30%] h-[11vw] w-[11vw] max-md:right-[-4%] max-md:top-[46%] max-md:h-[26vw] max-md:w-[26vw]", depth: -22, front: false },
+  { cls: "right-[31%] bottom-[17%] h-[8vw] w-[8vw] max-md:right-[6%] max-md:bottom-[16%] max-md:h-[22vw] max-md:w-[22vw]", depth: -34, front: true },
 ];
 
 export default function HeroIntro() {
@@ -159,7 +159,7 @@ export default function HeroIntro() {
             fill
             priority
             sizes="(max-width: 768px) 80vw, 42vw"
-            className="object-contain object-bottom [filter:drop-shadow(0_0_0_#fdf6ee)_drop-shadow(3px_0_0_#fdf6ee)_drop-shadow(-3px_0_0_#fdf6ee)_drop-shadow(0_-3px_0_#fdf6ee)]"
+            className="object-contain object-bottom drop-shadow-[0_18px_30px_rgba(60,20,10,0.28)]"
           />
         ) : (
           <CutoutPlaceholder />
@@ -167,7 +167,7 @@ export default function HeroIntro() {
       </motion.div>
 
       {decorSlots.map((d, i) => (
-        <Decor key={i} i={i} src={personal.heroDecor[i] ?? ""} className={`z-[5] ${i % 2 ? "z-20" : ""} ${d.cls}`} mx={mx} my={my} depth={d.depth} />
+        <Decor key={i} i={i} src={personal.heroDecor[i] ?? ""} className={`${d.front ? "z-20" : "z-[5]"} ${d.cls}`} mx={mx} my={my} depth={d.depth} />
       ))}
 
       {/* Bottom fade */}
