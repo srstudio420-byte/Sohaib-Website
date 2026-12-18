@@ -1,33 +1,33 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { gsap } from "@/lib/gsap";
 import { archiveSections, type ArchiveSection } from "@/data/archive";
 import Media from "../ui/Media";
 import ArchiveObjectIcon, { objectRatio } from "./ArchiveObjects";
 
-type Item = { kind: "img" | "obj"; x: number; w: number; ratio?: string; speed: number; offset: number };
+type Item = { kind: "img" | "obj"; x: number; w: number; mx: number; mw: number; ratio?: string; speed: number; offset: number };
 
-// Hand-placed layout: x (vw), width (vw), start offset (vh) and speed.
-// 8 work images + 4 skill objects per section. Odd sections are mirrored.
+// Hand-placed layout: x / w = desktop left + width (vw), mx / mw = mobile,
+// start offset (vh) and speed. Mobile values keep every poster fully on screen.
 const layout: Item[] = [
-  { kind: "img", x: 6, w: 12, ratio: "4/5", speed: 1, offset: 5 },
-  { kind: "obj", x: 25, w: 11, speed: 1.35, offset: 30 },
-  { kind: "img", x: 60, w: 16, ratio: "4/5", speed: 0.95, offset: 20 },
-  { kind: "img", x: 84, w: 11, ratio: "1/1", speed: 1.2, offset: 50 },
-  { kind: "img", x: 14, w: 14, ratio: "4/5", speed: 1.1, offset: 70 },
-  { kind: "obj", x: 76, w: 13, speed: 1.45, offset: 85 },
-  { kind: "img", x: 42, w: 12, ratio: "4/5", speed: 1.2, offset: 100 },
-  { kind: "img", x: 66, w: 13, ratio: "4/5", speed: 1.05, offset: 130 },
-  { kind: "obj", x: 5, w: 12, speed: 1.4, offset: 140 },
-  { kind: "img", x: 30, w: 15, ratio: "4/5", speed: 1.15, offset: 160 },
-  { kind: "img", x: 80, w: 12, ratio: "4/5", speed: 1.25, offset: 175 },
-  { kind: "obj", x: 50, w: 12, speed: 1.5, offset: 195 },
+  { kind: "img", x: 4, w: 19, mx: 4, mw: 44, ratio: "4/5", speed: 1, offset: 5 },
+  { kind: "obj", x: 28, w: 7, mx: 56, mw: 16, speed: 1.35, offset: 40 },
+  { kind: "img", x: 56, w: 22, mx: 52, mw: 44, ratio: "4/5", speed: 0.95, offset: 25 },
+  { kind: "img", x: 81, w: 16, mx: 4, mw: 40, ratio: "1/1", speed: 1.2, offset: 65 },
+  { kind: "img", x: 10, w: 20, mx: 52, mw: 44, ratio: "4/5", speed: 1.1, offset: 90 },
+  { kind: "obj", x: 86, w: 7, mx: 10, mw: 16, speed: 1.45, offset: 110 },
+  { kind: "img", x: 40, w: 19, mx: 4, mw: 44, ratio: "4/5", speed: 1.2, offset: 125 },
+  { kind: "img", x: 68, w: 20, mx: 52, mw: 44, ratio: "4/5", speed: 1.05, offset: 165 },
+  { kind: "obj", x: 6, w: 7, mx: 78, mw: 16, speed: 1.4, offset: 175 },
+  { kind: "img", x: 22, w: 21, mx: 4, mw: 44, ratio: "4/5", speed: 1.15, offset: 200 },
+  { kind: "img", x: 76, w: 19, mx: 52, mw: 44, ratio: "4/5", speed: 1.25, offset: 220 },
+  { kind: "obj", x: 52, w: 7, mx: 40, mw: 16, speed: 1.5, offset: 245 },
 ];
 
 /** How far (vh) an item travels over the whole section. */
-const TRAVEL = 380;
+const TRAVEL = 480;
 
 function ArchiveBlock({ section, index }: { section: ArchiveSection; index: number }) {
   const root = useRef<HTMLElement>(null);
@@ -71,7 +71,7 @@ function ArchiveBlock({ section, index }: { section: ArchiveSection; index: numb
     <section
       ref={root}
       aria-labelledby={`va-${section.slug}`}
-      className={`relative h-[320vh] ${mirror ? "bg-cream" : "bg-white"}`}
+      className={`relative h-[400vh] ${mirror ? "bg-cream" : "bg-white"}`}
     >
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div data-va-title className="absolute inset-0 flex flex-col items-center justify-center text-center">
@@ -91,6 +91,7 @@ function ArchiveBlock({ section, index }: { section: ArchiveSection; index: numb
         </div>
         {layout.map((it, i) => {
           const x = mirror ? 100 - it.x - it.w : it.x;
+          const mx = mirror ? 100 - it.mx - it.mw : it.mx;
           const src = it.kind === "img" ? section.images[imgIndex++] ?? "" : "";
           return (
             <div
@@ -99,8 +100,8 @@ function ArchiveBlock({ section, index }: { section: ArchiveSection; index: numb
               data-speed={it.speed}
               data-offset={it.offset}
               data-kind={it.kind}
-              className={`absolute top-0 will-change-transform ${it.kind === "obj" ? "z-0 max-md:!w-[26vw]" : "z-10 max-md:!w-[28vw]"}`}
-              style={{ left: `${x}vw`, width: `${it.w}vw`, transform: "translateY(120vh)" }}
+              className={`absolute top-0 left-[var(--x)] w-[var(--w)] will-change-transform max-md:left-[var(--mx)] max-md:w-[var(--mw)] ${it.kind === "obj" ? "z-0" : "z-10"}`}
+              style={{ "--x": `${x}vw`, "--w": `${it.w}vw`, "--mx": `${mx}vw`, "--mw": `${it.mw}vw`, transform: "translateY(120vh)" } as CSSProperties}
             >
               {it.kind === "obj" ? (
                 section.objectImage ? (
@@ -126,7 +127,7 @@ function ArchiveBlock({ section, index }: { section: ArchiveSection; index: numb
                   className="rounded-[8px] shadow-[0_20px_40px_rgba(15,61,58,0.22)]"
                   label={`${section.title} image`}
                   showText={it.w >= 14}
-                  sizes="20vw"
+                  sizes="(max-width: 768px) 44vw, 22vw"
                 />
               )}
             </div>
