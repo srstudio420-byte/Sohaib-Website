@@ -1,3 +1,5 @@
+import { featuredDesigns } from "./designs";
+
 /**
  * VISUAL ARCHIVE — six homepage sections, one per skill.
  * ----------------------------------------------------------------------------
@@ -24,7 +26,7 @@ export interface ArchiveSection {
 }
 
 export const archiveSections: ArchiveSection[] = [
-  { slug: "designing", title: "Designing", object: "folder", objectImage: "/images/archive/objects/designing.webp", images: [] },
+  { slug: "designing", title: "Designing", object: "folder", objectImage: "/images/archive/objects/designing.webp", images: featuredDesigns },
   { slug: "videography", title: "Videography", object: "cinema-camera", objectImage: "/images/archive/objects/videography.webp", images: [] },
   { slug: "photography", title: "Photography", object: "camera", objectImage: "/images/archive/objects/photography.webp", images: [] },
   { slug: "motion-graphics", title: "Motion Graphics", object: "motion", objectImage: "/images/archive/objects/motion-graphics.webp", images: [] },

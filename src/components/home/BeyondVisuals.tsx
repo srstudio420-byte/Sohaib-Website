@@ -6,7 +6,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import { homeProjectTabs, projects, type HomeProjectTab, type Project } from "@/data/projects";
+import Image from "next/image";
 import Media from "../ui/Media";
+import { designGallery } from "@/data/designs";
 import { cn } from "@/lib/utils";
 
 function Card({ p, ratio, small }: { p: Project; ratio: string; small?: boolean }) {
@@ -49,7 +51,8 @@ export default function BeyondVisuals() {
   const root = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   const tab = homeProjectTabs[active];
-  const take = { grid: 4, pair: 2, row: 4 }[tab.layout];
+  const take = { grid: 4, pair: 2, row: 4, gallery: 0 }[tab.layout];
+  const [more, setMore] = useState(12);
   const shown = projects.filter((p) => p.categories.some((c) => tab.categories.includes(c))).slice(0, take);
   const empty = Math.max(0, take - shown.length);
   const small = tab.layout === "row";
@@ -109,6 +112,44 @@ export default function BeyondVisuals() {
         </div>
 
         <AnimatePresence mode="wait">
+          {tab.layout === "gallery" ? (
+            <motion.div
+              key={active}
+              role="tabpanel"
+              aria-label={tab.label}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-10 md:mt-12"
+            >
+              <div className="columns-2 gap-3 md:columns-3 md:gap-4">
+                {designGallery.slice(0, more).map((d, i) => (
+                  <div key={d.src} className="group mb-3 break-inside-avoid overflow-hidden rounded-[10px] md:mb-4">
+                    <Image
+                      src={d.src}
+                      alt={`Design work ${i + 1}`}
+                      width={d.w}
+                      height={d.h}
+                      sizes="(max-width: 768px) 50vw, 360px"
+                      className="h-auto w-full transition-transform duration-700 ease-expo group-hover:scale-[1.04]"
+                    />
+                  </div>
+                ))}
+              </div>
+              {more < designGallery.length && (
+                <div className="mt-8 flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() => setMore((m) => m + 12)}
+                    className="rounded-full border-[1.5px] border-cream px-6 py-2.5 text-[15px] text-cream transition-colors hover:bg-cream hover:text-bordo"
+                  >
+                    Show more ({designGallery.length - more})
+                  </button>
+                </div>
+              )}
+            </motion.div>
+          ) : (
           <motion.div
             key={active}
             role="tabpanel"
@@ -126,6 +167,7 @@ export default function BeyondVisuals() {
               <Slot key={`slot-${i}`} tab={tab} n={shown.length + i + 1} small={small} />
             ))}
           </motion.div>
+          )}
         </AnimatePresence>
 
         <div className="mt-12 flex justify-center">
