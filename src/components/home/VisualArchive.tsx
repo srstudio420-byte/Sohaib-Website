@@ -13,17 +13,17 @@ type Item = { kind: "img" | "obj"; x: number; w: number; ratio?: string; speed: 
 // 8 work images + 4 skill objects per section. Odd sections are mirrored.
 const layout: Item[] = [
   { kind: "img", x: 6, w: 12, ratio: "4/5", speed: 1, offset: 5 },
-  { kind: "obj", x: 26, w: 9, speed: 1.35, offset: 30 },
+  { kind: "obj", x: 25, w: 13, speed: 1.35, offset: 30 },
   { kind: "img", x: 60, w: 16, ratio: "4/5", speed: 0.95, offset: 20 },
   { kind: "img", x: 84, w: 11, ratio: "1/1", speed: 1.2, offset: 50 },
   { kind: "img", x: 14, w: 14, ratio: "4/5", speed: 1.1, offset: 70 },
-  { kind: "obj", x: 76, w: 12, speed: 1.45, offset: 85 },
+  { kind: "obj", x: 76, w: 16, speed: 1.45, offset: 85 },
   { kind: "img", x: 42, w: 12, ratio: "4/5", speed: 1.2, offset: 100 },
   { kind: "img", x: 66, w: 13, ratio: "4/5", speed: 1.05, offset: 130 },
-  { kind: "obj", x: 6, w: 10, speed: 1.4, offset: 140 },
+  { kind: "obj", x: 5, w: 14, speed: 1.4, offset: 140 },
   { kind: "img", x: 30, w: 15, ratio: "4/5", speed: 1.15, offset: 160 },
   { kind: "img", x: 80, w: 12, ratio: "4/5", speed: 1.25, offset: 175 },
-  { kind: "obj", x: 52, w: 11, speed: 1.5, offset: 195 },
+  { kind: "obj", x: 50, w: 15, speed: 1.5, offset: 195 },
 ];
 
 /** How far (vh) an item travels over the whole section. */
@@ -99,7 +99,7 @@ function ArchiveBlock({ section, index }: { section: ArchiveSection; index: numb
               data-speed={it.speed}
               data-offset={it.offset}
               data-kind={it.kind}
-              className={`absolute top-0 will-change-transform ${it.kind === "obj" ? "max-md:!w-[24vw]" : "max-md:!w-[28vw]"}`}
+              className={`absolute top-0 will-change-transform ${it.kind === "obj" ? "max-md:!w-[32vw]" : "max-md:!w-[28vw]"}`}
               style={{ left: `${x}vw`, width: `${it.w}vw`, transform: "translateY(120vh)" }}
             >
               {it.kind === "obj" ? (
@@ -109,7 +109,7 @@ function ArchiveBlock({ section, index }: { section: ArchiveSection; index: numb
                       src={section.objectImage}
                       alt=""
                       fill
-                      sizes="(max-width: 768px) 24vw, 12vw"
+                      sizes="(max-width: 768px) 32vw, 16vw"
                       className="object-contain drop-shadow-[0_24px_28px_rgba(15,61,58,0.3)]"
                     />
                   </div>
