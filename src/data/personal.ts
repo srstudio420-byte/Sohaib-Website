@@ -55,7 +55,7 @@ export const personal = {
   footerLines: ["Creative Direction.", "Visual Storytelling.", "Digital Growth."],
   intro: {
     heading: "More Than Just Creativity.",
-    lead: "Creative Director and content creator from Lahore, with 6+ years across filmmaking, photography, videography, design and post-production.",
+    lead: "Creative Director and content creator from Lahore, with 4+ years across filmmaking, photography, videography and post-production, and 6+ years in design.",
     paragraphs: [
       "I take projects from pre-production to final delivery: scripting, shoot planning, directing, editing, design, client communication and team management.",
       "Today I lead creative production at Nexquick, a digital agency, for brands like ZainJee Fabrics, Draffan Qaiser, Nourish by Dr Affan, Bilal Marth and Mléko.",
