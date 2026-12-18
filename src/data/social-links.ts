@@ -14,7 +14,7 @@ export interface SocialLink {
 }
 
 export const socialLinks: SocialLink[] = [
-  { id: "instagram", label: "Instagram", handle: "@yourhandle", href: "https://www.instagram.com/" },
-  { id: "behance", label: "Behance", handle: "behance.net/yourname", href: "https://www.behance.net/" },
-  { id: "linkedin", label: "LinkedIn", handle: "in/yourname", href: "https://www.linkedin.com/" },
+  { id: "instagram", label: "Instagram · WearNumaish", handle: "@wearnumaish", href: "https://www.instagram.com/wearnumaish" },
+  { id: "instagram-culture", label: "Instagram · Numaish Culture", handle: "@numaishculture", href: "https://www.instagram.com/numaishculture" },
+  { id: "behance", label: "Behance", handle: "behance.net/sohaibsohail2", href: "https://www.behance.net/sohaibsohail2" },
 ];

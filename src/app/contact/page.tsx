@@ -34,6 +34,14 @@ export default function ContactPage() {
                 {personal.email}
               </a>
             </Reveal>
+            {personal.phone && (
+              <Reveal delay={0.11}>
+                <p className="eyebrow mb-3">Phone / WhatsApp</p>
+                <a href={`tel:${personal.phone.replace(/[^0-9+]/g, "")}`} className="text-xl transition-colors hover:text-mist md:text-2xl">
+                  {personal.phone}
+                </a>
+              </Reveal>
+            )}
             <Reveal delay={0.14}>
               <p className="eyebrow mb-4">Social</p>
               <ul className="border-t border-graphite">

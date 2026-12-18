@@ -89,3 +89,9 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* About page: the sticker on the photo pops in when it changes. */
+@keyframes tagpop {
+  from { transform: translateY(12px) scale(0.6) rotate(-8deg); opacity: 0; }
+  to { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+}

@@ -8,25 +8,27 @@
 
 export const personal = {
   /** Your name, shown in the footer, page titles and SEO. */
-  name: "Your Name",
+  name: "Sohaib Sohail",
   /** Short role line used in the navbar logo fallback and metadata. */
   role: "Creative Director & Content Creator",
   /** Monogram shown when no logo image is set (2–3 characters work best). */
-  monogram: "YN",
+  monogram: "SS",
   /** Logo image, e.g. "/images/logo.svg". Empty = monogram placeholder. */
   logo: "",
   /** Main hero / about photograph, e.g. "/images/profile/portrait.jpg" (4:5 works best). */
   portrait: "",
   /** Second photograph used on the About page (optional). */
-  aboutPortrait: "",
+  aboutPortrait: "/images/profile/about.jpg",
   /** Contact email (also used by the mailto fallback on the contact form). */
-  email: "hello@example.com",
-  location: "Available worldwide · Remote & on-site",
+  email: "srstudio420@gmail.com",
+  /** Phone / WhatsApp shown on the contact page. Leave "" to hide it. */
+  phone: "0310-1498014",
+  location: "Lahore, Pakistan · Available worldwide",
   /** Public URL of the site. Can also be set with NEXT_PUBLIC_SITE_URL. */
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://yourdomain.com",
 
   /** Short name shown huge behind your photo on the homepage. */
-  firstName: "Your Name",
+  firstName: "Sohaib",
   /**
    * Homepage cut-out photo: a PNG with a transparent background works best,
    * e.g. "/images/profile/cutout.png". Empty = placeholder silhouette.
@@ -41,7 +43,7 @@ export const personal = {
     headline: ["Turning Ideas", "Into Visual", "Experiences."],
     statement: ["Creativity.", "Storytelling.", "Visual Impact."],
     description:
-      "I create meaningful digital experiences through visual storytelling, creative direction, photography, videography, content production, and e-commerce.",
+      "Creative Director at Nexquick. I take brands from the first idea to the final frame: shoots, scripts, edits, design, AI video and e-commerce.",
     primaryCta: { label: "More About Me", href: "/about" },
     secondaryCta: { label: "Let's Connect", href: "/contact" },
   },
@@ -53,11 +55,11 @@ export const personal = {
   footerLines: ["Creative Direction.", "Visual Storytelling.", "Digital Growth."],
   intro: {
     heading: "More Than Just Creativity.",
-    lead: "A multidisciplinary creative working across the full arc of a project, from the first idea to the final frame.",
+    lead: "Creative Director and content creator from Lahore, with 6+ years across filmmaking, photography, videography, design and post-production.",
     paragraphs: [
-      "I am a Creative Director and Content Creator with experience across filmmaking, content creation, photography, videography, graphic design, post-production, e-commerce, brand building, and digital marketing.",
-      "My experience covers the complete creative process, from pre-production and scripting to shoot planning, directing, editing, design, and final delivery.",
-      "I also have experience managing teams, communicating with clients, developing brands, and managing e-commerce operations.",
+      "I take projects from pre-production to final delivery: scripting, shoot planning, directing, editing, design, client communication and team management.",
+      "Today I lead creative production at Nexquick, a digital agency, for brands like ZainJee Fabrics, Draffan Qaiser, Nourish by Dr Affan, Bilal Marth and Mléko.",
+      "Before that I built and scaled two brands end to end, Jild Craft and WearNumaish, and I bring that hands-on e-commerce, brand building and digital marketing experience to every project.",
     ],
   },
 
