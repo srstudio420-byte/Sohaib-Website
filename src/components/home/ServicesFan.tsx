@@ -56,12 +56,15 @@ export default function ServicesFan() {
     const ctx = gsap.context(() => {
       mm.add("(min-width: 768px)", () => {
         const tl = gsap.timeline({
-          scrollTrigger: { trigger: el, start: "top top", end: "+=140%", scrub: 0.8, pin: true },
+          scrollTrigger: { trigger: el, start: "top top", end: "+=170%", scrub: 0.8, pin: true },
         });
-        tl.fromTo(el, { backgroundColor: "#ffffff" }, { backgroundColor: "#f2e7da", duration: 1 }, 0.6)
-          .fromTo("[data-card]", { y: "62vh", rotate: 0 }, { y: 0, rotate: (i) => tilts[i], stagger: 0.12, duration: 1, ease: "power2.out" }, 0)
-          .fromTo("[data-label]", { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", stagger: 0.1, duration: 0.6 }, 0.9)
-          .fromTo("[data-label-text]", { y: 24, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.1, duration: 0.5 }, 1.1);
+        // 1) cards rise tilted and overlapping, 2) labels colour in, 3) they straighten into a spaced row
+        tl.fromTo(el, { backgroundColor: "#ffffff" }, { backgroundColor: "#f2e7da", duration: 1 }, 0.4)
+          .fromTo("[data-card]", { y: "70vh", rotate: (i) => tilts[i] * 2.2 }, { y: "4vh", rotate: (i) => tilts[i], stagger: 0.12, duration: 1, ease: "power2.out" }, 0)
+          .fromTo("[data-label]", { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", stagger: 0.1, duration: 0.5 }, 0.7)
+          .fromTo("[data-label-text]", { y: 24, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.1, duration: 0.4 }, 0.9)
+          .to("[data-card]", { y: 0, rotate: 0, x: (i) => (i - 1.5) * 26, duration: 0.8, ease: "power2.inOut" }, 1.5)
+          .to({}, { duration: 0.3 });
       });
       mm.add("(max-width: 767px)", () => {
         gsap.set(el, { backgroundColor: "#f2e7da" });

@@ -46,6 +46,11 @@ export const personal = {
     secondaryCta: { label: "Let's Connect", href: "/contact" },
   },
 
+  /** Centred statement under the hero (words light up as you scroll). */
+  statement:
+    "I combine creative direction with hands-on production to deliver visual work that is clear, consistent and made to perform. From the first idea to the final frame, every piece is planned, shot, designed and edited with intent.",
+  /** Three short lines in the footer. */
+  footerLines: ["Creative Direction.", "Visual Storytelling.", "Digital Growth."],
   intro: {
     heading: "More Than Just Creativity.",
     lead: "A multidisciplinary creative working across the full arc of a project, from the first idea to the final frame.",
@@ -101,13 +106,6 @@ export const reels = [
  * e.g. "/images/archive/01.jpg". Empty slots show placeholders.
  */
 export const visualArchive: string[] = [];
-
-/** "Featured Designs" pair on the homepage (two wide images). */
-export const featuredDesigns = {
-  title: "Brand & Product Visuals",
-  images: ["", ""],
-  link: { label: "View Design Work", href: "/skills/graphic-designing" },
-};
 
 /** Animated statistics. Only use numbers you can stand behind. */
 export const stats = [

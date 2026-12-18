@@ -194,3 +194,31 @@ export const getProjectsForSkill = (skill: SkillSlug) =>
 export const featuredProjects = () => projects.filter((p) => p.featured);
 
 export const categoryLabel = (id: ProjectCategory) => projectCategories[id];
+
+/**
+ * HOMEPAGE "Beyond the Visuals" tabs.
+ * layout: "grid" (2×2 cards), "pair" (2 cards), "row" (4 small cards),
+ *         "glow" (cut-out product images with a coloured glow behind them).
+ * Card layouts show projects from `categories`; "glow" shows `images`.
+ */
+export const homeProjectTabs: {
+  label: string;
+  layout: "grid" | "pair" | "row" | "glow";
+  categories?: ProjectCategory[];
+  images?: { src: string; glow: string; alt: string }[];
+  button?: { label: string; href: string };
+}[] = [
+  { label: "Photography & Videography", layout: "grid", categories: ["photography", "videography", "motion-graphics"] },
+  { label: "Design & Branding", layout: "pair", categories: ["graphic-design", "brand-identity"] },
+  { label: "Content, AI & E-commerce", layout: "row", categories: ["content-creation", "ai-content", "ecommerce"] },
+  {
+    label: "Product Photography",
+    layout: "glow",
+    // Transparent PNGs of products you shot, e.g. "/images/photography/product-1.png"
+    images: [
+      { src: "", glow: "#2fd5ff", alt: "Product shot 1" },
+      { src: "", glow: "#3cff4a", alt: "Product shot 2" },
+    ],
+    button: { label: "View Product Work", href: "/skills/photography" },
+  },
+];

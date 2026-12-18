@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Desktop-only dot cursor that inverts over light/dark sections. The native cursor stays visible for usability;
+ * Desktop-only dot cursor that grows into a soft grey circle over links. The native cursor stays visible for usability;
  * the ring grows over links and buttons. Disabled for touch and reduced motion.
  */
 export default function CustomCursor() {
@@ -67,7 +67,7 @@ export default function CustomCursor() {
         ref={ring}
         aria-hidden
         data-hover="false"
-        className="pointer-events-none fixed left-0 top-0 z-[90] h-3 w-3 rounded-full bg-white opacity-0 mix-blend-difference transition-[width,height,opacity] duration-300 ease-expo data-[hover=true]:h-12 data-[hover=true]:w-12"
+        className="pointer-events-none fixed left-0 top-0 z-[90] h-3 w-3 rounded-full bg-[#111] opacity-0 ring-1 ring-white/40 transition-[width,height,opacity,background-color] duration-300 ease-expo data-[hover=true]:h-20 data-[hover=true]:w-20 data-[hover=true]:bg-black/25 data-[hover=true]:ring-0"
       />
       <div
         ref={dot}

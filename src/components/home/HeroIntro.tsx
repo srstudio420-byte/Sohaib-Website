@@ -201,7 +201,7 @@ export default function HeroIntro() {
       ))}
 
       {/* Bottom fade */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[18%] bg-gradient-to-t from-cream via-cream/70 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[18%] bg-gradient-to-t from-white via-white/70 to-transparent" />
 
       {/* Greeting */}
       <motion.div
