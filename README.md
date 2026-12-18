@@ -30,7 +30,9 @@ Deploy: push to GitHub and import the repo on **Vercel**. No configuration is ne
 | **Your name (giant hero text)** | — | `firstName` and `name` in `personal.ts` |
 | **Hero cut-out photo** (transparent PNG) | `public/images/profile/cutout.png` | `cutout: "/images/profile/cutout.png"` |
 | **Floating hero decorations** (transparent PNGs) | `public/images/decor/` | `heroDecor: [...]` (empty = orange suns) |
-| **Visual archive images** | `public/images/archive/` | `visualArchive: [...]` in `personal.ts` |
+| **Visual Archive images** (6 sections, one per skill) | `public/images/archive/<section>/01.jpg` | `images: [...]` of that section in `src/data/archive.ts` |
+| **Visual Archive 3D objects** (transparent PNG) | `public/images/archive/objects/<section>.png` | `objectImage` of that section in `src/data/archive.ts` (empty = built-in icon) |
+| **Beyond the Visuals skill buttons** | — | `homeProjectTabs` in `src/data/projects.ts` (a tab shows projects whose `categories` match) |
 | **Reels (Video Editing section)** | `public/videos/reels/` | `reels: [...]` in `personal.ts` |
 | **Service cards** | — | `src/data/services.ts` |
 | **Toolkit icons** (optional) | `public/icons/` | `icon` on each tool in `tools.ts` |

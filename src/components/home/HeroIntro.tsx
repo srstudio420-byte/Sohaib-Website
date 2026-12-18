@@ -24,12 +24,12 @@ function Sun({ className }: { className?: string }) {
     <svg viewBox="0 0 200 200" className={className} aria-hidden>
       <defs>
         <radialGradient id="sun-core" cx="45%" cy="40%" r="60%">
-          <stop offset="0%" stopColor="#5a3510" />
-          <stop offset="100%" stopColor="#1f1206" />
+          <stop offset="0%" stopColor="#1d5c57" />
+          <stop offset="100%" stopColor="#0a2826" />
         </radialGradient>
         <linearGradient id="sun-petal" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#ffd23a" />
-          <stop offset="100%" stopColor="#ff9a00" />
+          <stop offset="0%" stopColor="#a52a37" />
+          <stop offset="100%" stopColor="#6c151e" />
         </linearGradient>
       </defs>
       {Array.from({ length: petals }).map((_, i) => (
@@ -40,7 +40,7 @@ function Sun({ className }: { className?: string }) {
           rx="15"
           ry="40"
           fill="url(#sun-petal)"
-          stroke="#e98a00"
+          stroke="#5a1018"
           strokeWidth="1"
           transform={`rotate(${(360 / petals) * i + (i % 2 ? 6 : 0)} 100 100)`}
         />
@@ -49,7 +49,7 @@ function Sun({ className }: { className?: string }) {
       {Array.from({ length: 40 }).map((_, i) => {
         const a = i * 2.399963;
         const r = 4.8 * Math.sqrt(i);
-        return <circle key={i} cx={100 + Math.cos(a) * r} cy={100 + Math.sin(a) * r} r="1.6" fill="#8a5a22" opacity="0.8" />;
+        return <circle key={i} cx={Math.round((100 + Math.cos(a) * r) * 100) / 100} cy={Math.round((100 + Math.sin(a) * r) * 100) / 100} r="1.6" fill="#f5dabf" opacity="0.8" />;
       })}
     </svg>
   );
@@ -62,8 +62,8 @@ function CutoutPlaceholder() {
       <svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMax meet" className="h-full w-full" aria-hidden>
         <path
           d="M200 40c52 0 88 40 88 96 0 40-18 72-44 88v26c70 12 132 46 150 110 8 30 6 100 6 160H0c0-60-2-130 6-160 18-64 80-98 150-110v-26c-26-16-44-48-44-88 0-56 36-96 88-96z"
-          fill="#3a3632"
-          stroke="#fff"
+          fill="#0f3d3a"
+          stroke="#fdf6ee"
           strokeWidth="9"
           strokeLinejoin="round"
         />
@@ -189,7 +189,7 @@ export default function HeroIntro() {
             fill
             priority
             sizes="(max-width: 768px) 80vw, 42vw"
-            className="object-contain object-bottom [filter:drop-shadow(0_0_0_#fff)_drop-shadow(3px_0_0_#fff)_drop-shadow(-3px_0_0_#fff)_drop-shadow(0_-3px_0_#fff)]"
+            className="object-contain object-bottom [filter:drop-shadow(0_0_0_#fdf6ee)_drop-shadow(3px_0_0_#fdf6ee)_drop-shadow(-3px_0_0_#fdf6ee)_drop-shadow(0_-3px_0_#fdf6ee)]"
           />
         ) : (
           <CutoutPlaceholder />
@@ -234,7 +234,7 @@ export default function HeroIntro() {
         <p className="text-[15px] leading-relaxed text-ink">{personal.role}. Visual storytelling across photo, video, design and e-commerce.</p>
         <Link href="/about" className="group mt-4 inline-flex items-center gap-2 text-[15px] font-medium text-black">
           About Me
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-black text-white transition-colors group-hover:bg-orange">
+          <span className="grid h-8 w-8 place-items-center rounded-full bg-black text-white transition-colors group-hover:bg-bordo">
             <ArrowUpRight className="h-4 w-4" />
           </span>
         </Link>

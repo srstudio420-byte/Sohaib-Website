@@ -22,11 +22,11 @@ export default function Footer() {
           ))}
         </p>
         <nav aria-label="Quick links" className="md:col-span-3 md:col-start-8">
-          <p className="mb-3 text-[clamp(1rem,1.3vw,1.3rem)] font-medium text-[#f7931e]">Quick Links</p>
+          <p className="mb-3 text-[clamp(1rem,1.3vw,1.3rem)] font-medium text-bordo">Quick Links</p>
           <ul className="space-y-1.5">
             {footerLinks.map((n) => (
               <li key={n.href}>
-                <Link href={n.href} className="text-[clamp(1rem,1.25vw,1.2rem)] transition-colors hover:text-orange">
+                <Link href={n.href} className="text-[clamp(1rem,1.25vw,1.2rem)] transition-colors hover:text-bordo">
                   {n.label}
                 </Link>
               </li>
@@ -34,17 +34,17 @@ export default function Footer() {
           </ul>
         </nav>
         <div className="md:col-span-2">
-          <p className="mb-3 text-[clamp(1rem,1.3vw,1.3rem)] font-medium text-[#f7931e]">Connect Me On</p>
+          <p className="mb-3 text-[clamp(1rem,1.3vw,1.3rem)] font-medium text-bordo">Connect Me On</p>
           <ul className="space-y-1.5">
             {socialLinks.map((s) => (
               <li key={s.id}>
-                <a href={s.href} target="_blank" rel="noreferrer" className="text-[clamp(1rem,1.25vw,1.2rem)] transition-colors hover:text-orange">
+                <a href={s.href} target="_blank" rel="noreferrer" className="text-[clamp(1rem,1.25vw,1.2rem)] transition-colors hover:text-bordo">
                   {s.label}
                 </a>
               </li>
             ))}
             <li>
-              <a href={`mailto:${personal.email}`} className="text-[clamp(1rem,1.25vw,1.2rem)] transition-colors hover:text-orange">
+              <a href={`mailto:${personal.email}`} className="text-[clamp(1rem,1.25vw,1.2rem)] transition-colors hover:text-bordo">
                 Email
               </a>
             </li>
@@ -54,7 +54,7 @@ export default function Footer() {
 
       <p
         aria-hidden
-        className="pointer-events-none -mb-[0.2em] select-none whitespace-nowrap text-center font-semibold leading-[0.85] tracking-[-0.05em] text-[#ebe9e6]"
+        className="pointer-events-none -mb-[0.2em] select-none whitespace-nowrap text-center font-semibold leading-[0.85] tracking-[-0.05em] text-cloud"
         style={{ fontSize: `min(${Math.min(24, 140 / personal.firstName.length)}vw, 30rem)` }}
       >
         {personal.firstName}

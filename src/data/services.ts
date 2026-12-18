@@ -15,8 +15,8 @@ export interface Service {
 }
 
 export const services: Service[] = [
-  { title: "Photography & Videography", href: "/skills/videography", art: "circle", from: "#00c6ff", to: "#0033aa", skills: "Product, lifestyle and brand shoots" },
-  { title: "Graphic Design & Branding", href: "/skills/graphic-designing", art: "square", from: "#00b86b", to: "#00b4e0", skills: "Identities, social and campaign design" },
-  { title: "Content & AI Creation", href: "/skills/content-creation", art: "triangle", from: "#ff2d95", to: "#ff6a3d", skills: "Content, reels, motion and AI visuals" },
-  { title: "E-commerce & Meta Ads", href: "/skills/ecommerce", art: "diamond", from: "#ffe600", to: "#ff6a00", skills: "Shopify stores and paid social" },
+  { title: "Photography & Videography", href: "/skills/videography", art: "circle", from: "#a52a37", to: "#6c151e", skills: "Product, lifestyle and brand shoots" },
+  { title: "Graphic Design & Branding", href: "/skills/graphic-designing", art: "square", from: "#2f7a72", to: "#0f3d3a", skills: "Identities, social and campaign design" },
+  { title: "Content & AI Creation", href: "/skills/content-creation", art: "triangle", from: "#6c151e", to: "#0f3d3a", skills: "Content, reels, motion and AI visuals" },
+  { title: "E-commerce & Meta Ads", href: "/skills/ecommerce", art: "diamond", from: "#e0b48c", to: "#6c151e", skills: "Shopify stores and paid social" },
 ];

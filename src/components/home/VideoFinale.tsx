@@ -13,7 +13,7 @@ const WORD = "VideoEditing";
  * VIDEO EDITING + CLOSING CTA
  * 1. "VideoEditing" builds letter by letter (each letter zooms in from the viewer).
  * 2. Four reels rise from below and lock into a row at the top.
- * 3. The background floods orange for the call-to-action, then fades back to
+ * 3. The background floods bordo for the call-to-action, then fades back to
  *    white as the footer arrives.
  */
 export default function VideoFinale() {
@@ -25,7 +25,7 @@ export default function VideoFinale() {
     const el = root.current;
     if (!el || !stage.current || !cta.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      el.style.backgroundColor = "#ff8a1f";
+      el.style.backgroundColor = "#6c151e";
       return;
     }
     const ctx = gsap.context(() => {
@@ -33,8 +33,8 @@ export default function VideoFinale() {
       const tl = gsap.timeline({ scrollTrigger: st });
       tl.fromTo(
         "[data-letter]",
-        { scale: 2.6, opacity: 0, color: "#f4f4f4" },
-        { scale: 1, opacity: 1, color: "#d6d6d6", stagger: 0.05, duration: 0.35, ease: "power2.out" },
+        { scale: 2.6, opacity: 0, color: "#fdf6ee" },
+        { scale: 1, opacity: 1, color: "#ead2b8", stagger: 0.05, duration: 0.35, ease: "power2.out" },
         0,
       );
       gsap.utils.toArray<HTMLElement>("[data-reel]").forEach((r, i) => {
@@ -44,13 +44,13 @@ export default function VideoFinale() {
 
       gsap.fromTo(
         el,
-        { backgroundColor: "#ffffff" },
-        { backgroundColor: "#ff8a1f", ease: "none", scrollTrigger: { trigger: cta.current, start: "top 90%", end: "top 35%", scrub: true } },
+        { backgroundColor: "#fdf6ee" },
+        { backgroundColor: "#6c151e", ease: "none", scrollTrigger: { trigger: cta.current, start: "top 90%", end: "top 35%", scrub: true } },
       );
       gsap.fromTo(
         el,
-        { backgroundColor: "#ff8a1f" },
-        { backgroundColor: "#ffffff", ease: "none", immediateRender: false, scrollTrigger: { trigger: cta.current, start: "bottom 75%", end: "bottom 25%", scrub: true } },
+        { backgroundColor: "#6c151e" },
+        { backgroundColor: "#fdf6ee", ease: "none", immediateRender: false, scrollTrigger: { trigger: cta.current, start: "bottom 75%", end: "bottom 25%", scrub: true } },
       );
 
       gsap.from("[data-cta-line]", {
@@ -71,7 +71,7 @@ export default function VideoFinale() {
         <div className="sticky top-0 h-[100svh] overflow-hidden">
           <h2
             id="ve-title"
-            className="absolute inset-x-0 top-[70%] flex -translate-y-1/2 max-md:top-[60%] select-none justify-center whitespace-nowrap text-[clamp(2.4rem,14vw,15rem)] font-semibold leading-none tracking-[-0.06em] text-[#d6d6d6]"
+            className="absolute inset-x-0 top-[70%] flex -translate-y-1/2 max-md:top-[60%] select-none justify-center whitespace-nowrap text-[clamp(2.4rem,14vw,15rem)] font-semibold leading-none tracking-[-0.06em] text-[#ead2b8]"
             style={{ perspective: "800px" }}
           >
             <span className="sr-only">Video Editing</span>
@@ -107,7 +107,7 @@ export default function VideoFinale() {
       </section>
 
       <section ref={cta} aria-labelledby="cta-title" className="flex min-h-[110svh] flex-col items-center justify-center px-5 py-24 text-center">
-        <h2 id="cta-title" className="text-[clamp(2.8rem,6.6vw,6.6rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-[#5a2b00]">
+        <h2 id="cta-title" className="text-[clamp(2.8rem,6.6vw,6.6rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-cream">
           {personal.contact.heading.map((l) => (
             <span key={l} data-cta-line className="block">
               {l}

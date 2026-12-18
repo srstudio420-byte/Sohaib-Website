@@ -32,7 +32,7 @@ export const personal = {
    * e.g. "/images/profile/cutout.png". Empty = placeholder silhouette.
    */
   cutout: "",
-  /** Optional decorative images floating around the cut-out (transparent PNGs). Empty = orange sun shapes. */
+  /** Optional decorative images floating around the cut-out (transparent PNGs). Empty = bordo flower shapes. */
   heroDecor: ["", "", "", ""],
   hero: {
     greeting: "Hello I'm",
@@ -101,11 +101,7 @@ export const reels = [
   { video: "", poster: "", link: "" },
 ];
 
-/**
- * VISUAL ARCHIVE: images that scroll across the homepage in three rows.
- * e.g. "/images/archive/01.jpg". Empty slots show placeholders.
- */
-export const visualArchive: string[] = [];
+/* VISUAL ARCHIVE images now live per skill in src/data/archive.ts. */
 
 /** Animated statistics. Only use numbers you can stand behind. */
 export const stats = [

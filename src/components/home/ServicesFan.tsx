@@ -49,7 +49,7 @@ export default function ServicesFan() {
     const el = root.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      el.style.backgroundColor = "#f2e7da";
+      el.style.backgroundColor = "#f5dabf";
       return;
     }
     const mm = gsap.matchMedia();
@@ -59,7 +59,7 @@ export default function ServicesFan() {
           scrollTrigger: { trigger: el, start: "top top", end: "+=170%", scrub: 0.8, pin: true },
         });
         // 1) cards rise tilted and overlapping, 2) labels colour in, 3) they straighten into a spaced row
-        tl.fromTo(el, { backgroundColor: "#ffffff" }, { backgroundColor: "#f2e7da", duration: 1 }, 0.4)
+        tl.fromTo(el, { backgroundColor: "#fdf6ee" }, { backgroundColor: "#f5dabf", duration: 1 }, 0.4)
           .fromTo("[data-card]", { y: "70vh", rotate: (i) => tilts[i] * 2.2 }, { y: "4vh", rotate: (i) => tilts[i], stagger: 0.12, duration: 1, ease: "power2.out" }, 0)
           .fromTo("[data-label]", { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", stagger: 0.1, duration: 0.5 }, 0.7)
           .fromTo("[data-label-text]", { y: 24, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.1, duration: 0.4 }, 0.9)
@@ -67,7 +67,7 @@ export default function ServicesFan() {
           .to({}, { duration: 0.3 });
       });
       mm.add("(max-width: 767px)", () => {
-        gsap.set(el, { backgroundColor: "#f2e7da" });
+        gsap.set(el, { backgroundColor: "#f5dabf" });
         gsap.utils.toArray<HTMLElement>("[data-card]").forEach((c, i) => {
           gsap.from(c, { y: 80, rotate: 0, opacity: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: c, start: "top 90%" }, delay: (i % 2) * 0.08 });
         });

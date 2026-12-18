@@ -1,26 +1,29 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   DESIGN SYSTEM — strictly monochrome.
-   The default Tailwind palette is removed so no accent colour can slip in.
+   DESIGN SYSTEM — three-colour theme: Bordo #6C151E, Green #0F3D3A, Cream #F5DABF.
+   Everything else is a tint of those three. The default Tailwind palette is
+   removed so no other colour can slip in.
+   "black" = the dark base (Green) and "white" = the light base (warm paper),
+   so every existing bg-black / text-white follows the theme automatically.
    --------------------------------------------------------------------------- */
 @theme {
   --color-*: initial;
   --color-transparent: transparent;
   --color-current: currentColor;
-  --color-black: #000000;
-  --color-white: #ffffff;
-  --color-mist: #a0a0a0; /* secondary text */
-  --color-ash: #777777; /* tertiary text, meta */
-  --color-graphite: #333333; /* borders, dividers */
-  --color-coal: #1a1a1a; /* subtle surfaces */
-  --color-cream: #f2e7da; /* hero / services background */
-  --color-taupe: #a4988b; /* oversized headings on cream */
-  --color-orange: #ff7f00; /* accent: buttons, CTA band */
-  --color-cloud: #eaeaea; /* oversized headings on white */
-  --color-smoke: #262626; /* oversized headings on black */
-  --color-brown: #5e2f00; /* heading on orange */
-  --color-ink: #4a4541; /* warm secondary text on cream */
+  --color-black: #0f3d3a; /* GREEN: dark sections, nav pill, dark text */
+  --color-white: #fdf6ee; /* paper: light sections, text on green */
+  --color-bordo: #6c151e; /* BORDO: accent, buttons, CTA band */
+  --color-cream: #f5dabf; /* CREAM: hero / services background */
+  --color-mist: #a9a794; /* secondary text on green */
+  --color-ash: #778476; /* tertiary text, meta */
+  --color-graphite: #285a55; /* borders, dividers on green */
+  --color-coal: #0b302d; /* subtle surfaces on green */
+  --color-taupe: #6c151e; /* oversized headings on cream */
+  --color-cloud: #f1e1cf; /* oversized headings on paper */
+  --color-smoke: #17504b; /* oversized headings on green */
+  --color-brown: #6c151e; /* kept as an alias of bordo */
+  --color-ink: #5b3b36; /* warm secondary text on cream */
 
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
@@ -37,8 +40,8 @@
 
 @layer base {
   html {
-    background: #000;
-    color: #fff;
+    background: #0f3d3a;
+    color: #fdf6ee;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -48,8 +51,8 @@
     @apply bg-black font-sans text-white;
     overflow-x: clip;
   }
-  ::selection { background: #fff; color: #000; }
-  :focus-visible { outline: 1px solid #fff; outline-offset: 3px; }
+  ::selection { background: #6c151e; color: #f5dabf; }
+  :focus-visible { outline: 1px solid #6c151e; outline-offset: 3px; }
   img, video { max-width: 100%; }
 }
 
