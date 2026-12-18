@@ -86,9 +86,9 @@ function Decor({
 
 /** Three lenses, big to small: the biggest in front of the photo, then two smaller ones behind it. */
 const decorSlots = [
-  { cls: "left-[25%] bottom-[11%] h-[14vw] w-[14vw] max-md:left-[-4%] max-md:bottom-[12%] max-md:h-[34vw] max-md:w-[34vw]", depth: 30, front: true },
-  { cls: "right-[20%] top-[34%] h-[10vw] w-[10vw] max-md:right-[-3%] max-md:top-[48%] max-md:h-[25vw] max-md:w-[25vw]", depth: -22, front: false },
-  { cls: "left-[29%] top-[27%] h-[6.5vw] w-[6.5vw] max-md:left-[6%] max-md:top-[44%] max-md:h-[17vw] max-md:w-[17vw]", depth: 14, front: false },
+  { cls: "left-[29%] bottom-[13%] h-[14vw] w-[14vw] max-md:left-[3%] max-md:bottom-[10%] max-md:h-[34vw] max-md:w-[34vw]", depth: 30, front: true },
+  { cls: "right-[24.5%] top-[31%] h-[10vw] w-[10vw] max-md:right-[5%] max-md:top-[50%] max-md:h-[25vw] max-md:w-[25vw]", depth: -22, front: false },
+  { cls: "left-[39%] top-[31%] h-[6.5vw] w-[6.5vw] max-md:left-[14%] max-md:top-[47%] max-md:h-[17vw] max-md:w-[17vw]", depth: 14, front: false },
 ];
 
 export default function HeroIntro() {
