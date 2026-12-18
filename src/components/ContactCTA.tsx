@@ -22,13 +22,13 @@ export default function ContactCTA({ compact: _compact = false }: { compact?: bo
         <h2 id="cta-title" className="text-[clamp(2.8rem,7vw,6.4rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-cream">
           <RevealLines lines={personal.contact.heading} />
         </h2>
-        <p className="mt-6 max-w-xl text-[clamp(1.05rem,1.6vw,1.45rem)] leading-snug text-black">
+        <p className="mt-6 max-w-xl text-[clamp(1.05rem,1.6vw,1.45rem)] leading-snug text-cream/85">
           {personal.contact.subheading}
           <br className="max-sm:hidden" /> Tell me about your shoot, campaign, brand or store.
         </p>
         <Link
           href="/contact"
-          className="group mt-9 inline-flex h-12 items-center gap-3 rounded-full bg-white px-6 text-[19px] text-black transition-colors hover:bg-black hover:text-white"
+          className="group mt-9 inline-flex h-12 items-center gap-3 rounded-full bg-cream px-6 text-[19px] text-bordo transition-colors hover:bg-black hover:text-cream"
         >
           Let&apos;s Connect
           <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:rotate-45" />

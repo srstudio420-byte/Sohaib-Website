@@ -114,14 +114,14 @@ export default function VideoFinale() {
             </span>
           ))}
         </h2>
-        <p data-cta-line className="mt-7 max-w-xl text-[clamp(1.05rem,1.55vw,1.45rem)] leading-snug text-black">
+        <p data-cta-line className="mt-7 max-w-xl text-[clamp(1.05rem,1.55vw,1.45rem)] leading-snug text-cream/85">
           {personal.contact.subheading}
           <br className="max-sm:hidden" /> Tell me about your shoot, campaign, brand or store.
         </p>
         <div data-cta-line>
           <Link
             href="/contact"
-            className="group mt-8 inline-flex h-12 items-center gap-3 rounded-full bg-white px-6 text-[19px] text-black transition-colors hover:bg-black hover:text-white"
+            className="group mt-8 inline-flex h-12 items-center gap-3 rounded-full bg-cream px-6 text-[19px] text-bordo transition-colors hover:bg-black hover:text-cream"
           >
             Let&apos;s Connect
             <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:rotate-45" />

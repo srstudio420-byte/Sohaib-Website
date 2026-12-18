@@ -101,6 +101,19 @@ export const reels = [
   { video: "", poster: "", link: "" },
 ];
 
+/**
+ * FASHION DESIGNS section on the homepage (just before Video Editing): 10 cards
+ * that swipe across the screen as you scroll.
+ * image: "/images/fashion/01.jpg" (portrait 3:4 works best)
+ * video: "/videos/fashion/01.mp4" (optional, plays instead of the image)
+ * Empty = labelled placeholder.
+ */
+export const fashionDesigns: { image: string; video: string; title: string }[] = Array.from({ length: 10 }, (_, i) => ({
+  image: "",
+  video: "",
+  title: `Fashion design ${String(i + 1).padStart(2, "0")}`,
+}));
+
 /* VISUAL ARCHIVE images now live per skill in src/data/archive.ts. */
 
 /** Animated statistics. Only use numbers you can stand behind. */
