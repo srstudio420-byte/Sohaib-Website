@@ -1,0 +1,22 @@
+import HeroIntro from "@/components/home/HeroIntro";
+import IntroStatement from "@/components/home/IntroStatement";
+import ServicesFan from "@/components/home/ServicesFan";
+import VisualArchive from "@/components/home/VisualArchive";
+import ToolkitDrop from "@/components/home/ToolkitDrop";
+import BeyondVisuals from "@/components/home/BeyondVisuals";
+import VideoFinale from "@/components/home/VideoFinale";
+
+/** Homepage — section order follows the reference recording. */
+export default function HomePage() {
+  return (
+    <>
+      <HeroIntro />
+      <IntroStatement />
+      <ServicesFan />
+      <VisualArchive />
+      <ToolkitDrop />
+      <BeyondVisuals />
+      <VideoFinale />
+    </>
+  );
+}
