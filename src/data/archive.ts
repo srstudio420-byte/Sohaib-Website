@@ -1,4 +1,4 @@
-import { featuredDesigns } from "./designs";
+import { featuredDesigns, type DesignImage } from "./designs";
 
 /**
  * VISUAL ARCHIVE — six homepage sections, one per skill.
@@ -11,8 +11,8 @@ import { featuredDesigns } from "./designs";
  *   - objectImage: your own 3D render as a TRANSPARENT PNG, e.g.
  *              "/images/archive/objects/videography.png"
  *              Empty ("") = the built-in icon is shown instead.
- *   - images:  your work for this skill, e.g. "/images/archive/videography/01.jpg"
- *              Up to 8 are shown. Empty slots show labelled placeholders.
+ *   - images:  your work for this skill, e.g. { src: "/images/archive/videography/01.jpg", w: 1600, h: 2000 }
+ *              Up to 16 are shown. Empty slots show labelled placeholders.
  */
 
 export type ArchiveObject = "folder" | "cinema-camera" | "camera" | "motion" | "mic" | "ai";
@@ -22,7 +22,7 @@ export interface ArchiveSection {
   title: string;
   object: ArchiveObject;
   objectImage: string;
-  images: string[];
+  images: DesignImage[];
 }
 
 export const archiveSections: ArchiveSection[] = [
