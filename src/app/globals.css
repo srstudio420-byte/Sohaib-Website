@@ -14,13 +14,21 @@
   --color-ash: #777777; /* tertiary text, meta */
   --color-graphite: #333333; /* borders, dividers */
   --color-coal: #1a1a1a; /* subtle surfaces */
+  --color-cream: #f2e7da; /* hero / services background */
+  --color-taupe: #a4988b; /* oversized headings on cream */
+  --color-orange: #ff7f00; /* accent: buttons, CTA band */
+  --color-cloud: #eaeaea; /* oversized headings on white */
+  --color-smoke: #262626; /* oversized headings on black */
+  --color-brown: #5e2f00; /* heading on orange */
+  --color-ink: #4a4541; /* warm secondary text on cream */
 
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
   --animate-marquee: marquee 40s linear infinite;
+  --animate-spin-slow: spin 30s linear infinite;
   @keyframes marquee {
     from { transform: translate3d(0, 0, 0); }
     to { transform: translate3d(-50%, 0, 0); }
@@ -53,7 +61,7 @@
     @apply font-display text-[11px] uppercase tracking-[0.28em] text-mist;
   }
   .display {
-    @apply font-display font-medium tracking-[-0.04em] leading-[0.9];
+    @apply font-display font-semibold tracking-[-0.045em] leading-[0.95];
   }
   .text-outline {
     color: transparent;

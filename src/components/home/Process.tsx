@@ -38,7 +38,6 @@ export default function Process() {
     <section className="py-28 md:py-40" aria-labelledby="process-title">
       <div className="container-x">
         <SectionHeading
-          index="07"
           eyebrow="Creative Process"
           title={<span id="process-title">From Idea<br />to Impact.</span>}
           align="split"

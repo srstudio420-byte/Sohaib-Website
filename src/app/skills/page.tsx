@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SectionHeading from "@/components/SectionHeading";
 import SkillCard from "@/components/SkillCard";
+import SkillTabs from "@/components/SkillTabs";
 import ContactCTA from "@/components/ContactCTA";
 import { skills } from "@/data/skills";
 
@@ -22,13 +23,14 @@ export default function SkillsPage() {
             align="split"
             intro="Every discipline has its own page with the work, tools, process and gallery."
           />
-          <ul className="grid gap-px border border-graphite bg-graphite sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-px border border-graphite bg-graphite sm:grid-cols-2">
             {skills.map((s, i) => (
               <SkillCard key={s.slug} skill={s} index={i} />
             ))}
           </ul>
         </div>
       </section>
+      <SkillTabs />
       <ContactCTA compact />
     </>
   );

@@ -9,6 +9,7 @@ import ExperienceTimeline from "@/components/ExperienceTimeline";
 import ToolsGrid from "@/components/ToolsGrid";
 import Statistics from "@/components/Statistics";
 import ContactCTA from "@/components/ContactCTA";
+import Process from "@/components/home/Process";
 import { pad } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -133,6 +134,7 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <Process />
       <ContactCTA compact />
     </>
   );

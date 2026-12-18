@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Desktop-only follower ring. The native cursor stays visible for usability;
+ * Desktop-only dot cursor that inverts over light/dark sections. The native cursor stays visible for usability;
  * the ring grows over links and buttons. Disabled for touch and reduced motion.
  */
 export default function CustomCursor() {
@@ -67,12 +67,12 @@ export default function CustomCursor() {
         ref={ring}
         aria-hidden
         data-hover="false"
-        className="pointer-events-none fixed left-0 top-0 z-[90] h-9 w-9 rounded-full border border-white/50 opacity-0 mix-blend-difference transition-[width,height,background-color,opacity] duration-300 ease-expo data-[hover=true]:h-16 data-[hover=true]:w-16 data-[hover=true]:bg-white"
+        className="pointer-events-none fixed left-0 top-0 z-[90] h-3 w-3 rounded-full bg-white opacity-0 mix-blend-difference transition-[width,height,opacity] duration-300 ease-expo data-[hover=true]:h-12 data-[hover=true]:w-12"
       />
       <div
         ref={dot}
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[91] h-1 w-1 rounded-full bg-white opacity-0 mix-blend-difference"
+        className="hidden"
       />
     </>
   );

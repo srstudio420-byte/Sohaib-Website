@@ -25,7 +25,18 @@ export const personal = {
   /** Public URL of the site. Can also be set with NEXT_PUBLIC_SITE_URL. */
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://yourdomain.com",
 
+  /** Short name shown huge behind your photo on the homepage. */
+  firstName: "Your Name",
+  /**
+   * Homepage cut-out photo: a PNG with a transparent background works best,
+   * e.g. "/images/profile/cutout.png". Empty = placeholder silhouette.
+   */
+  cutout: "",
+  /** Optional decorative images floating around the cut-out (transparent PNGs). Empty = orange sun shapes. */
+  heroDecor: ["", "", "", ""],
   hero: {
+    greeting: "Hello I'm",
+    tagline: ["Turning Ideas Into", "Visual Experiences."],
     label: "Creative Director / Content Creator",
     headline: ["Turning Ideas", "Into Visual", "Experiences."],
     statement: ["Creativity.", "Storytelling.", "Visual Impact."],
@@ -66,12 +77,37 @@ export const personal = {
   },
 
   contact: {
-    heading: ["Have a project", "in mind?"],
+    heading: ["Have a Project", "in Mind?"],
     subheading: "Let's create something meaningful.",
     intro:
       "Whether it is a shoot, a campaign, a brand identity or a full content system, tell me about it. I usually reply within a couple of working days.",
   },
 } as const;
+
+/**
+ * VIDEO EDITING section on the homepage: vertical reels.
+ * video: "/videos/reels/reel-1.mp4", poster: "/images/reels/reel-1.jpg",
+ * link: your Instagram reel URL (leave "" to hide the link).
+ */
+export const reels = [
+  { video: "", poster: "", link: "" },
+  { video: "", poster: "", link: "" },
+  { video: "", poster: "", link: "" },
+  { video: "", poster: "", link: "" },
+];
+
+/**
+ * VISUAL ARCHIVE: images that scroll across the homepage in three rows.
+ * e.g. "/images/archive/01.jpg". Empty slots show placeholders.
+ */
+export const visualArchive: string[] = [];
+
+/** "Featured Designs" pair on the homepage (two wide images). */
+export const featuredDesigns = {
+  title: "Brand & Product Visuals",
+  images: ["", ""],
+  link: { label: "View Design Work", href: "/skills/graphic-designing" },
+};
 
 /** Animated statistics. Only use numbers you can stand behind. */
 export const stats = [
@@ -104,12 +140,18 @@ export const processSteps = [
   },
 ] as const;
 
-/** Main navigation. "/#skills" scrolls to the homepage skills section. */
+/** Main navigation (the black pill). "Let's Connect" is added automatically. */
 export const navigation = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Skills", href: "/#skills" },
-  { label: "Experience", href: "/#experience" },
   { label: "Projects", href: "/projects" },
+  { label: "About Me", href: "/about" },
+] as const;
+
+/** Footer quick links. */
+export const quickLinks = [
+  { label: "Home", href: "/" },
+  { label: "Projects", href: "/projects" },
+  { label: "Skills", href: "/skills" },
+  { label: "About Me", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;

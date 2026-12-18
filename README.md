@@ -1,6 +1,6 @@
 # Creative Director Portfolio
 
-A monochrome, multi-page portfolio built with **Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · React Three Fiber · GSAP · Framer Motion · Lucide**.
+A multi-page portfolio built with **Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · GSAP · Framer Motion · matter-js · Lucide**. The homepage layout follows prathamfolio.com — see `docs/BLUEPRINT.md`.
 
 All content lives in **`src/data/`**. You never need to open a React component to change text, images or links.
 
@@ -27,6 +27,13 @@ Deploy: push to GitHub and import the repo on **Vercel**. No configuration is ne
 
 | What | File to put it in | Then set this |
 |---|---|---|
+| **Your name (giant hero text)** | — | `firstName` and `name` in `personal.ts` |
+| **Hero cut-out photo** (transparent PNG) | `public/images/profile/cutout.png` | `cutout: "/images/profile/cutout.png"` |
+| **Floating hero decorations** (transparent PNGs) | `public/images/decor/` | `heroDecor: [...]` (empty = orange suns) |
+| **Visual archive images** | `public/images/archive/` | `visualArchive: [...]` in `personal.ts` |
+| **Reels (Video Editing section)** | `public/videos/reels/` | `reels: [...]` in `personal.ts` |
+| **Service cards** | — | `src/data/services.ts` |
+| **Toolkit icons** (optional) | `public/icons/` | `icon` on each tool in `tools.ts` |
 | **Logo** | `public/images/logo.svg` (or .png) | `logo: "/images/logo.svg"` in `src/data/personal.ts` |
 | **Hero photograph** (4:5 works best) | `public/images/profile/portrait.jpg` | `portrait: "/images/profile/portrait.jpg"` in `personal.ts` |
 | **About page photograph** | `public/images/profile/about.jpg` | `aboutPortrait: "/images/profile/about.jpg"` |
@@ -107,8 +114,6 @@ public/
 
 ## 5. Design system
 
-- Colours (`src/app/globals.css`): `#000` black, `#FFF` white, `mist #A0A0A0`, `ash #777777`, `graphite #333333`, `coal #1A1A1A`. Tailwind's default palette is **removed**, so no accent colour can be added by accident.
-- Fonts: **Poppins** (everything) and **Space Grotesk** (display headings, numbers, labels), loaded with `next/font`.
-- Motion: GSAP ScrollTrigger (statement, timeline, process, counters), Framer Motion (page transitions, tabs, reveals, hover). Everything respects `prefers-reduced-motion`.
-- 3D: a lightweight chrome sculpture (React Three Fiber, no external HDRI). It pauses off-screen, renders a single still frame with reduced motion, and uses lower resolution on touch devices.
-- The skills tab card animation (scatter → line → circle → arc) is adapted from the supplied component. It **does not capture page scrolling**: the arc moves with normal scroll, drag, the arrow buttons and the mouse.
+See `docs/BLUEPRINT.md` for the section-by-section spec, colours and animation details.
+Fonts: Poppins only. Colours live in `src/app/globals.css` (`cream`, `taupe`, `orange`, ...).
+Everything respects `prefers-reduced-motion`.

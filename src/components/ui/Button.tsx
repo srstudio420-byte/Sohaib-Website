@@ -12,10 +12,10 @@ interface ButtonLinkProps {
 }
 
 const base =
-  "group/btn relative inline-flex whitespace-nowrap items-center justify-center gap-3 overflow-hidden rounded-full font-sans text-[12px] font-medium uppercase tracking-[0.18em] transition-colors duration-500 ease-expo";
+  "group/btn relative inline-flex whitespace-nowrap items-center justify-center gap-3 overflow-hidden rounded-full font-sans text-[15px] font-medium transition-colors duration-500 ease-expo";
 
 const variants = {
-  solid: "h-12 bg-white px-7 text-black hover:bg-mist",
+  solid: "h-12 bg-orange px-7 text-white hover:bg-white hover:text-black",
   ghost: "h-12 border border-graphite px-7 text-white hover:border-white",
   text: "h-auto px-0 text-white",
 };
