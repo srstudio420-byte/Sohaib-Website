@@ -1,44 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
-import { services, type Service } from "@/data/services";
-
-/** Spirograph disc with a cut-out shape, drawn in SVG. */
-function CardArt({ s, id }: { s: Service; id: string }) {
-  const shape = {
-    circle: <circle cx="100" cy="100" r="26" fill="#000" />,
-    square: <rect x="73" y="73" width="54" height="54" fill="#000" transform="rotate(-4 100 100)" />,
-    triangle: <polygon points="100,68 132,126 68,126" fill="#000" />,
-    diamond: <rect x="78" y="78" width="44" height="44" fill="#000" transform="rotate(45 100 100)" />,
-  }[s.art];
-  return (
-    <svg viewBox="0 0 200 200" className="h-full w-full" aria-hidden>
-      <defs>
-        <linearGradient id={`g-${id}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor={s.from} />
-          <stop offset="100%" stopColor={s.to} />
-        </linearGradient>
-      </defs>
-      <circle cx="100" cy="100" r="96" fill={`url(#g-${id})`} />
-      {Array.from({ length: 14 }).map((_, i) => (
-        <ellipse
-          key={i}
-          cx="100"
-          cy="100"
-          rx={96 - i * 2.2}
-          ry={60 + i * 2.5}
-          fill="none"
-          stroke="rgba(255,255,255,0.35)"
-          strokeWidth="0.6"
-          transform={`rotate(${i * 13} 100 100)`}
-        />
-      ))}
-      {shape}
-    </svg>
-  );
-}
+import { services } from "@/data/services";
 
 const tilts = [5, -4, 3, -5];
 
@@ -94,20 +60,23 @@ export default function ServicesFan() {
         Help you with?
       </h2>
 
-      <ul className="mt-10 grid w-full max-w-[1100px] grid-cols-2 gap-5 md:mt-6 md:flex md:justify-center md:gap-0">
+      <ul className="mt-16 grid w-full max-w-[1100px] grid-cols-2 gap-x-5 gap-y-14 md:mt-14 md:flex md:justify-center md:gap-0">
         {services.map((s, i) => (
           <li key={s.title} data-card className="md:-mx-1.5 md:w-[23%]" style={{ rotate: `${tilts[i]}deg` }}>
             <Link
               href={s.href}
-              className="group block transition-transform duration-500 ease-expo hover:z-10 hover:-translate-y-4 hover:scale-[1.04] hover:rotate-[calc(var(--r)*-1)]"
+              className="group relative block transition-transform duration-500 ease-expo hover:z-10 hover:-translate-y-4 hover:scale-[1.04] hover:rotate-[calc(var(--r)*-1)]"
               style={{ ["--r" as string]: `${tilts[i]}deg` }}
               aria-label={`${s.title}: ${s.skills}`}
             >
               <div className="relative overflow-hidden rounded-[16px] shadow-[0_18px_40px_rgba(0,0,0,0.18)]">
-                <div className="relative z-10 aspect-[1/0.92] rounded-[16px] bg-black p-[14%]">
-                  <div className="h-full w-full transition-transform duration-700 ease-expo group-hover:rotate-[25deg] group-hover:scale-105">
-                    <CardArt s={s} id={String(i)} />
-                  </div>
+                <div className="relative z-10 aspect-[1/0.92] overflow-hidden rounded-[16px] bg-black">
+                  {/* Coloured glow behind the object; brighter on hover */}
+                  <div
+                    className="absolute inset-0 opacity-60 transition-opacity duration-700 group-hover:opacity-100"
+                    style={{ background: `radial-gradient(circle at 50% 58%, ${s.from} 0%, transparent 62%)` }}
+                    aria-hidden
+                  />
                 </div>
                 <div className="relative -mt-5 h-[92px] bg-white md:h-[clamp(92px,8vw,116px)]">
                   <div
@@ -118,6 +87,20 @@ export default function ServicesFan() {
                     <span data-label-text className="text-center text-[clamp(0.95rem,1.55vw,1.4rem)] font-semibold leading-tight tracking-[-0.02em] text-white">
                       {s.title}
                     </span>
+                  </div>
+                </div>
+              </div>
+              {/* 3D object: pops out of the top of the card, floats, lifts on hover */}
+              <div className="pointer-events-none absolute inset-x-[2%] top-[-11%] z-20 aspect-square">
+                <div className="h-full w-full animate-float" style={{ animationDelay: `${i * -1.3}s` }}>
+                  <div className="relative h-full w-full transition-transform duration-700 ease-expo group-hover:-translate-y-[8%] group-hover:-rotate-[8deg] group-hover:scale-[1.08]">
+                    <Image
+                      src={s.image}
+                      alt=""
+                      fill
+                      sizes="(max-width: 768px) 45vw, 260px"
+                      className="object-contain drop-shadow-[0_22px_22px_rgba(0,0,0,0.45)]"
+                    />
                   </div>
                 </div>
               </div>
