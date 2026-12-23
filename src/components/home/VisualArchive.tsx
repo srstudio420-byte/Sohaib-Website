@@ -5,6 +5,7 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import { gsap } from "@/lib/gsap";
 import { archiveSections, type ArchiveSection } from "@/data/archive";
 import Media from "../ui/Media";
+import { openLightbox } from "../fx/Lightbox";
 import ArchiveObjectIcon, { objectRatio } from "./ArchiveObjects";
 
 /*
@@ -33,6 +34,8 @@ const items: Item[] = Array.from({ length: STEPS }, (_, i) => {
 
 function ArchiveBlock({ section, index }: { section: ArchiveSection; index: number }) {
   const root = useRef<HTMLElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
+  const count = useRef<HTMLSpanElement>(null);
   const mirror = index % 2 === 1;
   const words = section.title.split(" ");
   let imgIndex = 0;
@@ -63,7 +66,84 @@ function ArchiveBlock({ section, index }: { section: ArchiveSection; index: numb
       });
       tl.set({}, {}, 1); // timeline always spans the whole pinned scroll
     }, el);
-    return () => ctx.revert();
+
+    /* AUTOFOCUS — camera brackets jump to the poster nearest the centre (or
+       under the cursor) and tighten around it. Posters also tip back with
+       scroll speed and settle when you stop. */
+    const af = frame.current;
+    const shots = [...el.querySelectorAll<HTMLElement>('[data-va-item][data-kind="img"]')];
+    // x/y/w/h = how far the brackets still are from their poster
+    const s = { x: 0, y: 0, w: 0, h: 0, pad: 46, tip: 0 };
+    let target = -1;
+    let hovered = -1;
+    let lastY = window.scrollY;
+    const tick = () => {
+      if (!af) return;
+      const vh = window.innerHeight;
+      const cx = window.innerWidth / 2;
+      const speed = window.scrollY - lastY;
+      lastY = window.scrollY;
+      s.tip += (gsap.utils.clamp(-16, 16, speed * 0.35) - s.tip) * 0.12;
+      const rects = shots.map((n) => n.getBoundingClientRect());
+      const dist = (i: number) => {
+        const r = rects[i];
+        const my = r.top + r.height / 2;
+        return my < vh * 0.12 || my > vh * 0.92 ? Infinity : Math.hypot((r.left + r.width / 2 - cx) * 0.6, my - vh / 2);
+      };
+      let best = -1;
+      rects.forEach((_, i) => {
+        const d = dist(i);
+        if (d < Infinity && (best < 0 || d < dist(best))) best = i;
+      });
+      // Stay on the current poster until another is clearly closer.
+      if (best >= 0 && target >= 0 && dist(target) < dist(best) * 1.25) best = target;
+      if (hovered >= 0 && rects[hovered].bottom > 0) best = hovered;
+      if (best !== target) {
+        if (target >= 0 && best >= 0) {
+          const a = rects[target];
+          const b = rects[best];
+          Object.assign(s, { x: s.x + a.left - b.left, y: s.y + a.top - b.top, w: s.w + a.width - b.width, h: s.h + a.height - b.height });
+        } else Object.assign(s, { x: 0, y: 0, w: 0, h: 0 });
+        target = best;
+        s.pad = 46;
+        if (best >= 0 && count.current) count.current.textContent = String(best + 1).padStart(2, "0");
+      }
+      af.style.opacity = target < 0 ? "0" : "1";
+      shots.forEach((n, i) => {
+        const inner = n.firstElementChild as HTMLElement;
+        if (rects[i].bottom < -60 || rects[i].top > vh + 100) return;
+        inner.style.transform = `perspective(900px) rotateX(${s.tip.toFixed(2)}deg)`;
+      });
+      if (target < 0) return;
+      const r = rects[target];
+      const keep = Math.exp(-gsap.ticker.deltaRatio(60) * 0.16);
+      s.x *= keep;
+      s.y *= keep;
+      s.w *= keep;
+      s.h *= keep;
+      s.pad = 9 + (s.pad - 9) * keep;
+      af.style.transform = `translate3d(${r.left + s.x - s.pad}px, ${r.top + s.y - s.pad}px, 0)`;
+      af.style.width = `${r.width + s.w + s.pad * 2}px`;
+      af.style.height = `${r.height + s.h + s.pad * 2}px`;
+    };
+    // Only runs while this section is on screen.
+    const io = new IntersectionObserver(([e]) => {
+      gsap.ticker.remove(tick);
+      lastY = window.scrollY;
+      if (e.isIntersecting) gsap.ticker.add(tick);
+    });
+    io.observe(el);
+    const over = (e: PointerEvent) => {
+      const n = (e.target as HTMLElement).closest<HTMLElement>('[data-va-item][data-kind="img"]');
+      hovered = n && e.pointerType === "mouse" ? shots.indexOf(n) : -1;
+    };
+    el.addEventListener("pointerover", over);
+    return () => {
+      io.disconnect();
+      gsap.ticker.remove(tick);
+      el.removeEventListener("pointerover", over);
+      ctx.revert();
+    };
   }, [mirror]);
 
   return (
@@ -92,12 +172,15 @@ function ArchiveBlock({ section, index }: { section: ArchiveSection; index: numb
           const lane = mirror ? 100 - LANES[it.lane] : LANES[it.lane];
           const mLane = MOBILE_LANES[(mirror ? i + 1 : i) % 2];
           const mw = it.kind === "obj" ? 20 : 44;
+          const n = imgIndex;
           const img = it.kind === "img" ? section.images[imgIndex++] : undefined;
           return (
             <div
               key={i}
               data-va-item
               data-kind={it.kind}
+              data-cursor={img ? "View" : undefined}
+              onClick={img ? (e) => openLightbox(section.images, n, e.currentTarget) : undefined}
               className={`absolute top-0 left-[var(--x)] w-[var(--w)] will-change-transform max-md:left-[var(--mx)] max-md:w-[var(--mw)] ${it.kind === "obj" ? "z-0" : "z-10"}`}
               style={
                 {
@@ -139,6 +222,14 @@ function ArchiveBlock({ section, index }: { section: ArchiveSection; index: numb
             </div>
           );
         })}
+        <div ref={frame} aria-hidden className="pointer-events-none absolute left-0 top-0 z-20 opacity-0 transition-opacity duration-300">
+          {["left-0 top-0 border-l-2 border-t-2", "right-0 top-0 border-r-2 border-t-2", "bottom-0 left-0 border-b-2 border-l-2", "bottom-0 right-0 border-b-2 border-r-2"].map((c) => (
+            <span key={c} className={`absolute h-5 w-5 border-accent md:h-7 md:w-7 ${c}`} />
+          ))}
+          <span className="absolute left-0 top-full mt-2 text-[12px] font-medium tabular-nums text-bordo max-md:hidden">
+            <span ref={count}>01</span> / {items.filter((it) => it.kind === "img").length}
+          </span>
+        </div>
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { personal } from "@/data/personal";
 import { socialLinks } from "@/data/social-links";
+import FooterName from "./fx/FooterName";
 
 const footerLinks = [
   { label: "Home", href: "/" },
@@ -51,13 +52,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <p
-        aria-hidden
-        className="pointer-events-none -mb-[0.2em] select-none whitespace-nowrap text-center font-semibold leading-[0.85] tracking-[-0.05em] text-cloud"
-        style={{ fontSize: `min(${Math.min(24, 140 / personal.firstName.length)}vw, 30rem)` }}
-      >
-        {personal.firstName}
-      </p>
+      <FooterName name={personal.firstName} />
 
       <div className="absolute inset-x-0 bottom-0 flex items-center justify-between px-[2vw] pb-3 text-[clamp(0.75rem,1vw,1rem)] max-sm:static max-sm:flex-col max-sm:gap-1 max-sm:bg-white max-sm:py-4">
         <span>{personal.location}</span>

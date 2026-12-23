@@ -6,7 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import { personal } from "@/data/personal";
 
-/** Centred statement; each word darkens as it scrolls into place. */
+/** Centred statement; each word pulls into focus as it scrolls into place. */
 export default function IntroStatement() {
   const ref = useRef<HTMLElement>(null);
 
@@ -16,8 +16,8 @@ export default function IntroStatement() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         "[data-w]",
-        { opacity: 0.12 },
-        { opacity: 1, stagger: 0.05, ease: "none", scrollTrigger: { trigger: el, start: "top 80%", end: "center 45%", scrub: 0.4 } },
+        { opacity: 0.12, filter: "blur(7px)" },
+        { opacity: 1, filter: "blur(0px)", stagger: 0.05, ease: "none", scrollTrigger: { trigger: el, start: "top 80%", end: "center 45%", scrub: 0.4 } },
       );
       gsap.from("[data-more]", { y: 20, opacity: 0, duration: 0.9, ease: "expo.out", scrollTrigger: { trigger: el, start: "center 60%" } });
     }, el);

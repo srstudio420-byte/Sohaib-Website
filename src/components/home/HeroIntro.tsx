@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
+  AnimatePresence,
   motion,
   useMotionValue,
   useReducedMotion,
@@ -49,6 +50,8 @@ function Decor({
   mx,
   my,
   depth,
+  focal,
+  onShoot,
 }: {
   i: number;
   src: string;
@@ -56,6 +59,8 @@ function Decor({
   mx: MotionValue<number>;
   my: MotionValue<number>;
   depth: number;
+  focal: string;
+  onShoot: () => void;
 }) {
   const x = useTransform(mx, (v) => v * depth);
   const y = useTransform(my, (v) => v * depth);
@@ -65,10 +70,18 @@ function Decor({
         initial={{ scale: 0, rotate: -90, opacity: 0 }}
         animate={{ scale: 1, rotate: 0, opacity: 1 }}
         transition={{ type: "spring", stiffness: 90, damping: 14, delay: 1 + i * 0.12 }}
+        whileTap={{ scale: 0.86 }}
         className="h-full w-full"
       >
-        <div
-          className="relative h-full w-full animate-spin-slow"
+        <button
+          type="button"
+          onClick={onShoot}
+          data-cursor="Click"
+          aria-label={`Take a photo with the ${focal} lens`}
+          className="pointer-events-auto block h-full w-full cursor-pointer rounded-full"
+        >
+        <span
+          className="block relative h-full w-full animate-spin-slow"
           style={{ animationDirection: i % 2 ? "reverse" : "normal" }}
         >
           <Image
@@ -78,7 +91,8 @@ function Decor({
             sizes="(max-width: 768px) 40vw, 22vw"
             className="object-contain drop-shadow-[0_22px_26px_rgba(15,61,58,0.35)]"
           />
-        </div>
+        </span>
+        </button>
       </motion.div>
     </motion.div>
   );
@@ -86,10 +100,47 @@ function Decor({
 
 /** Three lenses, big to small: the biggest in front of the photo, then two smaller ones behind it. */
 const decorSlots = [
-  { cls: "left-[29%] bottom-[13%] h-[14vw] w-[14vw] max-md:left-[3%] max-md:bottom-[10%] max-md:h-[34vw] max-md:w-[34vw]", depth: 30, front: true },
-  { cls: "right-[24.5%] top-[31%] h-[10vw] w-[10vw] max-md:right-[5%] max-md:top-[50%] max-md:h-[25vw] max-md:w-[25vw]", depth: -22, front: false },
-  { cls: "left-[39%] top-[31%] h-[6.5vw] w-[6.5vw] max-md:left-[14%] max-md:top-[47%] max-md:h-[17vw] max-md:w-[17vw]", depth: 14, front: false },
+  { cls: "left-[29%] bottom-[13%] h-[14vw] w-[14vw] max-md:left-[3%] max-md:bottom-[10%] max-md:h-[34vw] max-md:w-[34vw]", depth: 30, front: true, focal: "24mm", zoom: 1 },
+  { cls: "right-[24.5%] top-[31%] h-[10vw] w-[10vw] max-md:right-[5%] max-md:top-[50%] max-md:h-[25vw] max-md:w-[25vw]", depth: -22, front: false, focal: "50mm", zoom: 1.6 },
+  { cls: "left-[39%] top-[31%] h-[6.5vw] w-[6.5vw] max-md:left-[14%] max-md:top-[47%] max-md:h-[17vw] max-md:w-[17vw]", depth: 14, front: false, focal: "85mm", zoom: 2.5 },
 ];
+
+const PRINT_BG = ["#f5dabf", "#6c151e", "#0f3d3a"];
+
+/** Polaroid taken with a hero lens: drops in, develops, can be dragged; click it to throw it away. */
+function Print({ slot, turn, onDone }: { slot: number; turn: number; onDone: () => void }) {
+  const d = decorSlots[slot];
+  return (
+    <motion.div
+      drag
+      dragMomentum={false}
+      onTap={onDone}
+      initial={{ y: -90, scale: 0.4, rotate: turn - 25, opacity: 0 }}
+      animate={{ y: 0, scale: 1, rotate: turn, opacity: 1 }}
+      exit={{ y: 260, rotate: turn + 40, opacity: 0, transition: { duration: 0.5, ease: "easeIn" } }}
+      whileDrag={{ scale: 1.08, rotate: 0 }}
+      transition={{ type: "spring", stiffness: 120, damping: 13, delay: 0.12 }}
+      data-cursor="Drag"
+      className="absolute inset-x-0 top-0 cursor-grab touch-none rounded-[6px] bg-white p-[6%] pb-0 shadow-[0_24px_44px_rgba(60,20,10,0.35)] active:cursor-grabbing"
+    >
+      <div className="relative aspect-square overflow-hidden rounded-[3px]" style={{ background: PRINT_BG[slot] }}>
+        <motion.div
+          className="absolute inset-0"
+          initial={{ filter: "brightness(0.12) sepia(1) blur(6px)" }}
+          animate={{ filter: "brightness(1) sepia(0) blur(0px)" }}
+          transition={{ duration: 2.4, delay: 0.5, ease: "easeOut" }}
+        >
+          <div className="absolute inset-0" style={{ transform: `scale(${d.zoom})`, transformOrigin: "62% 34%" }}>
+            <Image src={personal.cutout} alt="" fill sizes="(max-width: 768px) 60vw, 26vw" className="object-contain object-bottom" draggable={false} />
+          </div>
+        </motion.div>
+      </div>
+      <p className="py-[7%] text-center text-[clamp(11px,1vw,15px)] font-medium text-bordo">
+        {personal.firstName}, {d.focal}
+      </p>
+    </motion.div>
+  );
+}
 
 export default function HeroIntro() {
   const ref = useRef<HTMLElement>(null);
@@ -113,6 +164,17 @@ export default function HeroIntro() {
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => window.removeEventListener("pointermove", onMove);
   }, [mx, my, reduce]);
+
+  // Clicking a lens fires the flash and leaves a polaroid (the last three stay).
+  const [prints, setPrints] = useState<{ id: number; slot: number }[]>([]);
+  const [shotOnce, setShotOnce] = useState(false);
+  const nextId = useRef(1);
+  const shoot = (slot: number) => {
+    const id = nextId.current++;
+    setShotOnce(true);
+    setPrints((p) => [...p, { id, slot }].slice(-3));
+  };
+  const lastId = prints.at(-1)?.id;
 
   const name = personal.firstName;
   const nameSize = `min(${Math.min(21.5, 150 / name.length)}vw, 24rem)`;
@@ -152,7 +214,7 @@ export default function HeroIntro() {
         initial={reduce ? false : { y: "30%", opacity: 0 }}
         animate={{ y: "0%", opacity: 1 }}
         transition={{ duration: 1.4, delay: 0.55, ease }}
-        className="absolute bottom-0 left-1/2 z-10 h-[76%] w-[42vw] max-w-[640px] origin-bottom -translate-x-1/2 max-md:h-[56%] max-md:w-[78vw]"
+        className="pointer-events-none absolute bottom-0 left-1/2 z-10 h-[76%] w-[42vw] max-w-[640px] origin-bottom -translate-x-1/2 max-md:h-[56%] max-md:w-[78vw]"
       >
         {personal.cutout ? (
           <Image
@@ -169,8 +231,39 @@ export default function HeroIntro() {
       </motion.div>
 
       {decorSlots.map((d, i) => (
-        <Decor key={i} i={i} src={personal.heroDecor[i] ?? ""} className={`${d.front ? "z-20" : "z-[5]"} ${d.cls}`} mx={mx} my={my} depth={d.depth} />
+        <Decor key={i} i={i} src={personal.heroDecor[i] ?? ""} className={`${d.front ? "z-20" : "z-[5]"} ${d.cls}`} mx={mx} my={my} depth={d.depth} focal={d.focal} onShoot={() => personal.cutout && shoot(i)} />
       ))}
+
+      {/* Hint, gone after the first photo */}
+      {personal.cutout && !shotOnce && (
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 2.4 }}
+          className="pointer-events-none absolute bottom-[8%] left-[29%] z-40 w-[14vw] text-center text-[14px] text-ink max-md:bottom-[6%] max-md:left-[3%] max-md:w-[34vw]"
+        >
+          Click a lens
+        </motion.p>
+      )}
+
+      {/* Polaroids */}
+      <div className="absolute right-[5vw] top-[27%] z-40 w-[12vw] max-w-[190px] max-md:right-5 max-md:top-[25%] max-md:w-[31vw]">
+        <AnimatePresence>
+          {prints.map((p) => (
+            <Print key={p.id} slot={p.slot} turn={[6, -7, 2][p.id % 3]} onDone={() => setPrints((l) => l.filter((q) => q.id !== p.id))} />
+          ))}
+        </AnimatePresence>
+      </div>
+      {lastId && !reduce && (
+        <motion.div
+          key={lastId}
+          aria-hidden
+          className="pointer-events-none absolute inset-0 z-50 bg-white"
+          initial={{ opacity: 0.8 }}
+          animate={{ opacity: 0 }}
+          transition={{ duration: 0.55, ease: "easeOut" }}
+        />
+      )}
 
       {/* Bottom fade */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[18%] bg-gradient-to-t from-white via-white/70 to-transparent" />

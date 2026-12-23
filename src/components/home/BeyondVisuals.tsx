@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import { homeProjectTabs, projects, type HomeProjectTab, type Project } from "@/data/projects";
 import Image from "next/image";
 import Media from "../ui/Media";
 import { designGallery } from "@/data/designs";
+import { openLightbox } from "../fx/Lightbox";
 import { cn } from "@/lib/utils";
 
 function Card({ p, ratio, small }: { p: Project; ratio: string; small?: boolean }) {
@@ -50,6 +51,7 @@ function Slot({ tab, n, small }: { tab: HomeProjectTab; n: number; small?: boole
 export default function BeyondVisuals() {
   const root = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
+  const reduce = useReducedMotion();
   const tab = homeProjectTabs[active];
   const take = { grid: 4, pair: 2, row: 4, gallery: 0 }[tab.layout];
   const [more, setMore] = useState(12);
@@ -125,7 +127,19 @@ export default function BeyondVisuals() {
             >
               <div className="columns-2 gap-3 md:columns-3 md:gap-4">
                 {designGallery.slice(0, more).map((d, i) => (
-                  <div key={d.src} className="group mb-3 break-inside-avoid overflow-hidden rounded-[10px] md:mb-4">
+                  // Each design "develops" like a photo print as it scrolls in.
+                  <motion.button
+                    key={d.src}
+                    type="button"
+                    data-cursor="View"
+                    aria-label={`Open design ${i + 1}`}
+                    onClick={(e) => openLightbox(designGallery, i, e.currentTarget)}
+                    initial={reduce ? false : { opacity: 0, y: 50, filter: "sepia(1) brightness(0.35) blur(8px)" }}
+                    whileInView={{ opacity: 1, y: 0, filter: "sepia(0) brightness(1) blur(0px)" }}
+                    viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+                    transition={{ duration: 1.1, delay: (i % 3) * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                    className="group mb-3 block w-full break-inside-avoid overflow-hidden rounded-[10px] md:mb-4"
+                  >
                     <Image
                       src={d.src}
                       alt={`Design work ${i + 1}`}
@@ -134,7 +148,7 @@ export default function BeyondVisuals() {
                       sizes="(max-width: 768px) 50vw, 360px"
                       className="h-auto w-full transition-transform duration-700 ease-expo group-hover:scale-[1.04]"
                     />
-                  </div>
+                  </motion.button>
                 ))}
               </div>
               {more < designGallery.length && (

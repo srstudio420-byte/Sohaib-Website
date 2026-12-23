@@ -122,6 +122,7 @@ export default function ToolkitDrop() {
                   ref={(n) => {
                     cards.current[i] = n;
                   }}
+                  data-cursor="Drag"
                   className="absolute left-0 top-0 w-[118px] cursor-grab rounded-[10px] bg-white p-[10px] pb-9 shadow-[0_16px_30px_rgba(0,0,0,0.45)] active:cursor-grabbing md:w-[178px] md:p-3 md:pb-12"
                   style={still ? { ...staticPos, transform: `rotate(${staticPos.rotate})` } : { transform: "translate(-999px,-999px)" }}
                 >

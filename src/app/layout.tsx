@@ -5,6 +5,7 @@ import { personal } from "@/data/personal";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CustomCursor from "@/components/CustomCursor";
+import Shutter from "@/components/fx/Shutter";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <CustomCursor />
+        <Shutter />
       </body>
     </html>
   );

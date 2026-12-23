@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 export default function CustomCursor() {
   const ring = useRef<HTMLDivElement>(null);
   const dot = useRef<HTMLDivElement>(null);
+  const word = useRef<HTMLSpanElement>(null);
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
@@ -19,7 +20,7 @@ export default function CustomCursor() {
 
   useEffect(() => {
     if (!enabled) return;
-    let x = -100, y = -100, rx = -100, ry = -100, raf = 0, hover = false, visible = false;
+    let x = -100, y = -100, rx = -100, ry = -100, raf = 0, hover = false, visible = false, label = "";
 
     const move = (e: PointerEvent) => {
       x = e.clientX;
@@ -34,6 +35,13 @@ export default function CustomCursor() {
       if (h !== hover && ring.current) {
         hover = h;
         ring.current.dataset.hover = String(h);
+      }
+      // Elements can name their action: data-cursor="View"
+      const l = t?.closest<HTMLElement>("[data-cursor]")?.dataset.cursor ?? "";
+      if (l !== label && ring.current && word.current) {
+        label = l;
+        if (l) word.current.textContent = l;
+        ring.current.dataset.label = String(!!l);
       }
     };
     const leave = () => {
@@ -67,8 +75,11 @@ export default function CustomCursor() {
         ref={ring}
         aria-hidden
         data-hover="false"
-        className="pointer-events-none fixed left-0 top-0 z-[90] h-3 w-3 rounded-full bg-[#111] opacity-0 ring-1 ring-white/40 transition-[width,height,opacity,background-color] duration-300 ease-expo data-[hover=true]:h-20 data-[hover=true]:w-20 data-[hover=true]:bg-black/25 data-[hover=true]:ring-0"
-      />
+        data-label="false"
+        className="pointer-events-none group/cur fixed left-0 top-0 z-[90] grid place-items-center h-3 w-3 rounded-full bg-[#111] opacity-0 ring-1 ring-white/40 transition-[width,height,opacity,background-color] duration-300 ease-expo data-[hover=true]:h-20 data-[hover=true]:w-20 data-[hover=true]:bg-black/25 data-[hover=true]:ring-0 data-[label=true]:h-[72px] data-[label=true]:w-[72px] data-[label=true]:bg-bordo data-[label=true]:ring-0"
+      >
+        <span ref={word} className="text-[14px] font-medium text-cream opacity-0 transition-opacity duration-200 group-data-[label=true]/cur:opacity-100" />
+      </div>
       <div
         ref={dot}
         aria-hidden
