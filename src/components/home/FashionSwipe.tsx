@@ -145,7 +145,7 @@ export default function FashionSwipe() {
             <span ref={counter}>01</span> / {String(fashionDesigns.length).padStart(2, "0")}
           </span>
           <span className="relative h-[2px] flex-1 overflow-hidden rounded-full bg-bordo/20">
-            <span ref={bar} className="absolute inset-0 origin-left scale-x-0 bg-bordo" />
+            <span ref={bar} className="absolute inset-0 origin-left scale-x-0 bg-accent" />
           </span>
           <span className="uppercase">Swipe</span>
         </div>

@@ -51,7 +51,7 @@ export default function AboutStory() {
               <li key={p.word} data-pop className="flex gap-4">
                 <span className="mt-2 text-[12px] tracking-[0.2em] text-bordo/60">0{i + 1}</span>
                 <div>
-                  <p className="text-[clamp(2.2rem,3.6vw,3.6rem)] font-semibold leading-none tracking-[-0.05em] text-black">{p.word}</p>
+                  <p className="text-[clamp(2.2rem,3.6vw,3.6rem)] font-semibold leading-none tracking-[-0.05em] text-bordo">{p.word}</p>
                   <p className="mt-2 text-[15px] leading-relaxed text-ink">{p.text}</p>
                 </div>
               </li>
@@ -122,7 +122,7 @@ export default function AboutStory() {
           <ul className="mt-5 space-y-6">
             {values.map((v) => (
               <li key={v.title} data-pop>
-                <p className="text-[clamp(1.5rem,2.2vw,2.1rem)] font-semibold leading-tight tracking-[-0.035em] text-black">{v.title}</p>
+                <p className="text-[clamp(1.5rem,2.2vw,2.1rem)] font-semibold leading-tight tracking-[-0.035em] text-bordo">{v.title}</p>
                 <p className="mt-1.5 text-[15px] leading-relaxed text-ink">{v.text}</p>
               </li>
             ))}
@@ -164,7 +164,7 @@ export default function AboutStory() {
       tag: "Still curious",
       body: (
         <>
-          <p className="text-[clamp(2.2rem,3.8vw,3.8rem)] font-semibold leading-[1] tracking-[-0.045em] text-black">
+          <p className="text-[clamp(2.2rem,3.8vw,3.8rem)] font-semibold leading-[1] tracking-[-0.045em] text-bordo/45">
             Always shooting.
             <br />
             <span className="text-bordo">Always learning.</span>

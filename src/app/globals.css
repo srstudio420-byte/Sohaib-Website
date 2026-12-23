@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   DESIGN SYSTEM — three-colour theme: Bordo #6C151E, Green #0F3D3A, Cream #F5DABF.
-   Everything else is a tint of those three. The default Tailwind palette is
+   DESIGN SYSTEM — Bordo #6C151E (headings, main buttons), Green #0F3D3A (dark areas,
+   body text), Cream #F5DABF, plus Orange #EE6A2C for small touches only.
+   Everything else is a tint of those. The default Tailwind palette is
    removed so no other colour can slip in.
    "black" = the dark base (Green) and "white" = the light base (warm paper),
    so every existing bg-black / text-white follows the theme automatically.
@@ -20,7 +21,9 @@
   --color-graphite: #285a55; /* borders, dividers on green */
   --color-coal: #0b302d; /* subtle surfaces on green */
   --color-taupe: #6c151e; /* oversized headings on cream */
-  --color-cloud: #f1e1cf; /* oversized headings on paper */
+  --color-cloud: #dfc09e; /* oversized headings on paper / linen */
+  --color-linen: #f9ecdd; /* soft off-white behind colourful work (archive) */
+  --color-accent: #ee6a2c; /* ORANGE: small touches only (hovers, underline, progress) */
   --color-smoke: #17504b; /* oversized headings on green */
   --color-brown: #6c151e; /* kept as an alias of bordo */
   --color-ink: #5b3b36; /* warm secondary text on cream */

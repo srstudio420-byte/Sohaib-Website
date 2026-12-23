@@ -70,7 +70,7 @@ function ArchiveBlock({ section, index }: { section: ArchiveSection; index: numb
     <section
       ref={root}
       aria-labelledby={`va-${section.slug}`}
-      className={`relative h-[520vh] ${mirror ? "bg-cream" : "bg-white"}`}
+      className={`relative h-[520vh] ${mirror ? "bg-linen" : "bg-white"}`}
     >
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div data-va-title className="absolute inset-0 flex flex-col items-center justify-center text-center">
@@ -79,7 +79,7 @@ function ArchiveBlock({ section, index }: { section: ArchiveSection; index: numb
           </p>
           <h2
             id={`va-${section.slug}`}
-            className={`text-[clamp(3.4rem,12vw,12rem)] font-semibold leading-[0.92] tracking-[-0.05em] ${mirror ? "text-[#ecc9a6]" : "text-cloud"}`}
+            className={`text-[clamp(3.4rem,12vw,12rem)] font-semibold leading-[0.92] tracking-[-0.05em] text-cloud`}
           >
             {words.map((w, i) => (
               <span key={i} className="block">

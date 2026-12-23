@@ -30,7 +30,7 @@ export function SkillBars() {
       <h2
         id="skills-title"
         data-skill-title
-        className="max-w-[900px] text-[clamp(2.6rem,6vw,6rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-black"
+        className="max-w-[900px] text-[clamp(2.6rem,6vw,6rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-bordo"
       >
         <span className="block overflow-hidden"><span className="block">What I&apos;m</span></span>
         <span className="block overflow-hidden"><span className="block text-bordo">good at.</span></span>
@@ -115,7 +115,7 @@ export function ToolMarquee() {
     <section ref={root} aria-labelledby="tools-title" className="overflow-hidden bg-white py-28 md:py-36">
       <h2
         id="tools-title"
-        className="px-5 text-center text-[clamp(2.2rem,4.6vw,4.6rem)] font-semibold leading-[1.05] tracking-[-0.045em] text-black/35"
+        className="px-5 text-center text-[clamp(2.2rem,4.6vw,4.6rem)] font-semibold leading-[1.05] tracking-[-0.045em] text-bordo/35"
       >
         Learned by doing,
         <br />

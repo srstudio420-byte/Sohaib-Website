@@ -138,7 +138,7 @@ export default function HeroIntro() {
               initial={reduce ? false : { y: "115%", rotate: i % 2 ? 9 : -9, filter: "blur(10px)" }}
               animate={{ y: "0%", rotate: 0, filter: "blur(0px)" }}
               transition={{ duration: 1.3, delay: 0.25 + i * 0.07, ease }}
-              whileHover={reduce ? undefined : { y: "-6%", scaleY: 1.08, color: "#0f3d3a", transition: { type: "spring", stiffness: 400, damping: 12 } }}
+              whileHover={reduce ? undefined : { y: "-6%", scaleY: 1.08, color: "#ee6a2c", transition: { type: "spring", stiffness: 400, damping: 12 } }}
             >
               {ch === " " ? "\u00A0" : ch}
             </motion.span>
@@ -186,7 +186,7 @@ export default function HeroIntro() {
         <p className="text-[clamp(1.4rem,2.2vw,2.1rem)] font-semibold leading-tight tracking-[-0.02em] text-ink">
           {personal.hero.greeting}
         </p>
-        <p className="text-[clamp(2.2rem,3.5vw,3.4rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-black">
+        <p className="text-[clamp(2.2rem,3.5vw,3.4rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-bordo">
           {personal.firstName}
         </p>
         <p className="mt-2 text-[clamp(0.9rem,1.15vw,1.05rem)] leading-snug text-ink">
@@ -206,7 +206,7 @@ export default function HeroIntro() {
         <p className="text-[15px] leading-relaxed text-ink">{personal.role}. Visual storytelling across photo, video, design and e-commerce.</p>
         <Link href="/about" className="group mt-4 inline-flex items-center gap-2 text-[15px] font-medium text-black">
           About Me
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-black text-white transition-colors group-hover:bg-bordo">
+          <span className="grid h-8 w-8 place-items-center rounded-full bg-bordo text-white transition-colors group-hover:bg-accent">
             <ArrowUpRight className="h-4 w-4" />
           </span>
         </Link>
@@ -215,7 +215,7 @@ export default function HeroIntro() {
       {/* Mobile greeting */}
       <div className="absolute inset-x-5 top-[34%] z-40 md:hidden">
         <p className="text-xl font-semibold text-ink">{personal.hero.greeting}</p>
-        <p className="text-4xl font-semibold tracking-[-0.03em] text-black">{personal.firstName}</p>
+        <p className="text-4xl font-semibold tracking-[-0.03em] text-bordo">{personal.firstName}</p>
         <p className="mt-1 text-[14px] text-ink">{personal.hero.tagline.join(" ")}</p>
       </div>
     </section>

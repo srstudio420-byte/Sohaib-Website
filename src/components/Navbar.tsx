@@ -64,7 +64,7 @@ export default function Navbar() {
                   {item.label}
                   <span
                     className={cn(
-                      "absolute inset-x-4 -bottom-0.5 h-[2px] origin-left rounded-full bg-bordo transition-transform duration-500 ease-expo lg:inset-x-6",
+                      "absolute inset-x-4 -bottom-0.5 h-[2px] origin-left rounded-full bg-accent transition-transform duration-500 ease-expo lg:inset-x-6",
                       active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
                     )}
                   />
