@@ -200,7 +200,7 @@ export const categoryLabel = (id: ProjectCategory) => projectCategories[id];
 /**
  * HOMEPAGE "Beyond the Visuals" tabs: one button per skill.
  * Clicking a button shows the projects whose `categories` match that tab.
- *   layout: "grid" (2x2 cards), "pair" (2 big cards), "row" (4 small cards), "gallery" (all designs from designs.ts)
+ *   layout: "grid" (2x2 cards), "pair" (2 big cards), "row" (4 small cards), "gallery" (all designs from designs.ts, or all videos from videos.ts)
  *   ratio:  card shape, e.g. "16/9" (landscape), "4/5" (portrait), "9/16" (reels)
  * Until real projects exist, the tab shows labelled empty slots (never other work).
  */
@@ -213,7 +213,7 @@ export interface HomeProjectTab {
 
 export const homeProjectTabs: HomeProjectTab[] = [
   { label: "Designing", layout: "gallery", ratio: "4/5", categories: ["graphic-design", "brand-identity"] },
-  { label: "Videography", layout: "pair", ratio: "16/9", categories: ["videography"] },
+  { label: "Videography", layout: "gallery", ratio: "9/16", categories: ["videography"] },
   { label: "Photography", layout: "row", ratio: "4/5", categories: ["photography"] },
   { label: "Motion Graphics", layout: "grid", ratio: "16/9", categories: ["motion-graphics"] },
   { label: "Talking Head", layout: "row", ratio: "9/16", categories: ["talking-head"] },

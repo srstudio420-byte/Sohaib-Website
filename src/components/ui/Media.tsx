@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import LoopVideo from "./LoopVideo";
 
 interface MediaProps {
   /** Image path in /public. Empty = placeholder. */
@@ -43,17 +44,7 @@ export default function Media({
   if (video) {
     return (
       <div className={cn("relative overflow-hidden bg-coal", className)} style={style}>
-        <video
-          className="absolute inset-0 h-full w-full object-cover"
-          src={video}
-          poster={src || undefined}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-label={alt}
-        />
+        <LoopVideo src={video} poster={src || undefined} label={alt} className="absolute inset-0 h-full w-full object-cover" />
       </div>
     );
   }

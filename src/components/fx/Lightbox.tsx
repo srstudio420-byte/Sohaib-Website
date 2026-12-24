@@ -52,11 +52,11 @@ export default function Lightbox() {
       else if (e.key === "ArrowRight") go(1);
       else if (e.key === "ArrowLeft") go(-1);
       else if (e.key === "Tab") {
-        const b = [...(box.current?.querySelectorAll("button") ?? [])];
-        const at = b.indexOf(document.activeElement as HTMLButtonElement);
+        const b = [...(box.current?.querySelectorAll<HTMLElement>("button, video") ?? [])];
+        const at = b.indexOf(document.activeElement as HTMLElement);
         e.preventDefault();
         b[(at + (e.shiftKey ? -1 : 1) + b.length) % b.length]?.focus();
-      } else if ([" ", "PageDown", "PageUp", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key) && !(e.target instanceof HTMLButtonElement && e.key === " ")) e.preventDefault();
+      } else if ([" ", "PageDown", "PageUp", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key) && !((e.target instanceof HTMLButtonElement || e.target instanceof HTMLVideoElement) && e.key === " ")) e.preventDefault();
     };
     // Hold the page still without hiding the scrollbar (that would shift the pinned sections).
     const hold = (e: Event) => e.preventDefault();
@@ -92,7 +92,7 @@ export default function Lightbox() {
           ref={box}
           role="dialog"
           aria-modal="true"
-          aria-label="Design, full view"
+          aria-label={it.video ? "Video, full view" : "Design, full view"}
           className="fixed inset-0 z-[80] grid place-items-center bg-coal/95"
           initial={{ backgroundColor: "rgba(11,48,45,0)" }}
           animate={{ backgroundColor: "rgba(11,48,45,0.95)" }}
@@ -112,16 +112,33 @@ export default function Lightbox() {
           >
             {/* The small version is already loaded, so the picture is never blank. */}
             <Image src={it.src} alt="" fill sizes="22vw" className="object-cover" />
-            <Image src={it.src} alt="Selected design" fill sizes="88vw" className="object-cover" />
+            {it.video ? (
+              <video
+                key={it.video}
+                src={it.video}
+                controls
+                autoPlay
+                playsInline
+                aria-label={it.label}
+                className="absolute inset-0 h-full w-full"
+                onError={(e) => {
+                  // Full video not reachable: play the short preview instead.
+                  if (it.preview && !e.currentTarget.src.endsWith(it.preview)) e.currentTarget.src = it.preview;
+                }}
+              />
+            ) : (
+              <Image src={it.src} alt="Selected design" fill sizes="88vw" className="object-cover" />
+            )}
           </motion.div>
           <div className="absolute inset-x-0 bottom-[3vh] flex items-center justify-center gap-4" onClick={(e) => e.stopPropagation()}>
-            <button type="button" aria-label="Previous design" className={round} onClick={() => go(-1)}>
+            <button type="button" aria-label="Previous" className={round} onClick={() => go(-1)}>
               <ArrowLeft className="h-5 w-5" />
             </button>
+            {it.label && <span className="text-[14px] text-cream">{it.label}</span>}
             <span className="min-w-20 text-center text-[14px] tabular-nums text-cream">
               {shot.index + 1} / {shot.items.length}
             </span>
-            <button type="button" aria-label="Next design" className={round} onClick={() => go(1)}>
+            <button type="button" aria-label="Next" className={round} onClick={() => go(1)}>
               <ArrowRight className="h-5 w-5" />
             </button>
           </div>

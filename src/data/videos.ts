@@ -1,0 +1,75 @@
+import type { DesignImage } from "./designs";
+
+/**
+ * VIDEOS - written by _Studio/video-web/publish.py (run it again after adding videos).
+ *  - featuredVideos: the chosen ones, shown in the Visual Archive "Videography" section.
+ *  - videoGallery:   the rest, shown in the "Videography" tab (Beyond the Visuals).
+ * Tiles loop a short silent preview; clicking plays the full 1080p video with sound.
+ * Full videos load from NEXT_PUBLIC_VIDEO_BASE (video hosting), or /videos/full locally.
+ */
+const FULL = process.env.NEXT_PUBLIC_VIDEO_BASE || "/videos/full";
+
+const clip = (id: string, label: string, w: number, h: number): DesignImage => ({
+  src: `/videos/poster/${id}.webp`,
+  preview: `/videos/preview/${id}.mp4`,
+  video: `${FULL}/${id}.mp4`,
+  label,
+  w,
+  h,
+});
+
+export const featuredVideos: DesignImage[] = [
+  clip("zain-jee-7", "Zain Jee", 1080, 1920),
+  clip("rangjhaa-4", "Rangjhaa", 1080, 1920),
+  clip("dr-affan-3", "Dr Affan", 1080, 1920),
+  clip("pasha-fabrics-1", "Pasha Fabrics", 1080, 1920),
+  clip("zain-jee-12", "Zain Jee", 1080, 1920),
+  clip("dr-nazish-5", "Dr Nazish", 1080, 1920),
+  clip("bilal-marth-2", "Bilal Marth", 1080, 1920),
+  clip("rangjhaa-1", "Rangjhaa", 1080, 1920),
+  clip("zain-jee-9", "Zain Jee", 1080, 1920),
+  clip("dr-affan-1", "Dr Affan", 1080, 1920),
+  clip("zain-jee-3", "Zain Jee", 1080, 1920),
+  clip("rangjhaa-5", "Rangjhaa", 1080, 1920),
+  clip("dr-nazish-2", "Dr Nazish", 1080, 1920),
+  clip("zain-jee-13", "Zain Jee", 1080, 1920),
+  clip("dr-affan-8", "Dr Affan", 1080, 1920),
+  clip("zain-jee-14", "Zain Jee", 1080, 1920),
+];
+
+export const videoGallery: DesignImage[] = [
+  clip("rangjhaa-2", "Rangjhaa", 1080, 1920),
+  clip("rahte-maida-1", "Rahte Maida", 1080, 1920),
+  clip("organicalz-1", "Organicalz", 1080, 1920),
+  clip("nutrablend-1", "NutraBlend", 1080, 1920),
+  clip("dr-affan-2", "Dr Affan", 1080, 1920),
+  clip("dr-nazish-1", "Dr Nazish", 1080, 1920),
+  clip("bilal-marth-1", "Bilal Marth", 720, 1280),
+  clip("verminator-1", "Verminator", 1080, 1920),
+  clip("zain-jee-1", "Zain Jee", 1920, 1080),
+  clip("rangjhaa-3", "Rangjhaa", 1080, 1920),
+  clip("rahte-maida-2", "Rahte Maida", 1080, 1920),
+  clip("organicalz-2", "Organicalz", 1080, 1920),
+  clip("dr-affan-4", "Dr Affan", 1080, 1920),
+  clip("dr-nazish-3", "Dr Nazish", 1080, 1920),
+  clip("bilal-marth-3", "Bilal Marth", 1080, 1920),
+  clip("zain-jee-2", "Zain Jee", 1080, 1920),
+  clip("rangjhaa-6", "Rangjhaa", 1080, 1920),
+  clip("organicalz-3", "Organicalz", 1080, 1920),
+  clip("dr-affan-5", "Dr Affan", 1080, 1920),
+  clip("dr-nazish-4", "Dr Nazish", 1080, 1920),
+  clip("zain-jee-4", "Zain Jee", 1080, 1920),
+  clip("rangjhaa-7", "Rangjhaa", 1080, 1920),
+  clip("organicalz-4", "Organicalz", 1080, 1920),
+  clip("dr-affan-6", "Dr Affan", 1080, 1920),
+  clip("dr-nazish-6", "Dr Nazish", 1080, 1920),
+  clip("zain-jee-5", "Zain Jee", 1080, 1920),
+  clip("rangjhaa-8", "Rangjhaa", 1080, 1920),
+  clip("organicalz-5", "Organicalz", 1080, 1920),
+  clip("dr-affan-7", "Dr Affan", 1080, 1920),
+  clip("dr-nazish-7", "Dr Nazish", 1080, 1920),
+  clip("zain-jee-6", "Zain Jee", 1080, 1920),
+  clip("zain-jee-8", "Zain Jee", 1080, 1920),
+  clip("zain-jee-10", "Zain Jee", 1080, 1920),
+  clip("zain-jee-11", "Zain Jee", 1080, 1920),
+];

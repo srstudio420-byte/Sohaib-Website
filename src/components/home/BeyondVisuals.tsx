@@ -9,7 +9,9 @@ import { homeProjectTabs, projects, type HomeProjectTab, type Project } from "@/
 import Image from "next/image";
 import Media from "../ui/Media";
 import { designGallery } from "@/data/designs";
+import { videoGallery } from "@/data/videos";
 import { openLightbox } from "../fx/Lightbox";
+import LoopVideo from "../ui/LoopVideo";
 import { cn } from "@/lib/utils";
 
 function Card({ p, ratio, small }: { p: Project; ratio: string; small?: boolean }) {
@@ -55,6 +57,8 @@ export default function BeyondVisuals() {
   const tab = homeProjectTabs[active];
   const take = { grid: 4, pair: 2, row: 4, gallery: 0 }[tab.layout];
   const [more, setMore] = useState(12);
+  const isVideo = tab.categories.includes("videography");
+  const gallery = isVideo ? videoGallery : designGallery;
   const shown = projects.filter((p) => p.categories.some((c) => tab.categories.includes(c))).slice(0, take);
   const empty = Math.max(0, take - shown.length);
   const small = tab.layout === "row";
@@ -99,7 +103,10 @@ export default function BeyondVisuals() {
                 role="tab"
                 type="button"
                 aria-selected={on}
-                onClick={() => setActive(i)}
+                onClick={() => {
+                  setActive(i);
+                  setMore(12);
+                }}
                 className={cn(
                   "shrink-0 rounded-full border-[1.5px] px-4 py-2.5 text-[15px] transition-all duration-300 md:px-5",
                   on
@@ -125,21 +132,31 @@ export default function BeyondVisuals() {
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
               className="mt-10 md:mt-12"
             >
-              <div className="columns-2 gap-3 md:columns-3 md:gap-4">
-                {designGallery.slice(0, more).map((d, i) => (
+              <div className={cn("columns-2 gap-3 md:gap-4", isVideo ? "md:columns-4" : "md:columns-3")}>
+                {gallery.slice(0, more).map((d, i) => (
                   // Each design "develops" like a photo print as it scrolls in.
                   <motion.button
                     key={d.src}
                     type="button"
-                    data-cursor="View"
-                    aria-label={`Open design ${i + 1}`}
-                    onClick={(e) => openLightbox(designGallery, i, e.currentTarget)}
+                    data-cursor={d.video ? "Play" : "View"}
+                    aria-label={d.video ? `Play ${d.label} video` : `Open design ${i + 1}`}
+                    onClick={(e) => openLightbox(gallery, i, e.currentTarget)}
                     initial={reduce ? false : { opacity: 0, y: 50, filter: "sepia(1) brightness(0.35) blur(8px)" }}
                     whileInView={{ opacity: 1, y: 0, filter: "sepia(0) brightness(1) blur(0px)" }}
                     viewport={{ once: true, margin: "0px 0px -8% 0px" }}
                     transition={{ duration: 1.1, delay: (i % 3) * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                    className="group mb-3 block w-full break-inside-avoid overflow-hidden rounded-[10px] md:mb-4"
+                    className="group relative mb-3 block w-full break-inside-avoid overflow-hidden rounded-[10px] md:mb-4"
                   >
+                    {d.preview ? (
+                      <>
+                        <span className="block" style={{ aspectRatio: `${d.w}/${d.h}` }}>
+                          <LoopVideo src={d.preview} poster={d.src} className="h-full w-full object-cover transition-transform duration-700 ease-expo group-hover:scale-[1.04]" />
+                        </span>
+                        <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-coal/85 to-transparent px-3 pb-2.5 pt-10 text-left text-[14px] font-medium text-white">
+                          {d.label}
+                        </span>
+                      </>
+                    ) : (
                     <Image
                       src={d.src}
                       alt={`Design work ${i + 1}`}
@@ -148,17 +165,18 @@ export default function BeyondVisuals() {
                       sizes="(max-width: 768px) 50vw, 360px"
                       className="h-auto w-full transition-transform duration-700 ease-expo group-hover:scale-[1.04]"
                     />
+                    )}
                   </motion.button>
                 ))}
               </div>
-              {more < designGallery.length && (
+              {more < gallery.length && (
                 <div className="mt-8 flex justify-center">
                   <button
                     type="button"
                     onClick={() => setMore((m) => m + 12)}
                     className="rounded-full border-[1.5px] border-cream px-6 py-2.5 text-[15px] text-cream transition-colors hover:bg-cream hover:text-bordo"
                   >
-                    Show more ({designGallery.length - more})
+                    Show more ({gallery.length - more})
                   </button>
                 </div>
               )}

@@ -179,7 +179,7 @@ function ArchiveBlock({ section, index }: { section: ArchiveSection; index: numb
               key={i}
               data-va-item
               data-kind={it.kind}
-              data-cursor={img ? "View" : undefined}
+              data-cursor={img ? (img.video ? "Play" : "View") : undefined}
               onClick={img ? (e) => openLightbox(section.images, n, e.currentTarget) : undefined}
               className={`absolute top-0 left-[var(--x)] w-[var(--w)] will-change-transform max-md:left-[var(--mx)] max-md:w-[var(--mw)] ${it.kind === "obj" ? "z-0" : "z-10"}`}
               style={
@@ -211,6 +211,7 @@ function ArchiveBlock({ section, index }: { section: ArchiveSection; index: numb
               ) : (
                 <Media
                   src={img?.src ?? ""}
+                  video={img?.preview}
                   alt={`${section.title} work ${imgIndex}`}
                   ratio={img ? `${img.w}/${img.h}` : "4/5"}
                   className="rounded-[8px] shadow-[0_20px_40px_rgba(15,61,58,0.22)]"

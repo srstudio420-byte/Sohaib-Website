@@ -5,7 +5,15 @@
  * w/h keep each image in its real shape (no cropping).
  */
 
-export interface DesignImage { src: string; w: number; h: number }
+export interface DesignImage {
+  src: string;
+  w: number;
+  h: number;
+  /** Videos only: short silent loop for tiles, full video for the big view, brand name. */
+  preview?: string;
+  video?: string;
+  label?: string;
+}
 
 export const featuredDesigns: DesignImage[] = [
   { src: "/images/designs/velora-bark.webp", w: 1310, h: 1600 },
