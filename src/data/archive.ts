@@ -1,5 +1,5 @@
 import { featuredDesigns, type DesignImage } from "./designs";
-import { featuredVideos } from "./videos";
+import { featuredAiVideos, featuredVideos } from "./videos";
 
 /**
  * VISUAL ARCHIVE — six homepage sections, one per skill.
@@ -32,5 +32,5 @@ export const archiveSections: ArchiveSection[] = [
   { slug: "photography", title: "Photography", object: "camera", objectImage: "/images/archive/objects/photography.webp", images: [] },
   { slug: "motion-graphics", title: "Motion Graphics", object: "motion", objectImage: "/images/archive/objects/motion-graphics.webp", images: [] },
   { slug: "talking-head", title: "Talking Head", object: "mic", objectImage: "/images/archive/objects/talking-head.webp", images: [] },
-  { slug: "ai-videos", title: "AI Videos", object: "ai", objectImage: "/images/archive/objects/ai-videos.webp", images: [] },
+  { slug: "ai-videos", title: "AI Videos", object: "ai", objectImage: "/images/archive/objects/ai-videos.webp", images: featuredAiVideos },
 ];

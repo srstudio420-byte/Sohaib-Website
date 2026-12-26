@@ -9,7 +9,7 @@ import { homeProjectTabs, projects, type HomeProjectTab, type Project } from "@/
 import Image from "next/image";
 import Media from "../ui/Media";
 import { designGallery } from "@/data/designs";
-import { videoGallery } from "@/data/videos";
+import { aiGallery, videoGallery } from "@/data/videos";
 import { openLightbox } from "../fx/Lightbox";
 import LoopVideo from "../ui/LoopVideo";
 import { cn } from "@/lib/utils";
@@ -57,8 +57,9 @@ export default function BeyondVisuals() {
   const tab = homeProjectTabs[active];
   const take = { grid: 4, pair: 2, row: 4, gallery: 0 }[tab.layout];
   const [more, setMore] = useState(12);
-  const isVideo = tab.categories.includes("videography");
-  const gallery = isVideo ? videoGallery : designGallery;
+  const videos = tab.categories.includes("videography") ? videoGallery : tab.categories.includes("ai-content") ? aiGallery : null;
+  const isVideo = !!videos;
+  const gallery = videos ?? designGallery;
   const shown = projects.filter((p) => p.categories.some((c) => tab.categories.includes(c))).slice(0, take);
   const empty = Math.max(0, take - shown.length);
   const small = tab.layout === "row";

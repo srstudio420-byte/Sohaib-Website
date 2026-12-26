@@ -217,5 +217,5 @@ export const homeProjectTabs: HomeProjectTab[] = [
   { label: "Photography", layout: "row", ratio: "4/5", categories: ["photography"] },
   { label: "Motion Graphics", layout: "grid", ratio: "16/9", categories: ["motion-graphics"] },
   { label: "Talking Head", layout: "row", ratio: "9/16", categories: ["talking-head"] },
-  { label: "AI Videos", layout: "pair", ratio: "16/9", categories: ["ai-content"] },
+  { label: "AI Videos", layout: "gallery", ratio: "9/16", categories: ["ai-content"] },
 ];

@@ -4,6 +4,7 @@ import type { DesignImage } from "./designs";
  * VIDEOS - written by _Studio/video-web/publish.py (run it again after adding videos).
  *  - featuredVideos: the chosen ones, shown in the Visual Archive "Videography" section.
  *  - videoGallery:   the rest, shown in the "Videography" tab (Beyond the Visuals).
+ *  - featuredAiVideos / aiGallery: the same two lists for "AI Videos".
  * Tiles loop a short silent preview; clicking plays the full 1080p video with sound.
  * Full videos load from NEXT_PUBLIC_VIDEO_BASE (video hosting), or /videos/full locally.
  */
@@ -72,4 +73,62 @@ export const videoGallery: DesignImage[] = [
   clip("zain-jee-8", "Zain Jee", 1080, 1920),
   clip("zain-jee-10", "Zain Jee", 1080, 1920),
   clip("zain-jee-11", "Zain Jee", 1080, 1920),
+];
+
+export const featuredAiVideos: DesignImage[] = [
+  clip("ai-1", "Mléko", 1080, 1920),
+  clip("ai-31", "Velora", 1080, 1920),
+  clip("wcf-hardus-viljoen", "World Cricket Festival", 1080, 1920),
+  clip("ai-21", "DarkBlack", 720, 1280),
+  clip("ai-17", "Mléko", 1080, 1920),
+  clip("ai-33", "Nemora", 1440, 2560),
+  clip("wcf-porshi", "World Cricket Festival", 1080, 1920),
+  clip("ai-13", "Mléko", 1080, 1920),
+  clip("ai-12", "DarkBlack", 1080, 1920),
+  clip("ai-30", "Velora", 1080, 1920),
+  clip("ai-15", "Mléko", 1080, 1920),
+  clip("wcf-ben-cutting", "World Cricket Festival", 1080, 1920),
+  clip("ai-22", "DarkBlack", 720, 1280),
+  clip("ai-3", "Mléko", 1080, 1920),
+  clip("ai-32", "Nemora", 1440, 2560),
+  clip("ai-20", "DarkBlack", 960, 720),
+];
+
+export const aiGallery: DesignImage[] = [
+  clip("ai-2", "Mléko", 1080, 1920),
+  clip("ai-6", "Naad Derma", 1080, 1920),
+  clip("ai-9", "Zain Jee", 1080, 1920),
+  clip("wcf-mustafa-zahid", "World Cricket Festival", 1080, 1920),
+  clip("ai-4", "Mléko", 1080, 1920),
+  clip("ai-7", "Naad Derma", 1080, 1920),
+  clip("ai-10", "Zain Jee", 1080, 1920),
+  clip("wcf-pirates", "World Cricket Festival", 1080, 1920),
+  clip("ai-5", "Mléko", 1080, 1920),
+  clip("ai-8", "Naad Derma", 1080, 1920),
+  clip("wcf-irfan-pathan", "World Cricket Festival", 1080, 1920),
+  clip("ai-11", "Mléko", 1080, 1920),
+  clip("wcf-joe", "World Cricket Festival", 1080, 1920),
+  clip("ai-14", "Mléko", 1080, 1920),
+  clip("wcf-khalid-shah", "World Cricket Festival", 1080, 1920),
+  clip("ai-16", "Mléko", 1080, 1920),
+  clip("wcf-samit-patel", "World Cricket Festival", 1080, 1920),
+  clip("ai-18", "Mléko", 1080, 1920),
+  clip("wcf-tamim-iqbal", "World Cricket Festival", 1080, 1920),
+  clip("ai-19", "Mléko", 1080, 1920),
+  clip("wcf-usman-khalid", "World Cricket Festival", 1080, 1920),
+  clip("ai-23", "Mléko", 2160, 3840),
+  clip("wcf-waji-ul-hassan", "World Cricket Festival", 1080, 1920),
+  clip("ai-24", "Mléko", 1080, 1920),
+  clip("wcf-imran", "World Cricket Festival", 1080, 1920),
+  clip("ai-25", "Mléko", 1080, 1920),
+  clip("wcf-shah-farooq", "World Cricket Festival", 1080, 1920),
+  clip("ai-26", "Mléko", 1080, 1920),
+  clip("wcf-xefer", "World Cricket Festival", 1080, 1920),
+  clip("ai-27", "Mléko", 1080, 1920),
+  clip("wcf-akasa", "World Cricket Festival", 1080, 1920),
+  clip("ai-28", "Mléko", 1080, 1920),
+  clip("wcf-azmat", "World Cricket Festival", 1080, 1920),
+  clip("ai-29", "Mléko", 1080, 1920),
+  clip("wcf-dj-islam", "World Cricket Festival", 1080, 1920),
+  clip("wcf-elli", "World Cricket Festival", 1080, 1920),
 ];
