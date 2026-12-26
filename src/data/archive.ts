@@ -1,4 +1,5 @@
 import { featuredDesigns, type DesignImage } from "./designs";
+import { featuredPhotos } from "./photos";
 import { featuredAiVideos, featuredTalkingHeads, featuredVideos } from "./videos";
 
 /**
@@ -29,7 +30,7 @@ export interface ArchiveSection {
 export const archiveSections: ArchiveSection[] = [
   { slug: "designing", title: "Designing", object: "folder", objectImage: "/images/archive/objects/designing.webp", images: featuredDesigns },
   { slug: "videography", title: "Videography", object: "cinema-camera", objectImage: "/images/archive/objects/videography.webp", images: featuredVideos },
-  { slug: "photography", title: "Photography", object: "camera", objectImage: "/images/archive/objects/photography.webp", images: [] },
+  { slug: "photography", title: "Photography", object: "camera", objectImage: "/images/archive/objects/photography.webp", images: featuredPhotos },
   { slug: "motion-graphics", title: "Motion Graphics", object: "motion", objectImage: "/images/archive/objects/motion-graphics.webp", images: [] },
   { slug: "talking-head", title: "Talking Head", object: "mic", objectImage: "/images/archive/objects/talking-head.webp", images: featuredTalkingHeads },
   { slug: "ai-videos", title: "AI Videos", object: "ai", objectImage: "/images/archive/objects/ai-videos.webp", images: featuredAiVideos },

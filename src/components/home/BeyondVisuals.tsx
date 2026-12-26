@@ -9,6 +9,7 @@ import { homeProjectTabs, projects, type HomeProjectTab, type Project } from "@/
 import Image from "next/image";
 import Media from "../ui/Media";
 import { designGallery } from "@/data/designs";
+import { photoGallery } from "@/data/photos";
 import { aiGallery, talkingHeadGallery, videoGallery } from "@/data/videos";
 import { openLightbox } from "../fx/Lightbox";
 import LoopVideo from "../ui/LoopVideo";
@@ -59,7 +60,7 @@ export default function BeyondVisuals() {
   const [more, setMore] = useState(12);
   const videos = { videography: videoGallery, "ai-content": aiGallery, "talking-head": talkingHeadGallery }[tab.categories[0] as string] ?? null;
   const isVideo = !!videos;
-  const gallery = videos ?? designGallery;
+  const gallery = videos ?? (tab.categories[0] === "photography" ? photoGallery : designGallery);
   const shown = projects.filter((p) => p.categories.some((c) => tab.categories.includes(c))).slice(0, take);
   const empty = Math.max(0, take - shown.length);
   const small = tab.layout === "row";
@@ -140,7 +141,7 @@ export default function BeyondVisuals() {
                     key={d.src}
                     type="button"
                     data-cursor={d.video ? "Play" : "View"}
-                    aria-label={d.video ? `Play ${d.label || tab.label} video ${i + 1}` : `Open design ${i + 1}`}
+                    aria-label={d.video ? `Play ${d.label || tab.label} video ${i + 1}` : `Open ${tab.label} work ${i + 1}`}
                     onClick={(e) => openLightbox(gallery, i, e.currentTarget)}
                     initial={reduce ? false : { opacity: 0, y: 50, filter: "sepia(1) brightness(0.35) blur(8px)" }}
                     whileInView={{ opacity: 1, y: 0, filter: "sepia(0) brightness(1) blur(0px)" }}
@@ -160,7 +161,7 @@ export default function BeyondVisuals() {
                     ) : (
                     <Image
                       src={d.src}
-                      alt={`Design work ${i + 1}`}
+                      alt={`${tab.label} work ${i + 1}`}
                       width={d.w}
                       height={d.h}
                       sizes="(max-width: 768px) 50vw, 360px"
