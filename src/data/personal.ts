@@ -1,3 +1,4 @@
+import type { DesignImage } from "./designs";
 /**
  * PERSONAL DETAILS
  * ----------------------------------------------------------------------------
@@ -104,17 +105,22 @@ export const reels = [
 ];
 
 /**
- * FASHION DESIGNS section on the homepage (just before Video Editing): 10 cards
- * that swipe across the screen as you scroll.
- * image: "/images/fashion/01.jpg" (portrait 3:4 works best)
- * video: "/videos/fashion/01.mp4" (optional, plays instead of the image)
- * Empty = labelled placeholder.
+ * FASHION DESIGNS section on the homepage (just before Video Editing): cards
+ * that swipe across the screen as you scroll. Click opens the full view.
+ * Files in /public/images/fashion/. w/h = real size of the image, so nothing is cropped.
  */
-export const fashionDesigns: { image: string; video: string; title: string }[] = Array.from({ length: 10 }, (_, i) => ({
-  image: "",
-  video: "",
-  title: `Fashion design ${String(i + 1).padStart(2, "0")}`,
-}));
+export const fashionDesigns: DesignImage[] = [
+  { src: "/images/fashion/01.webp", w: 1493, h: 2000 },
+  { src: "/images/fashion/02.webp", w: 1122, h: 1402 },
+  { src: "/images/fashion/03.webp", w: 1493, h: 2000 },
+  { src: "/images/fashion/04.webp", w: 1122, h: 1402 },
+  { src: "/images/fashion/05.webp", w: 1493, h: 2000 },
+  { src: "/images/fashion/06.webp", w: 1122, h: 1402 },
+  { src: "/images/fashion/07.webp", w: 1493, h: 2000 },
+  { src: "/images/fashion/08.webp", w: 1122, h: 1402 },
+  { src: "/images/fashion/09.webp", w: 1493, h: 2000 },
+  { src: "/images/fashion/10.webp", w: 832, h: 1040 },
+];
 
 /* VISUAL ARCHIVE images now live per skill in src/data/archive.ts. */
 

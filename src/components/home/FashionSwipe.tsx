@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
 import { fashionDesigns } from "@/data/personal";
+import { openLightbox } from "../fx/Lightbox";
 import Media from "../ui/Media";
 
 const WORD = "FashionDesigns";
@@ -115,21 +116,25 @@ export default function FashionSwipe() {
         <div className="absolute inset-x-0 top-[9vh] [perspective:1400px] max-md:top-[12vh]">
           <div
             ref={track}
-            className="flex w-max items-start gap-[1.6vw] will-change-transform max-md:gap-4"
+            className="flex w-max items-center gap-[1.6vw] will-change-transform max-md:gap-4"
             style={{ transform: "translateX(100vw)" }}
           >
             {fashionDesigns.map((f, i) => (
-              <div key={i} data-fcard className="w-[17vw] max-w-[320px] shrink-0 max-md:w-[46vw]">
+              <div
+                key={f.src}
+                data-fcard
+                data-cursor="View"
+                onClick={(e) => openLightbox(fashionDesigns, i, e.currentTarget)}
+                className="cursor-pointer w-[min(21vw,36vh,400px)] shrink-0 max-md:w-[62vw]"
+              >
                 <div className="relative overflow-hidden rounded-[14px] shadow-[0_28px_50px_rgba(108,21,30,0.28)] [transform-style:preserve-3d]">
                   <Media
-                    src={f.image}
-                    video={f.video || undefined}
-                    alt={f.title}
-                    ratio="3/4"
-                    label={f.title}
-                    hint={i === 0 ? "fashionDesigns in personal.ts" : undefined}
+                    src={f.src}
+                    video={f.video}
+                    alt={`Fashion design ${i + 1}`}
+                    ratio={`${f.w}/${f.h}`}
                     className="!bg-black"
-                    sizes="(max-width: 768px) 46vw, 320px"
+                    sizes="(max-width: 768px) 66vw, 420px"
                   />
                   <span className="absolute left-3 top-3 rounded-full bg-bordo px-2.5 py-1 text-[11px] font-medium tracking-[0.12em] text-cream">
                     {String(i + 1).padStart(2, "0")}
@@ -145,7 +150,7 @@ export default function FashionSwipe() {
             <span ref={counter}>01</span> / {String(fashionDesigns.length).padStart(2, "0")}
           </span>
           <span className="relative h-[2px] flex-1 overflow-hidden rounded-full bg-bordo/20">
-            <span ref={bar} className="absolute inset-0 origin-left scale-x-0 bg-accent" />
+            <span ref={bar} className="absolute inset-0 origin-left bg-accent" style={{ transform: "scaleX(0)" }} />
           </span>
           <span className="uppercase">Swipe</span>
         </div>
