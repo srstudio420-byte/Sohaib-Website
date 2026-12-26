@@ -1,5 +1,5 @@
 import { featuredDesigns, type DesignImage } from "./designs";
-import { featuredAiVideos, featuredVideos } from "./videos";
+import { featuredAiVideos, featuredTalkingHeads, featuredVideos } from "./videos";
 
 /**
  * VISUAL ARCHIVE — six homepage sections, one per skill.
@@ -13,7 +13,7 @@ import { featuredAiVideos, featuredVideos } from "./videos";
  *              "/images/archive/objects/videography.png"
  *              Empty ("") = the built-in icon is shown instead.
  *   - images:  your work for this skill, e.g. { src: "/images/archive/videography/01.jpg", w: 1600, h: 2000 }
- *              Up to 16 are shown. Empty slots show labelled placeholders.
+ *              Up to 16 are shown. An empty section shows labelled placeholders.
  */
 
 export type ArchiveObject = "folder" | "cinema-camera" | "camera" | "motion" | "mic" | "ai";
@@ -31,6 +31,6 @@ export const archiveSections: ArchiveSection[] = [
   { slug: "videography", title: "Videography", object: "cinema-camera", objectImage: "/images/archive/objects/videography.webp", images: featuredVideos },
   { slug: "photography", title: "Photography", object: "camera", objectImage: "/images/archive/objects/photography.webp", images: [] },
   { slug: "motion-graphics", title: "Motion Graphics", object: "motion", objectImage: "/images/archive/objects/motion-graphics.webp", images: [] },
-  { slug: "talking-head", title: "Talking Head", object: "mic", objectImage: "/images/archive/objects/talking-head.webp", images: [] },
+  { slug: "talking-head", title: "Talking Head", object: "mic", objectImage: "/images/archive/objects/talking-head.webp", images: featuredTalkingHeads },
   { slug: "ai-videos", title: "AI Videos", object: "ai", objectImage: "/images/archive/objects/ai-videos.webp", images: featuredAiVideos },
 ];

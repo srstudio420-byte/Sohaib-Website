@@ -22,7 +22,7 @@ const OBJ_AT = new Set([2, 7, 11, 15, 19]); // which steps are the 3D object
 const STEPS = 21; // 16 posters + 5 objects
 const ON_SCREEN = 0.24; // share of the scroll each item spends crossing the screen
 
-const items: Item[] = Array.from({ length: STEPS }, (_, i) => {
+const allItems: Item[] = Array.from({ length: STEPS }, (_, i) => {
   const obj = OBJ_AT.has(i);
   return {
     kind: obj ? "obj" : "img",
@@ -32,11 +32,18 @@ const items: Item[] = Array.from({ length: STEPS }, (_, i) => {
   };
 });
 
+/** Fewer than 16 works: use only as many poster slots. No work yet: all slots, as placeholders. */
+function itemsFor(works: number) {
+  let img = 0;
+  return allItems.filter((it) => it.kind === "obj" || !works || img++ < works);
+}
+
 function ArchiveBlock({ section, index }: { section: ArchiveSection; index: number }) {
   const root = useRef<HTMLElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const count = useRef<HTMLSpanElement>(null);
   const mirror = index % 2 === 1;
+  const items = itemsFor(section.images.length);
   const words = section.title.split(" ");
   let imgIndex = 0;
 

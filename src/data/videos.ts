@@ -5,6 +5,7 @@ import type { DesignImage } from "./designs";
  *  - featuredVideos: the chosen ones, shown in the Visual Archive "Videography" section.
  *  - videoGallery:   the rest, shown in the "Videography" tab (Beyond the Visuals).
  *  - featuredAiVideos / aiGallery: the same two lists for "AI Videos".
+ *  - featuredTalkingHeads / talkingHeadGallery: the same for "Talking Head".
  * Tiles loop a short silent preview; clicking plays the full 1080p video with sound.
  * Full videos load from NEXT_PUBLIC_VIDEO_BASE (video hosting), or /videos/full locally.
  */
@@ -131,4 +132,38 @@ export const aiGallery: DesignImage[] = [
   clip("ai-29", "Mléko", 1080, 1920),
   clip("wcf-dj-islam", "World Cricket Festival", 1080, 1920),
   clip("wcf-elli", "World Cricket Festival", 1080, 1920),
+];
+
+export const featuredTalkingHeads: DesignImage[] = [
+  clip("talk-8", "Numaish", 720, 1280),
+  clip("talk-3", "Amour", 720, 1280),
+  clip("talk-9", "Streetfunkers", 1080, 1920),
+  clip("talk-14", "", 720, 1280),
+  clip("talk-2", "", 576, 1024),
+  clip("talk-7", "Streetfunkers", 720, 1280),
+  clip("talk-4", "Amour", 720, 1280),
+  clip("talk-10", "Numaish", 1280, 720),
+  clip("talk-12", "", 360, 640),
+  clip("talk-1", "", 360, 640),
+  clip("talk-11", "", 360, 640),
+  clip("talk-6", "Amour", 360, 640),
+  clip("talk-13", "", 360, 640),
+  clip("talk-5", "Amour", 360, 640),
+];
+
+export const talkingHeadGallery: DesignImage[] = [
+  clip("talk-8", "Numaish", 720, 1280),
+  clip("talk-3", "Amour", 720, 1280),
+  clip("talk-9", "Streetfunkers", 1080, 1920),
+  clip("talk-14", "", 720, 1280),
+  clip("talk-2", "", 576, 1024),
+  clip("talk-7", "Streetfunkers", 720, 1280),
+  clip("talk-4", "Amour", 720, 1280),
+  clip("talk-10", "Numaish", 1280, 720),
+  clip("talk-12", "", 360, 640),
+  clip("talk-1", "", 360, 640),
+  clip("talk-11", "", 360, 640),
+  clip("talk-6", "Amour", 360, 640),
+  clip("talk-13", "", 360, 640),
+  clip("talk-5", "Amour", 360, 640),
 ];

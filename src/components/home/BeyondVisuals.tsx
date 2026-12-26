@@ -9,7 +9,7 @@ import { homeProjectTabs, projects, type HomeProjectTab, type Project } from "@/
 import Image from "next/image";
 import Media from "../ui/Media";
 import { designGallery } from "@/data/designs";
-import { aiGallery, videoGallery } from "@/data/videos";
+import { aiGallery, talkingHeadGallery, videoGallery } from "@/data/videos";
 import { openLightbox } from "../fx/Lightbox";
 import LoopVideo from "../ui/LoopVideo";
 import { cn } from "@/lib/utils";
@@ -57,7 +57,7 @@ export default function BeyondVisuals() {
   const tab = homeProjectTabs[active];
   const take = { grid: 4, pair: 2, row: 4, gallery: 0 }[tab.layout];
   const [more, setMore] = useState(12);
-  const videos = tab.categories.includes("videography") ? videoGallery : tab.categories.includes("ai-content") ? aiGallery : null;
+  const videos = { videography: videoGallery, "ai-content": aiGallery, "talking-head": talkingHeadGallery }[tab.categories[0] as string] ?? null;
   const isVideo = !!videos;
   const gallery = videos ?? designGallery;
   const shown = projects.filter((p) => p.categories.some((c) => tab.categories.includes(c))).slice(0, take);
@@ -140,7 +140,7 @@ export default function BeyondVisuals() {
                     key={d.src}
                     type="button"
                     data-cursor={d.video ? "Play" : "View"}
-                    aria-label={d.video ? `Play ${d.label} video` : `Open design ${i + 1}`}
+                    aria-label={d.video ? `Play ${d.label || tab.label} video ${i + 1}` : `Open design ${i + 1}`}
                     onClick={(e) => openLightbox(gallery, i, e.currentTarget)}
                     initial={reduce ? false : { opacity: 0, y: 50, filter: "sepia(1) brightness(0.35) blur(8px)" }}
                     whileInView={{ opacity: 1, y: 0, filter: "sepia(0) brightness(1) blur(0px)" }}
@@ -153,9 +153,9 @@ export default function BeyondVisuals() {
                         <span className="block" style={{ aspectRatio: `${d.w}/${d.h}` }}>
                           <LoopVideo src={d.preview} poster={d.src} className="h-full w-full object-cover transition-transform duration-700 ease-expo group-hover:scale-[1.04]" />
                         </span>
-                        <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-coal/85 to-transparent px-3 pb-2.5 pt-10 text-left text-[14px] font-medium text-white">
+                        {d.label && <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-coal/85 to-transparent px-3 pb-2.5 pt-10 text-left text-[14px] font-medium text-white">
                           {d.label}
-                        </span>
+                        </span>}
                       </>
                     ) : (
                     <Image
