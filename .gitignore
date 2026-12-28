@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+.env*.local
+.env
+.DS_Store
+# Full 1080p videos are too big for GitHub: they live on video hosting (NEXT_PUBLIC_VIDEO_BASE)
+/public/videos/full
