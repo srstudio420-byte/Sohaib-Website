@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { ArrowUpRight, Play } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import { personal, reels } from "@/data/personal";
 import Media from "../ui/Media";
+import { openLightbox } from "../fx/Lightbox";
 
 const WORD = "VideoEditing";
 
@@ -84,22 +85,16 @@ export default function VideoFinale() {
 
           <div className="absolute inset-x-0 top-[11vh] flex justify-center gap-[0.6vw] px-[8vw] max-md:px-3">
             {reels.map((reel, i) => (
-              <div key={i} data-reel className="w-[13.5vw] max-w-[260px] max-md:w-[23vw]" style={{ transform: "translateY(115vh)" }}>
-                <div className="relative overflow-hidden rounded-[10px] bg-black shadow-[0_24px_50px_rgba(0,0,0,0.2)]">
-                  <Media video={reel.video} src={reel.poster} alt={`Edited reel ${i + 1}`} ratio="3/5" kind="video" showText={false} className="!bg-black" sizes="360px" />
-                  {!reel.video && (
-                    <span className="absolute inset-0 grid place-items-center">
-                      <span className="grid h-12 w-12 place-items-center rounded-full border border-white/25 text-white/70 max-md:h-8 max-md:w-8">
-                        <Play className="ml-0.5 h-5 w-5 max-md:h-3.5 max-md:w-3.5" />
-                      </span>
-                    </span>
-                  )}
-                </div>
-                {reel.link && (
-                  <a href={reel.link} target="_blank" rel="noreferrer" className="mt-2 block text-center text-[13px] text-black/60 hover:text-black">
-                    Watch on Instagram ↗
-                  </a>
-                )}
+              <div key={reel.src} data-reel className="w-[13.5vw] max-w-[260px] max-md:w-[23vw]" style={{ transform: "translateY(115vh)" }}>
+                <button
+                  type="button"
+                  data-cursor="Play"
+                  aria-label={`Play ${reel.label} video`}
+                  onClick={(e) => openLightbox(reels, i, e.currentTarget)}
+                  className="relative block w-full overflow-hidden rounded-[10px] bg-black shadow-[0_24px_50px_rgba(0,0,0,0.2)]"
+                >
+                  <Media video={reel.preview} src={reel.src} alt={`${reel.label} reel`} ratio="3/5" kind="video" className="!bg-black" sizes="360px" />
+                </button>
               </div>
             ))}
           </div>

@@ -11,7 +11,7 @@ import type { DesignImage } from "./designs";
  */
 const FULL = process.env.NEXT_PUBLIC_VIDEO_BASE || "/videos/full";
 
-const clip = (id: string, label: string, w: number, h: number): DesignImage => ({
+export const clip = (id: string, label: string, w: number, h: number): DesignImage => ({
   src: `/videos/poster/${id}.webp`,
   preview: `/videos/preview/${id}.mp4`,
   video: `${FULL}/${id}.mp4`,

@@ -21,6 +21,10 @@ const LANE_ORDER = [0, 2, 1, 3, 2, 0, 3, 1]; // never the same lane twice in a r
 const OBJ_AT = new Set([2, 7, 11, 15, 19]); // which steps are the 3D object
 const STEPS = 21; // 16 posters + 5 objects
 const ON_SCREEN = 0.24; // share of the scroll each item spends crossing the screen
+// The title rests alone at the start, and every item has left before the section unpins.
+const HOLD_START = 0.02;
+const HOLD_END = 0.1;
+const MAX_TALL = 62; // tallest a poster gets on desktop (% of screen height), so two in a lane never meet
 
 const allItems: Item[] = Array.from({ length: STEPS }, (_, i) => {
   const obj = OBJ_AT.has(i);
@@ -58,17 +62,17 @@ function ArchiveBlock({ section, index }: { section: ArchiveSection; index: numb
         { opacity: 1, filter: "blur(0px)", scale: 1, ease: "none", scrollTrigger: { trigger: el, start: "top 70%", end: "top top", scrub: 0.5 } },
       );
       const tl = gsap.timeline({
-        scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.6, invalidateOnRefresh: true },
+        scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.3, invalidateOnRefresh: true },
       });
       const nodes = gsap.utils.toArray<HTMLElement>("[data-va-item]");
-      const gap = (1 - ON_SCREEN) / (nodes.length - 1);
+      const gap = (1 - HOLD_START - HOLD_END - ON_SCREEN) / (nodes.length - 1);
       nodes.forEach((item, i) => {
         const isObj = item.dataset.kind === "obj";
         tl.fromTo(
           item,
           { y: () => window.innerHeight + 60, rotate: isObj ? (mirror ? 12 : -12) : 0 },
           { y: () => -item.offsetHeight - 20, rotate: isObj ? (mirror ? -8 : 8) : 0, ease: "none", duration: ON_SCREEN },
-          i * gap,
+          HOLD_START + i * gap,
         );
       });
       tl.set({}, {}, 1); // timeline always spans the whole pinned scroll
@@ -191,8 +195,8 @@ function ArchiveBlock({ section, index }: { section: ArchiveSection; index: numb
               className={`absolute top-0 left-[var(--x)] w-[var(--w)] will-change-transform max-md:left-[var(--mx)] max-md:w-[var(--mw)] ${it.kind === "obj" ? "z-0" : "z-10"}`}
               style={
                 {
-                  "--x": `${lane + it.nudge - it.w / 2}vw`,
-                  "--w": `${it.w}vw`,
+                  "--x": `calc(${lane + it.nudge}vw - var(--w) / 2)`,
+                  "--w": img ? `min(${it.w}vw, ${((MAX_TALL * img.w) / img.h).toFixed(1)}svh)` : `${it.w}vw`,
                   "--mx": `${mLane - mw / 2}vw`,
                   "--mw": `${mw}vw`,
                   transform: "translateY(110vh)",

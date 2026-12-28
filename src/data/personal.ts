@@ -1,4 +1,5 @@
 import type { DesignImage } from "./designs";
+import { clip } from "./videos";
 /**
  * PERSONAL DETAILS
  * ----------------------------------------------------------------------------
@@ -94,14 +95,14 @@ export const personal = {
 
 /**
  * VIDEO EDITING section on the homepage: vertical reels.
- * video: "/videos/reels/reel-1.mp4", poster: "/images/reels/reel-1.jpg",
- * link: your Instagram reel URL (leave "" to hide the link).
+ * Same clips as src/data/videos.ts: clip(file name, brand, width, height).
+ * They loop silently; clicking one plays the full video with sound.
  */
-export const reels = [
-  { video: "", poster: "", link: "" },
-  { video: "", poster: "", link: "" },
-  { video: "", poster: "", link: "" },
-  { video: "", poster: "", link: "" },
+export const reels: DesignImage[] = [
+  clip("rahte-maida-1", "Rahte Maida", 1080, 1920),
+  clip("organicalz-1", "Organicalz", 1080, 1920),
+  clip("nutrablend-1", "NutraBlend", 1080, 1920),
+  clip("verminator-1", "Verminator", 1080, 1920),
 ];
 
 /**

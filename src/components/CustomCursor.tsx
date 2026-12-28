@@ -20,17 +20,10 @@ export default function CustomCursor() {
 
   useEffect(() => {
     if (!enabled) return;
-    let x = -100, y = -100, rx = -100, ry = -100, raf = 0, hover = false, visible = false, label = "";
+    let x = -100, y = -100, rx = -100, ry = -100, raf = 0, hover = false, visible = false, label = "", frame = 0;
 
-    const move = (e: PointerEvent) => {
-      x = e.clientX;
-      y = e.clientY;
-      if (!visible && ring.current && dot.current) {
-        visible = true;
-        ring.current.style.opacity = "1";
-        dot.current.style.opacity = "1";
-      }
-      const t = e.target as HTMLElement | null;
+    /** Match the ring and its word to whatever is under the pointer. */
+    const read = (t: Element | null) => {
       const h = !!t?.closest("a, button, [role='tab'], input, select, textarea, label");
       if (h !== hover && ring.current) {
         hover = h;
@@ -44,6 +37,16 @@ export default function CustomCursor() {
         ring.current.dataset.label = String(!!l);
       }
     };
+    const move = (e: PointerEvent) => {
+      x = e.clientX;
+      y = e.clientY;
+      if (!visible && ring.current && dot.current) {
+        visible = true;
+        ring.current.style.opacity = "1";
+        dot.current.style.opacity = "1";
+      }
+      read(e.target as Element | null);
+    };
     const leave = () => {
       visible = false;
       if (ring.current && dot.current) {
@@ -52,6 +55,8 @@ export default function CustomCursor() {
       }
     };
     const loop = () => {
+      // The page also moves under a still pointer (scrolling), so look again a few times a second.
+      if (visible && ++frame % 8 === 0) read(document.elementFromPoint(x, y));
       rx += (x - rx) * 0.18;
       ry += (y - ry) * 0.18;
       if (ring.current) ring.current.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
