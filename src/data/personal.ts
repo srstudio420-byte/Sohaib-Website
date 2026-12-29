@@ -99,10 +99,11 @@ export const personal = {
  * They loop silently; clicking one plays the full video with sound.
  */
 export const reels: DesignImage[] = [
-  clip("rahte-maida-1", "Rahte Maida", 1080, 1920),
-  clip("organicalz-1", "Organicalz", 1080, 1920),
-  clip("nutrablend-1", "NutraBlend", 1080, 1920),
+  clip("edit-1", "Edge 25", 1080, 1920),
   clip("verminator-1", "Verminator", 1080, 1920),
+  clip("dr-affan-8", "Dr Affan", 1080, 1920),
+  clip("nutrablend-1", "NutraBlend", 1080, 1920),
+  clip("rangjhaa-4", "Rangjhaa", 1080, 1920),
 ];
 
 /**

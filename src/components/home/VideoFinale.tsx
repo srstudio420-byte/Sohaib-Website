@@ -13,7 +13,7 @@ const WORD = "VideoEditing";
 /**
  * VIDEO EDITING + CLOSING CTA
  * 1. "VideoEditing" builds letter by letter (each letter zooms in from the viewer).
- * 2. Four reels rise from below and lock into a row at the top.
+ * 2. The reels rise from below and lock into place at the top (one row, 3 + 2 on phones).
  * 3. The background floods bordo for the call-to-action, then fades back to
  *    white as the footer arrives.
  */
@@ -83,9 +83,9 @@ export default function VideoFinale() {
             ))}
           </h2>
 
-          <div className="absolute inset-x-0 top-[11vh] flex justify-center gap-[0.6vw] px-[8vw] max-md:px-3">
+          <div className="absolute inset-x-0 top-[11vh] flex justify-center gap-[0.6vw] px-[8vw] max-md:flex-wrap max-md:gap-1.5 max-md:px-[9vw]">
             {reels.map((reel, i) => (
-              <div key={reel.src} data-reel className="w-[13.5vw] max-w-[260px] max-md:w-[23vw]" style={{ transform: "translateY(115vh)" }}>
+              <div key={reel.src} data-reel className="w-[13.5vw] max-w-[260px] max-md:w-[min(25vw,13svh)]" style={{ transform: "translateY(115vh)" }}>
                 <button
                   type="button"
                   data-cursor="Play"
