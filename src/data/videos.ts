@@ -70,7 +70,6 @@ export const videoGallery: DesignImage[] = [
   clip("zain-jee-5", "Zain Jee", 1080, 1920),
   clip("rangjhaa-8", "Rangjhaa", 1080, 1920),
   clip("organicalz-5", "Organicalz", 1080, 1920),
-  clip("dr-affan-7", "Dr Affan", 1080, 1920),
   clip("dr-nazish-7", "Dr Nazish", 1080, 1920),
   clip("zain-jee-6", "Zain Jee", 1080, 1920),
   clip("zain-jee-8", "Zain Jee", 1080, 1920),
