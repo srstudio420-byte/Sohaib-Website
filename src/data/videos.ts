@@ -6,6 +6,7 @@ import type { DesignImage } from "./designs";
  *  - videoGallery:   the rest, shown in the "Videography" tab (Beyond the Visuals).
  *  - featuredAiVideos / aiGallery: the same two lists for "AI Videos".
  *  - featuredTalkingHeads / talkingHeadGallery: the same for "Talking Head".
+ *  - featuredMotion / motionGallery: the same for "Motion Graphics".
  * Tiles loop a short silent preview; clicking plays the full 1080p video with sound.
  * Full videos load from NEXT_PUBLIC_VIDEO_BASE (video hosting), or /videos/full locally.
  */
@@ -166,4 +167,30 @@ export const talkingHeadGallery: DesignImage[] = [
   clip("talk-6", "Amour", 360, 640),
   clip("talk-13", "", 360, 640),
   clip("talk-5", "Amour", 360, 640),
+];
+
+export const featuredMotion: DesignImage[] = [
+  clip("motion-5", "Why Come Back", 1080, 1920),
+  clip("motion-3", "Every Language (Concept)", 1080, 1920),
+  clip("motion-2", "One Tap (Concept)", 1920, 1080),
+  clip("motion-4", "Bottle", 1080, 1920),
+  clip("motion-8", "8 Cities", 1080, 1920),
+  clip("motion-6", "60-30-10 Colour Rule", 1920, 1080),
+  clip("motion-1", "If You Were a Font", 1080, 1920),
+  clip("motion-10", "Visual Hierarchy", 1920, 1080),
+  clip("motion-7", "First 3 Seconds", 1920, 1080),
+  clip("motion-9", "Font Pairing", 1920, 1080),
+];
+
+export const motionGallery: DesignImage[] = [
+  clip("motion-5", "Why Come Back", 1080, 1920),
+  clip("motion-3", "Every Language (Concept)", 1080, 1920),
+  clip("motion-2", "One Tap (Concept)", 1920, 1080),
+  clip("motion-4", "Bottle", 1080, 1920),
+  clip("motion-8", "8 Cities", 1080, 1920),
+  clip("motion-6", "60-30-10 Colour Rule", 1920, 1080),
+  clip("motion-1", "If You Were a Font", 1080, 1920),
+  clip("motion-10", "Visual Hierarchy", 1920, 1080),
+  clip("motion-7", "First 3 Seconds", 1920, 1080),
+  clip("motion-9", "Font Pairing", 1920, 1080),
 ];
