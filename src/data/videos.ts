@@ -9,14 +9,14 @@ import type { DesignImage } from "./designs";
  *  - featuredMotion / motionGallery: the same for "Motion Graphics".
  * Tiles loop a short silent preview; clicking plays the full 1080p video with sound.
  * Full videos load from NEXT_PUBLIC_VIDEO_BASE (video hosting), or /videos/full locally.
- * Until hosting is set, the live site plays the short preview in the big view.
+ * The live site uses the free Cloudflare Pages project "sohaibworks-videos" (max 25 MB per video).
  */
-const FULL = process.env.NEXT_PUBLIC_VIDEO_BASE || (process.env.NODE_ENV === "development" ? "/videos/full" : "");
+const FULL = process.env.NEXT_PUBLIC_VIDEO_BASE || (process.env.NODE_ENV === "development" ? "/videos/full" : "https://sohaibworks-videos.pages.dev");
 
 export const clip = (id: string, label: string, w: number, h: number): DesignImage => ({
   src: `/videos/poster/${id}.webp`,
   preview: `/videos/preview/${id}.mp4`,
-  video: FULL ? `${FULL}/${id}.mp4` : `/videos/preview/${id}.mp4`,
+  video: `${FULL}/${id}.mp4`,
   label,
   w,
   h,
