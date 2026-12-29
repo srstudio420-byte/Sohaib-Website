@@ -17,8 +17,10 @@ export default function LoopVideo({ src, poster, label, className }: { src: stri
         return;
       }
       v.pause();
-      // Still downloading: drop it, or it holds up the videos that are on screen.
-      if (v.networkState === HTMLMediaElement.NETWORK_LOADING) {
+      // Not fully downloaded: drop it. Even a paused one keeps its connection and
+      // holds up the videos that are on screen.
+      const got = v.buffered.length ? v.buffered.end(v.buffered.length - 1) : 0;
+      if (v.getAttribute("src") && !(got >= v.duration - 0.1)) {
         v.removeAttribute("src");
         v.load();
       }
