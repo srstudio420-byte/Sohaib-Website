@@ -287,7 +287,7 @@ export default function AboutStory() {
               b.wide && "lg:pl-[2.4vw]",
             )}
           >
-            <div className={cn("w-full min-w-0", b.wide ? "lg:w-[34vw] lg:max-w-[640px]" : "lg:w-[29vw] lg:max-w-[480px]")}>{b.body}</div>
+            <div className={cn("w-full min-w-0", b.wide ? "lg:w-[31.5vw] lg:max-w-[640px]" : "lg:w-[29vw] lg:max-w-[480px]")}>{b.body}</div>
           </div>
         ))}
         <div className="h-[20svh] max-lg:hidden" aria-hidden />

@@ -18,6 +18,7 @@ export const clients = [
   "House of Revae",
   "Yeh Ghar Ka Hy",
   "Mléko",
+  "Amour",
   "NutraBlend",
   "DarkBlack",
   "Naad Derma",

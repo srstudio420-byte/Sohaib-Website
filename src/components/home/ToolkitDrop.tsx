@@ -106,7 +106,7 @@ export default function ToolkitDrop() {
       <div ref={stage} className="relative h-[100svh] min-h-[560px] select-none">
         <h2
           id="toolkit-title"
-          className="pointer-events-none absolute inset-x-0 top-[14%] text-center text-[clamp(2.6rem,6.6vw,6rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-smoke"
+          className="pointer-events-none absolute inset-x-0 top-[14%] text-center text-[clamp(2.6rem,6.6vw,6rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-cream/30"
         >
           My Creative
           <br />
@@ -142,7 +142,7 @@ export default function ToolkitDrop() {
             );
           })}
         </ul>
-        <p className="pointer-events-none absolute inset-x-0 bottom-5 text-center text-[12px] text-white/30 max-md:hidden">
+        <p className="pointer-events-none absolute inset-x-0 top-[calc(14%+min(13.4vw,13rem))] text-center text-[13px] text-white/60 max-md:hidden">
           Drag the cards
         </p>
       </div>

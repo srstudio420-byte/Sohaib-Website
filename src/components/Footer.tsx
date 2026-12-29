@@ -55,7 +55,7 @@ export default function Footer() {
 
       <FooterName name={personal.firstName} />
 
-      <div className="absolute inset-x-0 bottom-0 flex items-center justify-between px-[2vw] pb-3 text-[clamp(0.75rem,1vw,1rem)] max-sm:static max-sm:flex-col max-sm:gap-1 max-sm:bg-white max-sm:py-4">
+      <div className="relative z-10 flex items-center justify-between bg-white px-[5.7vw] py-5 text-[clamp(0.75rem,1vw,1rem)] max-sm:flex-col max-sm:gap-1">
         <span>{personal.location}</span>
         <span>
           ©{new Date().getFullYear()} {personal.name}

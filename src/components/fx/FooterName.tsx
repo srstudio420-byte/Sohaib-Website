@@ -46,7 +46,7 @@ export default function FooterName({ name }: { name: string }) {
     <p
       ref={ref}
       aria-hidden
-      className="pointer-events-none -mb-[0.2em] select-none whitespace-nowrap text-center font-semibold leading-[0.85] tracking-[-0.05em] text-cloud"
+      className="pointer-events-none mb-0 select-none whitespace-nowrap text-center font-semibold leading-[0.85] tracking-[-0.05em] text-cloud"
       style={{ fontSize: `min(${Math.min(24, 140 / name.length)}vw, 30rem)` }}
     >
       {name.split("").map((ch, i) => (

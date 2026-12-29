@@ -7,7 +7,7 @@ import ConnectButtons from "../ui/ConnectButtons";
 import Media from "../ui/Media";
 import { openLightbox } from "../fx/Lightbox";
 
-const WORD = "VideoEditing";
+const WORD = "Video Editing";
 
 /**
  * VIDEO EDITING + CLOSING CTA
@@ -71,13 +71,13 @@ export default function VideoFinale() {
         <div className="sticky top-0 h-[100svh] overflow-hidden">
           <h2
             id="ve-title"
-            className="absolute inset-x-0 top-[70%] flex -translate-y-1/2 max-md:top-[60%] select-none justify-center whitespace-nowrap text-[clamp(2.4rem,14vw,15rem)] font-semibold leading-none tracking-[-0.06em] text-[#ead2b8]"
+            className="absolute inset-x-0 top-[70%] flex -translate-y-1/2 max-md:top-[60%] select-none justify-center whitespace-nowrap text-[clamp(2.4rem,13.4vw,15rem)] font-semibold leading-none tracking-[-0.06em] text-[#ead2b8]"
             style={{ perspective: "800px" }}
           >
             <span className="sr-only">Video Editing</span>
             {WORD.split("").map((ch, i) => (
               <span key={i} data-letter aria-hidden className="inline-block origin-center">
-                {ch}
+                {ch === " " ? "\u00A0" : ch}
               </span>
             ))}
           </h2>

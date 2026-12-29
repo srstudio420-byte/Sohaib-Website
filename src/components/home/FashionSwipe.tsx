@@ -6,7 +6,7 @@ import { fashionDesigns } from "@/data/personal";
 import { openLightbox } from "../fx/Lightbox";
 import Media from "../ui/Media";
 
-const WORD = "FashionDesigns";
+const WORD = "Fashion Designs";
 
 /**
  * FASHION DESIGNS — sits just before Video Editing and mirrors its idea.
@@ -103,12 +103,12 @@ export default function FashionSwipe() {
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <h2
           id="fd-title"
-          className="absolute inset-x-0 top-[78%] flex -translate-y-1/2 select-none justify-center whitespace-nowrap text-[clamp(2.2rem,11.2vw,13rem)] font-semibold leading-none tracking-[-0.06em] text-[#e9c39d] max-md:top-[74%]"
+          className="absolute inset-x-0 top-[78%] flex -translate-y-1/2 select-none justify-center whitespace-nowrap text-[clamp(2.2rem,11vw,13rem)] font-semibold leading-none tracking-[-0.06em] text-[#e9c39d] max-md:top-[74%]"
         >
           <span className="sr-only">Fashion Designs</span>
           {WORD.split("").map((ch, i) => (
             <span key={i} data-fletter aria-hidden className="inline-block origin-center">
-              {ch}
+              {ch === " " ? "\u00A0" : ch}
             </span>
           ))}
         </h2>
