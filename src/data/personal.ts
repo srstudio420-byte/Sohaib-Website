@@ -27,7 +27,7 @@ export const personal = {
   instagram: "numaishculture",
   location: "Lahore, Pakistan · Available worldwide",
   /** Public URL of the site. Can also be set with NEXT_PUBLIC_SITE_URL. */
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://yourdomain.com",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://sohaibworks.vercel.app",
 
   /** Short name shown huge behind your photo on the homepage. */
   firstName: "Sohaib",
