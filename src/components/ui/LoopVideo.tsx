@@ -11,12 +11,24 @@ export default function LoopVideo({ src, poster, label, className }: { src: stri
     if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     v.muted = true;
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) v.play().catch(() => {});
-      else v.pause();
+      if (e.isIntersecting) {
+        if (!v.getAttribute("src")) v.src = src;
+        v.play().catch(() => {});
+        return;
+      }
+      v.pause();
+      // Still downloading: drop it, or it holds up the videos that are on screen.
+      if (v.networkState === HTMLMediaElement.NETWORK_LOADING) {
+        v.removeAttribute("src");
+        v.load();
+      }
     });
     io.observe(v);
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      v.removeAttribute("src");
+    };
   }, [src]);
 
-  return <video ref={ref} className={className} src={src} poster={poster} muted loop playsInline preload="none" aria-label={label} />;
+  return <video ref={ref} className={className} poster={poster} muted loop playsInline preload="none" aria-label={label} />;
 }
