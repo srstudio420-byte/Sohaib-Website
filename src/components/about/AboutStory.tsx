@@ -64,26 +64,13 @@ export default function AboutStory() {
     },
     {
       side: "left",
-      tag: `${current.company} · now`,
+      tag: current.role,
       wide: true,
       body: (
         <>
           <p className="eyebrow !text-bordo/70">Right now</p>
           <div className="mt-5 rounded-[24px] bg-black p-6 text-white shadow-[0_24px_50px_rgba(15,61,58,0.25)] md:p-8">
-            <div className="flex items-center justify-between gap-3">
-              <span className="rounded-full bg-cream px-3 py-1 text-[12px] font-medium text-bordo">{current.duration} &amp; counting</span>
-              <span className="flex items-center gap-2 text-[12px] text-mist">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cream opacity-70" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-cream" />
-                </span>
-                Live
-              </span>
-            </div>
-            <p className="mt-5 text-[clamp(2.1rem,3.2vw,3.4rem)] font-semibold leading-none tracking-[-0.045em]">{current.role}</p>
-            <p className="mt-3 text-[17px] text-cream">
-              {current.company} · {current.descriptor}
-            </p>
+            <p className="text-[clamp(2.1rem,3.2vw,3.4rem)] font-semibold leading-none tracking-[-0.045em]">{current.role}</p>
             <div className="mt-6 border-t border-white/15 pt-6">
               <ClientStickers />
             </div>
