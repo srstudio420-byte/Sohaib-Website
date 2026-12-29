@@ -24,7 +24,7 @@ export const personal = {
   /** WhatsApp number in international form, digits only (0310-1498014 in Pakistan = 923101498014). */
   whatsapp: "923101498014",
   /** Instagram username that the "DM on Instagram" buttons open. */
-  instagram: "wearnumaish",
+  instagram: "numaishculture",
   location: "Lahore, Pakistan · Available worldwide",
   /** Public URL of the site. Can also be set with NEXT_PUBLIC_SITE_URL. */
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://yourdomain.com",
