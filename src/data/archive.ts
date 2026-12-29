@@ -1,6 +1,5 @@
-import { featuredDesigns, type DesignImage } from "./designs";
-import { featuredPhotos } from "./photos";
-import { featuredAiVideos, featuredMotion, featuredTalkingHeads, featuredVideos } from "./videos";
+import type { DesignImage } from "./designs";
+import { work } from "./my-work";
 
 /**
  * VISUAL ARCHIVE — six homepage sections, one per skill.
@@ -28,10 +27,10 @@ export interface ArchiveSection {
 }
 
 export const archiveSections: ArchiveSection[] = [
-  { slug: "designing", title: "Designing", object: "folder", objectImage: "/images/archive/objects/designing.webp", images: featuredDesigns },
-  { slug: "videography", title: "Videography", object: "cinema-camera", objectImage: "/images/archive/objects/videography.webp", images: featuredVideos },
-  { slug: "photography", title: "Photography", object: "camera", objectImage: "/images/archive/objects/photography.webp", images: featuredPhotos },
-  { slug: "motion-graphics", title: "Motion Graphics", object: "motion", objectImage: "/images/archive/objects/motion-graphics.webp", images: featuredMotion },
-  { slug: "talking-head", title: "Talking Head", object: "mic", objectImage: "/images/archive/objects/talking-head.webp", images: featuredTalkingHeads },
-  { slug: "ai-videos", title: "AI Videos", object: "ai", objectImage: "/images/archive/objects/ai-videos.webp", images: featuredAiVideos },
+  { slug: "designing", title: "Designing", object: "folder", objectImage: "/images/archive/objects/designing.webp", images: work["designing"].main },
+  { slug: "videography", title: "Videography", object: "cinema-camera", objectImage: "/images/archive/objects/videography.webp", images: work["videography"].main },
+  { slug: "photography", title: "Photography", object: "camera", objectImage: "/images/archive/objects/photography.webp", images: work["photography"].main },
+  { slug: "motion-graphics", title: "Motion Graphics", object: "motion", objectImage: "/images/archive/objects/motion-graphics.webp", images: work["motion-graphics"].main },
+  { slug: "talking-head", title: "Talking Head", object: "mic", objectImage: "/images/archive/objects/talking-head.webp", images: work["talking-head"].main },
+  { slug: "ai-videos", title: "AI Videos", object: "ai", objectImage: "/images/archive/objects/ai-videos.webp", images: work["ai-videos"].main },
 ];

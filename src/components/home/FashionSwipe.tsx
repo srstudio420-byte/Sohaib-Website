@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
-import { fashionDesigns } from "@/data/personal";
+import { fashionDesigns } from "@/data/my-work";
 import { openLightbox } from "../fx/Lightbox";
 import Media from "../ui/Media";
 
