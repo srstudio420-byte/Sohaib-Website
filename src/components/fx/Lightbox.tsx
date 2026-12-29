@@ -19,6 +19,16 @@ export function openLightbox(items: DesignImage[], index: number, el: HTMLElemen
   window.dispatchEvent(new CustomEvent<Shot>("lightbox", { detail: { items, index, from } }));
 }
 
+/** A removed video keeps downloading and slows the next one: stop it when it leaves. */
+const releaseOnClose = (v: HTMLVideoElement | null) => {
+  if (!v) return;
+  return () => {
+    v.pause();
+    v.removeAttribute("src");
+    v.load();
+  };
+};
+
 const round = "grid h-12 w-12 place-items-center rounded-full bg-cream text-bordo transition-colors hover:bg-white";
 
 export default function Lightbox() {
@@ -115,7 +125,9 @@ export default function Lightbox() {
             {it.video ? (
               <video
                 key={it.video}
+                ref={releaseOnClose}
                 src={it.video}
+                poster={it.src}
                 controls
                 autoPlay
                 playsInline
