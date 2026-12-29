@@ -1,5 +1,5 @@
 /**
- * CLIENTS - brands worked with, shown moving inside the "Creative Director"
+ * CLIENTS - brands worked with, shown as stickers inside the "Creative Director"
  * card on the About page. Add or remove names freely.
  */
 export const clients = [
@@ -15,7 +15,6 @@ export const clients = [
   "Organicalz",
   "Verminator",
   "Inoxo",
-  "Nexquick",
   "House of Revae",
   "Yeh Ghar Ka Hy",
   "Mléko",

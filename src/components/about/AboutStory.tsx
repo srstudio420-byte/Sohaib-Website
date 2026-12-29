@@ -7,7 +7,7 @@ import { personal } from "@/data/personal";
 import { experience } from "@/data/experience";
 import { aboutStats, process, values } from "@/data/about";
 import Media from "../ui/Media";
-import ClientReel from "./ClientReel";
+import ClientStickers from "./ClientStickers";
 import { cn } from "@/lib/utils";
 
 type Side = "left" | "right";
@@ -84,9 +84,8 @@ export default function AboutStory() {
             <p className="mt-3 text-[17px] text-cream">
               {current.company} · {current.descriptor}
             </p>
-            <p className="mb-3 mt-7 border-t border-white/15 pt-5 text-[15px] text-white/80">Clients I have worked with</p>
-            <div className="-mx-6 md:-mx-8">
-              <ClientReel />
+            <div className="mt-6 border-t border-white/15 pt-6">
+              <ClientStickers />
             </div>
           </div>
         </>
