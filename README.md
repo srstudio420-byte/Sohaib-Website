@@ -77,13 +77,9 @@ Project categories used by the `/projects` filter: `photography`, `videography`,
 
 ---
 
-## 3. Contact form
+## 3. Contact
 
-The form validates input and posts to `src/app/api/contact/route.ts`.
-
-- **No backend set (default):** the visitor is told clearly that the message was **not** sent, and gets a one-click email fallback with their text pre-filled. It never pretends to send.
-- **To connect it:** set `CONTACT_WEBHOOK_URL` to any endpoint that accepts a JSON POST (Formspree, Make, Zapier, n8n, your own API). The payload is `{ name, email, projectType, message, submittedAt }`.
-- To send email directly (Resend, SendGrid…), replace the `fetch(webhook…)` call in the route.
+Visitors contact you on WhatsApp and Instagram only (no email, no form). Change `whatsapp` and `instagram` in `src/data/personal.ts`; every button on the site follows.
 
 ---
 
@@ -106,7 +102,7 @@ The form validates input and posts to `src/app/api/contact/route.ts`.
 src/
   app/            routes, layout, SEO (sitemap, robots, Open Graph image)
   components/     Navbar, Footer, Hero, SkillTabs, SkillCard, ProjectCard, ProjectGallery,
-                  ExperienceTimeline, ToolsGrid, Statistics, ContactForm, PageTransition,
+                  ExperienceTimeline, ToolsGrid, Statistics, ConnectPicker, PageTransition,
                   SectionHeading, CustomCursor, home/*, skill/*, three/HeroScene, ui/*
   data/           personal.ts, skills.ts, projects.ts, experience.ts, tools.ts, social-links.ts
 public/

@@ -21,10 +21,10 @@ export const personal = {
   portrait: "",
   /** Second photograph used on the About page (optional). */
   aboutPortrait: "/images/profile/cutout.webp",
-  /** Contact email (also used by the mailto fallback on the contact form). */
-  email: "srstudio420@gmail.com",
-  /** Phone / WhatsApp shown on the contact page. Leave "" to hide it. */
-  phone: "0310-1498014",
+  /** WhatsApp number in international form, digits only (0310-1498014 in Pakistan = 923101498014). */
+  whatsapp: "923101498014",
+  /** Instagram username that the "DM on Instagram" buttons open. */
+  instagram: "wearnumaish",
   location: "Lahore, Pakistan · Available worldwide",
   /** Public URL of the site. Can also be set with NEXT_PUBLIC_SITE_URL. */
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://yourdomain.com",
@@ -45,7 +45,7 @@ export const personal = {
     headline: ["Turning Ideas", "Into Visual", "Experiences."],
     statement: ["Creativity.", "Storytelling.", "Visual Impact."],
     description:
-      "Creative Director at Nexquick. I take brands from the first idea to the final frame: shoots, scripts, edits, design, AI video and e-commerce.",
+      "Freelance creative director in Lahore. I take brands from the first idea to the final frame: shoots, scripts, edits, design, AI video and e-commerce.",
     primaryCta: { label: "More About Me", href: "/about" },
     secondaryCta: { label: "Let's Connect", href: "/contact" },
   },
@@ -60,7 +60,7 @@ export const personal = {
     lead: "Creative Director and content creator from Lahore, with 4+ years across filmmaking, photography, videography and post-production, and 6+ years in design.",
     paragraphs: [
       "I take projects from pre-production to final delivery: scripting, shoot planning, directing, editing, design, client communication and team management.",
-      "Today I lead creative production at Nexquick, a digital agency, for brands like ZainJee Fabrics, Draffan Qaiser, Nourish by Dr Affan, Bilal Marth and Mléko.",
+      "Today I lead creative production at Nexquick, a digital agency, for brands like ZainJee, Dr Affan Qaiser, Nourish by Dr Nazish, Bilal Marth and Mléko.",
       "Before that I built and scaled two brands end to end, Jild Craft and WearNumaish, and I bring that hands-on e-commerce, brand building and digital marketing experience to every project.",
     ],
   },
@@ -89,7 +89,9 @@ export const personal = {
     heading: ["Have a Project", "in Mind?"],
     subheading: "Let's create something meaningful.",
     intro:
-      "Whether it is a shoot, a campaign, a brand identity or a full content system, tell me about it. I usually reply within a couple of working days.",
+      "Whether it is a shoot, a campaign, a brand identity or a full content system, message me directly on WhatsApp or Instagram.",
+    /** Message that is already typed when WhatsApp opens. */
+    whatsappText: "Hi Sohaib, I saw your website and I have a project in mind.",
   },
 } as const;
 

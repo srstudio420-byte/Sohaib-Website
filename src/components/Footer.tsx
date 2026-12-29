@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { personal } from "@/data/personal";
+import { whatsappUrl } from "./ui/ConnectButtons";
 import { socialLinks } from "@/data/social-links";
 import FooterName from "./fx/FooterName";
 
@@ -44,8 +45,8 @@ export default function Footer() {
               </li>
             ))}
             <li>
-              <a href={`mailto:${personal.email}`} className="text-[clamp(1rem,1.25vw,1.2rem)] transition-colors hover:text-bordo">
-                Email
+              <a href={whatsappUrl()} target="_blank" rel="noreferrer" className="text-[clamp(1rem,1.25vw,1.2rem)] transition-colors hover:text-bordo">
+                WhatsApp
               </a>
             </li>
           </ul>

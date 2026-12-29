@@ -1,10 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
 import { personal } from "@/data/personal";
+import ConnectButtons from "./ui/ConnectButtons";
 import { RevealLines } from "./ui/Reveal";
 
 /** Full-bleed bordo call-to-action band, used on every page. */
@@ -26,13 +25,7 @@ export default function ContactCTA({ compact: _compact = false }: { compact?: bo
           {personal.contact.subheading}
           <br className="max-sm:hidden" /> Tell me about your shoot, campaign, brand or store.
         </p>
-        <Link
-          href="/contact"
-          className="group mt-9 inline-flex h-12 items-center gap-3 rounded-full bg-cream px-6 text-[19px] text-bordo transition-colors hover:bg-black hover:text-cream"
-        >
-          Let&apos;s Connect
-          <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:rotate-45" />
-        </Link>
+        <ConnectButtons className="mt-9" />
       </motion.div>
     </section>
   );

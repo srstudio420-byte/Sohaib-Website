@@ -7,9 +7,11 @@ import { personal } from "@/data/personal";
 import { experience } from "@/data/experience";
 import { aboutStats, process, values } from "@/data/about";
 import Media from "../ui/Media";
+import ClientReel from "./ClientReel";
 import { cn } from "@/lib/utils";
 
 type Side = "left" | "right";
+type Block = { side: Side; tag: string; wide?: boolean; body: React.ReactNode };
 
 /**
  * ABOUT STORY
@@ -25,7 +27,7 @@ export default function AboutStory() {
   const [active, setActive] = useState(0);
 
   const current = experience[0];
-  const blocks: { side: Side; tag: string; body: React.ReactNode }[] = [
+  const blocks: Block[] = [
     {
       side: "left",
       tag: "That's me",
@@ -63,10 +65,11 @@ export default function AboutStory() {
     {
       side: "left",
       tag: `${current.company} · now`,
+      wide: true,
       body: (
         <>
           <p className="eyebrow !text-bordo/70">Right now</p>
-          <div className="mt-5 rounded-[18px] bg-black p-6 text-white shadow-[0_24px_50px_rgba(15,61,58,0.25)] md:p-7">
+          <div className="mt-5 rounded-[24px] bg-black p-6 text-white shadow-[0_24px_50px_rgba(15,61,58,0.25)] md:p-8">
             <div className="flex items-center justify-between gap-3">
               <span className="rounded-full bg-cream px-3 py-1 text-[12px] font-medium text-bordo">{current.duration} &amp; counting</span>
               <span className="flex items-center gap-2 text-[12px] text-mist">
@@ -77,18 +80,14 @@ export default function AboutStory() {
                 Live
               </span>
             </div>
-            <p className="mt-5 text-[clamp(1.8rem,2.6vw,2.6rem)] font-semibold leading-none tracking-[-0.04em]">{current.role}</p>
-            <p className="mt-2 text-[15px] text-cream">
+            <p className="mt-5 text-[clamp(2.1rem,3.2vw,3.4rem)] font-semibold leading-none tracking-[-0.045em]">{current.role}</p>
+            <p className="mt-3 text-[17px] text-cream">
               {current.company} · {current.descriptor}
             </p>
-            <p className="mt-4 text-[14px] leading-relaxed text-white/75">{current.points[1]}</p>
-            <ul className="mt-5 flex flex-wrap gap-2">
-              {current.clients?.map((c) => (
-                <li key={c} data-pop className="rounded-full border border-white/20 px-3 py-1.5 text-[12px] text-white/90">
-                  {c}
-                </li>
-              ))}
-            </ul>
+            <p className="mb-3 mt-7 border-t border-white/15 pt-5 text-[15px] text-white/80">Clients I have worked with</p>
+            <div className="-mx-6 md:-mx-8">
+              <ClientReel />
+            </div>
           </div>
         </>
       ),
@@ -299,9 +298,10 @@ export default function AboutStory() {
             className={cn(
               "flex items-center px-5 py-12 lg:min-h-[90svh] lg:px-[5vw] lg:py-16",
               b.side === "right" && "lg:justify-end",
+              b.wide && "lg:pl-[2.4vw]",
             )}
           >
-            <div className="w-full lg:w-[29vw] lg:max-w-[480px]">{b.body}</div>
+            <div className={cn("w-full min-w-0", b.wide ? "lg:w-[34vw] lg:max-w-[640px]" : "lg:w-[29vw] lg:max-w-[480px]")}>{b.body}</div>
           </div>
         ))}
         <div className="h-[20svh] max-lg:hidden" aria-hidden />

@@ -32,8 +32,8 @@ export function SkillBars() {
         data-skill-title
         className="max-w-[900px] text-[clamp(2.6rem,6vw,6rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-bordo"
       >
-        <span className="block overflow-hidden"><span className="block">What I&apos;m</span></span>
-        <span className="block overflow-hidden"><span className="block text-bordo">good at.</span></span>
+        <span className="block overflow-hidden pb-[0.16em]"><span className="block">What I&apos;m</span></span>
+        <span className="-mt-[0.16em] block overflow-hidden pb-[0.2em]"><span className="block text-bordo">good at.</span></span>
       </h2>
       <ul className="mt-14 grid gap-x-16 gap-y-8 md:grid-cols-2">
         {skillBars.map((s) => (

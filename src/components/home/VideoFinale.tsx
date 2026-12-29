@@ -1,10 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { ArrowUpRight } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import { personal, reels } from "@/data/personal";
+import ConnectButtons from "../ui/ConnectButtons";
 import Media from "../ui/Media";
 import { openLightbox } from "../fx/Lightbox";
 
@@ -113,14 +112,8 @@ export default function VideoFinale() {
           {personal.contact.subheading}
           <br className="max-sm:hidden" /> Tell me about your shoot, campaign, brand or store.
         </p>
-        <div data-cta-line>
-          <Link
-            href="/contact"
-            className="group mt-8 inline-flex h-12 items-center gap-3 rounded-full bg-cream px-6 text-[19px] text-bordo transition-colors hover:bg-black hover:text-cream"
-          >
-            Let&apos;s Connect
-            <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:rotate-45" />
-          </Link>
+        <div data-cta-line className="mt-8 w-full">
+          <ConnectButtons />
         </div>
       </section>
     </div>

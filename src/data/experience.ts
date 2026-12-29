@@ -4,7 +4,7 @@
  * Shown on the About page. Ordered most recent first. Taken from the CV.
  * Add, remove or reorder entries freely.
  *   duration: optional short length, e.g. "6 months"
- *   clients:  optional list of brands, shown as chips
+ * Client names live in src/data/clients.ts.
  */
 
 export interface Experience {
@@ -13,7 +13,6 @@ export interface Experience {
   role: string;
   period: string;
   duration?: string;
-  clients?: string[];
   points: string[];
 }
 
@@ -24,7 +23,6 @@ export const experience: Experience[] = [
     role: "Creative Director",
     period: "2026 — Present",
     duration: "6 months",
-    clients: ["ZainJee Fabrics", "Draffan Qaiser", "Nourish by Dr Affan", "Bilal Marth", "Mléko", "+ 4–5 more brands"],
     points: [
       "Manage creative production for a roster of fashion, food and lifestyle brands.",
       "Lead shoots, scripting, creative direction, video editing, graphic design, AI video and motion graphics.",
