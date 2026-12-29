@@ -28,9 +28,9 @@ export const offers: Offer[] = [
   },
   {
     title: "Commercial Shoots",
-    text: "Product, food and fashion photos that make people want to buy.",
-    points: ["Product", "Food", "Fashion", "Lifestyle"],
-    shots: [image("photography/straps-three"), image("photography/neon-mirror"), image("photography/strawberry-slice")],
+    text: "Fashion, product and food photos that make people want to buy.",
+    points: ["Fashion", "Product", "Food", "Lifestyle"],
+    shots: [image("photography/beam-trio"), image("photography/wagon-k2"), image("photography/parking-duo")],
   },
   {
     title: "Videography",

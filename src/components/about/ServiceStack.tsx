@@ -93,7 +93,7 @@ export default function ServiceStack() {
   }, []);
 
   return (
-    <section ref={root} id="services" aria-labelledby="offers-title" className="scroll-mt-10 bg-cream px-3 pb-24 pt-6 md:px-[3vw] md:pb-32">
+    <section ref={root} id="services" aria-labelledby="offers-title" className="scroll-mt-10 bg-cream px-3 pb-24 pt-12 md:px-[3vw] md:pb-32">
       <h2
         id="offers-title"
         data-offers-title

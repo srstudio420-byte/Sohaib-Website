@@ -3,54 +3,8 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
-import { skillBars, strengths } from "@/data/about";
+import { strengths } from "@/data/about";
 import { tools, type Tool } from "@/data/tools";
-
-/** WHAT I'M GOOD AT — skill bars that fill in as they scroll into view. */
-export function SkillBars() {
-  const root = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const el = root.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>("[data-bar]").forEach((b, i) => {
-        gsap.fromTo(
-          b,
-          { scaleX: 0 },
-          { scaleX: 1, duration: 1.4, ease: "expo.out", delay: (i % 2) * 0.12, scrollTrigger: { trigger: b, start: "top 90%" } },
-        );
-      });
-      gsap.from("[data-skill-title] span", { yPercent: 110, stagger: 0.1, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 75%" } });
-    }, el);
-    return () => ctx.revert();
-  }, []);
-
-  return (
-    <section ref={root} aria-labelledby="skills-title" className="bg-cream px-5 pb-28 pt-10 md:px-[6vw] md:pb-36">
-      <h2
-        id="skills-title"
-        data-skill-title
-        className="max-w-[900px] text-[clamp(2.6rem,6vw,6rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-bordo"
-      >
-        <span className="block overflow-hidden pb-[0.16em]"><span className="block">What I&apos;m</span></span>
-        <span className="-mt-[0.16em] block overflow-hidden pb-[0.2em]"><span className="block text-bordo">good at.</span></span>
-      </h2>
-      <ul className="mt-14 grid gap-x-16 gap-y-8 md:grid-cols-2">
-        {skillBars.map((s) => (
-          <li key={s.name}>
-            <div className="flex items-baseline justify-between gap-4">
-              <span className="text-[17px] font-medium text-black md:text-[19px]">{s.name}</span>
-              <span className="text-[13px] tracking-[0.1em] text-bordo">{s.label}</span>
-            </div>
-            <div className="mt-3 h-[10px] overflow-hidden rounded-full bg-black/10">
-              <div data-bar className="h-full origin-left rounded-full bg-bordo" style={{ width: `${s.level}%` }} />
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
 
 /** Bordo band with the strengths running across, tilted for a bit of attitude. */
 export function StrengthsBand() {

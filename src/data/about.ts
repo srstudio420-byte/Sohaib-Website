@@ -4,20 +4,6 @@
  * All text on the About page. Facts come from the CV; edit freely.
  */
 
-/** Skill bars. `level` is the bar length (0–100), `label` sits on the right. */
-export const skillBars: { name: string; label: string; level: number }[] = [
-  { name: "Graphic Designing", label: "6 yrs", level: 92 },
-  { name: "Photography & Videography", label: "4 yrs", level: 88 },
-  { name: "Video Editing", label: "4+ yrs", level: 82 },
-  { name: "Content Creation", label: "4 yrs", level: 78 },
-  { name: "Brand Marketing", label: "3 yrs", level: 72 },
-  { name: "Team Management", label: "3 yrs", level: 72 },
-  { name: "AI Video Making", label: "Now", level: 70 },
-  { name: "Motion Graphics", label: "Now", level: 66 },
-  { name: "Shopify Store Mgmt.", label: "Intermediate", level: 60 },
-  { name: "Sales & Customer Handling", label: "2 yrs", level: 55 },
-];
-
 /** Running band of strengths (from the CV). */
 export const strengths = [
   "Creative problem solving",
