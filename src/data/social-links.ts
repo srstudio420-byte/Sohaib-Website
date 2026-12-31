@@ -14,7 +14,6 @@ export interface SocialLink {
 }
 
 export const socialLinks: SocialLink[] = [
-  { id: "instagram", label: "Instagram · SohaibWorks", handle: "@sohaibworks", href: "https://www.instagram.com/sohaibworks" },
-  { id: "instagram-wearnumaish", label: "Instagram · WearNumaish", handle: "@wearnumaish", href: "https://www.instagram.com/wearnumaish" },
+  { id: "instagram", label: "Instagram", handle: "@sohaibworks", href: "https://www.instagram.com/sohaibworks" },
   { id: "behance", label: "Behance", handle: "behance.net/sohaibsohail2", href: "https://www.behance.net/sohaibsohail2" },
 ];
